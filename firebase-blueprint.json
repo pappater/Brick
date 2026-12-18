@@ -1,0 +1,445 @@
+{
+  "entities": {
+    "Store": {
+      "title": "Store",
+      "description": "A retail client store (Supermarket or Maligai Kadai) tracked by the service provider.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated consultant or owner UID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Store display name."
+        },
+        "storeType": {
+          "type": "string",
+          "enum": ["supermarket", "maligai"],
+          "description": "Retail format classification."
+        },
+        "stage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Current digital transformation stage."
+        },
+        "posStatus": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Current billing and POS readiness summary."
+        },
+        "primaryGoal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "Main business objective for this store."
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Store WhatsApp ordering contact number."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "storeType",
+        "stage",
+        "posStatus",
+        "primaryGoal",
+        "whatsappNumber",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreGap": {
+      "title": "StoreGap",
+      "description": "An audit gap, daily client issue, or improvement milestone inside a store.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated owner UID matching parent store."
+        },
+        "storeId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent store document ID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Concise issue or milestone title."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "visibility",
+            "whatsapp",
+            "offers",
+            "billing",
+            "tax",
+            "inventory",
+            "staff",
+            "daily_issue"
+          ],
+          "description": "Operational domain category."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["high", "medium", "low"],
+          "description": "Resolution priority."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "in_progress", "resolved"],
+          "description": "Workflow progress state."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Observed gap or daily client report details."
+        },
+        "actionPlan": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Practical next step or SOP fix."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "storeId",
+        "title",
+        "category",
+        "priority",
+        "status",
+        "notes",
+        "actionPlan",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FastBill": {
+      "title": "FastBill",
+      "description": "A quick counter or WhatsApp assist order logged for a store.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated owner UID."
+        },
+        "storeId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent store document ID."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Customer or walk-in label."
+        },
+        "itemCount": {
+          "type": "number",
+          "description": "Total line items in bill."
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800,
+          "description": "Plain summary of weighed/picked items."
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Total bill amount in currency units."
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["counter", "whatsapp"],
+          "description": "Order fulfillment channel."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "storeId",
+        "customerName",
+        "itemCount",
+        "itemsSummary",
+        "totalAmount",
+        "channel",
+        "createdAt"
+      ]
+    },
+    "LearningProgress": {
+      "title": "LearningProgress",
+      "description": "Completion and confidence tracking for Owner Knowledge Base and Salesperson Academy modules.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated user UID."
+        },
+        "moduleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Identifier of the learning module."
+        },
+        "track": {
+          "type": "string",
+          "enum": ["owner_kb", "maligai_ops", "sales_psychology"],
+          "description": "Curriculum track."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the lesson or checklist was completed."
+        },
+        "confidenceScore": {
+          "type": "number",
+          "description": "Self-rated confidence level from 1 to 5."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "moduleId",
+        "track",
+        "completed",
+        "confidenceScore",
+        "updatedAt"
+      ]
+    },
+    "ClientBootcamp": {
+      "title": "ClientBootcamp",
+      "description": "A hyper-personalized regional retail bootcamp profile and checked SOP progress for a store client.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "ownerName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "storeType": {
+          "type": "string",
+          "enum": ["maligai", "supermarket"]
+        },
+        "maturityLevel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "stateRegion": {
+          "type": "string",
+          "enum": ["Tamil Nadu", "Kerala", "Andhra Pradesh"],
+          "description": "Selected South Indian state/locality for regulatory and seasonal content aggregation."
+        },
+        "districtTier": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "localityName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "catchment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "customerSegments": {
+          "type": "array"
+        },
+        "peakRush": {
+          "type": "array"
+        },
+        "competition": {
+          "type": "array"
+        },
+        "storeArea": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "dailyBills": {
+          "type": "number"
+        },
+        "avgBillValue": {
+          "type": "number"
+        },
+        "billingTech": {
+          "type": "array"
+        },
+        "categories": {
+          "type": "array"
+        },
+        "headaches": {
+          "type": "array"
+        },
+        "teamSize": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "staffExperience": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "staffGaps": {
+          "type": "array"
+        },
+        "dailyLearningTime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "registrations": {
+          "type": "array"
+        },
+        "moneyWorries": {
+          "type": "array"
+        },
+        "offerWillingness": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "digitalAssets": {
+          "type": "array"
+        },
+        "topGoals": {
+          "type": "array"
+        },
+        "languageTone": {
+          "type": "string",
+          "enum": ["english", "tanglish", "tamil"]
+        },
+        "deliveryPace": {
+          "type": "string",
+          "enum": ["1-day", "5-day", "14-day", "30-day"]
+        },
+        "completedStepIds": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "storeName",
+        "ownerName",
+        "storeType",
+        "maturityLevel",
+        "districtTier",
+        "localityName",
+        "catchment",
+        "customerSegments",
+        "peakRush",
+        "competition",
+        "storeArea",
+        "dailyBills",
+        "avgBillValue",
+        "billingTech",
+        "categories",
+        "headaches",
+        "teamSize",
+        "staffExperience",
+        "staffGaps",
+        "dailyLearningTime",
+        "registrations",
+        "moneyWorries",
+        "offerWillingness",
+        "digitalAssets",
+        "topGoals",
+        "languageTone",
+        "deliveryPace",
+        "completedStepIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/Store" },
+      "description": "Stores managed by the authenticated service provider or store owner."
+    },
+    "/stores/{storeId}/gaps/{gapId}": {
+      "schema": { "$ref": "#/entities/StoreGap" },
+      "description": "Audit gaps, daily client issues, and transformation milestones for a store."
+    },
+    "/stores/{storeId}/fast_bills/{billId}": {
+      "schema": { "$ref": "#/entities/FastBill" },
+      "description": "Fast-assist counter and WhatsApp order drafts logged for a store."
+    },
+    "/users/{userId}/learning_progress/{moduleId}": {
+      "schema": { "$ref": "#/entities/LearningProgress" },
+      "description": "Per-user completion and confidence scores across knowledge base and salesperson training modules."
+    },
+    "/client_bootcamps/{bootcampId}": {
+      "schema": { "$ref": "#/entities/ClientBootcamp" },
+      "description": "Saved deep-intake retail profiles and personalized bootcamp progress per owner/consultant."
+    }
+  }
+}

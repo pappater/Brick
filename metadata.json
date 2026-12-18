@@ -1,0 +1,6 @@
+{
+  "name": "KadaiGrowth",
+  "description": "An interactive retail transformation portal, store improvement tracker, and salesperson confidence & knowledge academy for supermarkets and Maligai Kadai stores.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

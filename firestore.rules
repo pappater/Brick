@@ -1,0 +1,328 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isStoreOwner(storeId) {
+      return exists(/databases/$(database)/documents/stores/$(storeId)) &&
+        get(/databases/$(database)/documents/stores/$(storeId)).data.ownerId == request.auth.uid;
+    }
+
+    function isValidStore(data) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'storeType', 'stage', 'posStatus',
+          'primaryGoal', 'whatsappNumber', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'name', 'storeType', 'stage', 'posStatus',
+          'primaryGoal', 'whatsappNumber', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.storeType in ['supermarket', 'maligai'] &&
+        data.stage is string && data.stage.size() >= 1 && data.stage.size() <= 80 &&
+        data.posStatus is string && data.posStatus.size() >= 1 && data.posStatus.size() <= 120 &&
+        data.primaryGoal is string && data.primaryGoal.size() >= 1 && data.primaryGoal.size() <= 240 &&
+        data.whatsappNumber is string && data.whatsappNumber.size() <= 30 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStoreGap(data, storeId) {
+      return data.keys().hasAll([
+          'ownerId', 'storeId', 'title', 'category', 'priority',
+          'status', 'notes', 'actionPlan', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'storeId', 'title', 'category', 'priority',
+          'status', 'notes', 'actionPlan', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        isValidId(data.storeId) &&
+        data.storeId == storeId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.category in [
+          'visibility', 'whatsapp', 'offers', 'billing',
+          'tax', 'inventory', 'staff', 'daily_issue'
+        ] &&
+        data.priority in ['high', 'medium', 'low'] &&
+        data.status in ['open', 'in_progress', 'resolved'] &&
+        data.notes is string && data.notes.size() <= 600 &&
+        data.actionPlan is string && data.actionPlan.size() <= 600 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFastBill(data, storeId) {
+      return data.keys().hasAll([
+          'ownerId', 'storeId', 'customerName', 'itemCount',
+          'itemsSummary', 'totalAmount', 'channel', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'storeId', 'customerName', 'itemCount',
+          'itemsSummary', 'totalAmount', 'channel', 'createdAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        isValidId(data.storeId) &&
+        data.storeId == storeId &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 80 &&
+        (data.itemCount is int || data.itemCount is float) && data.itemCount >= 1 && data.itemCount <= 100 &&
+        data.itemsSummary is string && data.itemsSummary.size() >= 1 && data.itemsSummary.size() <= 800 &&
+        (data.totalAmount is int || data.totalAmount is float) && data.totalAmount >= 0 && data.totalAmount <= 1000000 &&
+        data.channel in ['counter', 'whatsapp'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidLearningProgress(data, userId, moduleId) {
+      return data.keys().hasAll([
+          'ownerId', 'moduleId', 'track', 'completed', 'confidenceScore', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'moduleId', 'track', 'completed', 'confidenceScore', 'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == userId &&
+        data.ownerId == request.auth.uid &&
+        isValidId(data.moduleId) &&
+        data.moduleId == moduleId &&
+        data.moduleId.size() <= 80 &&
+        data.track in ['owner_kb', 'maligai_ops', 'sales_psychology'] &&
+        data.completed is bool &&
+        (data.confidenceScore is int || data.confidenceScore is float) &&
+        data.confidenceScore >= 1 && data.confidenceScore <= 5 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStringArray(arr, maxLen) {
+      return arr is list &&
+        arr.size() <= maxLen &&
+        (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 120));
+    }
+
+    function isValidClientBootcamp(data) {
+      return data.keys().hasAll([
+          'ownerId', 'storeName', 'ownerName', 'storeType', 'maturityLevel',
+          'districtTier', 'localityName', 'catchment', 'customerSegments',
+          'peakRush', 'competition', 'storeArea', 'dailyBills', 'avgBillValue',
+          'billingTech', 'categories', 'headaches', 'teamSize', 'staffExperience',
+          'staffGaps', 'dailyLearningTime', 'registrations', 'moneyWorries',
+          'offerWillingness', 'digitalAssets', 'topGoals', 'languageTone',
+          'deliveryPace', 'completedStepIds', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'storeName', 'ownerName', 'storeType', 'maturityLevel',
+          'stateRegion', 'districtTier', 'localityName', 'catchment', 'customerSegments',
+          'peakRush', 'competition', 'storeArea', 'dailyBills', 'avgBillValue',
+          'billingTech', 'categories', 'headaches', 'teamSize', 'staffExperience',
+          'staffGaps', 'dailyLearningTime', 'registrations', 'moneyWorries',
+          'offerWillingness', 'digitalAssets', 'topGoals', 'languageTone',
+          'deliveryPace', 'completedStepIds', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.storeName is string && data.storeName.size() >= 1 && data.storeName.size() <= 120 &&
+        data.ownerName is string && data.ownerName.size() <= 100 &&
+        data.storeType in ['maligai', 'supermarket'] &&
+        data.maturityLevel is string && data.maturityLevel.size() >= 1 && data.maturityLevel.size() <= 100 &&
+        (!('stateRegion' in data) || (data.stateRegion is string && data.stateRegion in ['Tamil Nadu', 'Kerala', 'Andhra Pradesh'])) &&
+        data.districtTier is string && data.districtTier.size() >= 1 && data.districtTier.size() <= 100 &&
+        data.localityName is string && data.localityName.size() <= 100 &&
+        data.catchment is string && data.catchment.size() >= 1 && data.catchment.size() <= 80 &&
+        isValidStringArray(data.customerSegments, 10) &&
+        isValidStringArray(data.peakRush, 6) &&
+        isValidStringArray(data.competition, 6) &&
+        data.storeArea is string && data.storeArea.size() >= 1 && data.storeArea.size() <= 40 &&
+        (data.dailyBills is int || data.dailyBills is float) && data.dailyBills >= 1 && data.dailyBills <= 5000 &&
+        (data.avgBillValue is int || data.avgBillValue is float) && data.avgBillValue >= 10 && data.avgBillValue <= 50000 &&
+        isValidStringArray(data.billingTech, 8) &&
+        isValidStringArray(data.categories, 12) &&
+        isValidStringArray(data.headaches, 10) &&
+        data.teamSize is string && data.teamSize.size() >= 1 && data.teamSize.size() <= 40 &&
+        data.staffExperience is string && data.staffExperience.size() >= 1 && data.staffExperience.size() <= 80 &&
+        isValidStringArray(data.staffGaps, 8) &&
+        data.dailyLearningTime is string && data.dailyLearningTime.size() >= 1 && data.dailyLearningTime.size() <= 40 &&
+        isValidStringArray(data.registrations, 10) &&
+        isValidStringArray(data.moneyWorries, 10) &&
+        data.offerWillingness is string && data.offerWillingness.size() >= 1 && data.offerWillingness.size() <= 80 &&
+        isValidStringArray(data.digitalAssets, 10) &&
+        isValidStringArray(data.topGoals, 3) &&
+        data.languageTone in ['english', 'tanglish', 'tamil'] &&
+        data.deliveryPace in ['1-day', '5-day', '14-day', '30-day'] &&
+        isValidStringArray(data.completedStepIds, 150) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Stores Collection
+    match /stores/{storeId} {
+      allow get: if isSignedIn() && isValidId(storeId) && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(storeId) &&
+        isValidStore(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(storeId) &&
+        isValidStore(incoming()) &&
+        existing().ownerId == request.auth.uid &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly(['stage', 'posStatus', 'primaryGoal', 'whatsappNumber', 'name', 'updatedAt'])
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(storeId) && existing().ownerId == request.auth.uid;
+
+      // Store Gaps & Daily Issues Subcollection (Master Gate)
+      match /gaps/{gapId} {
+        allow get: if isSignedIn() && isValidId(storeId) && isValidId(gapId) &&
+          existing().ownerId == request.auth.uid && isStoreOwner(storeId);
+        allow list: if isSignedIn() && isValidId(storeId) &&
+          existing().ownerId == request.auth.uid && isStoreOwner(storeId);
+
+        allow create: if isVerifiedUser() &&
+          isValidId(storeId) &&
+          isValidId(gapId) &&
+          isValidStoreGap(incoming(), storeId) &&
+          isStoreOwner(storeId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+
+        allow update: if isVerifiedUser() &&
+          isValidId(storeId) &&
+          isValidId(gapId) &&
+          isValidStoreGap(incoming(), storeId) &&
+          isStoreOwner(storeId) &&
+          existing().ownerId == request.auth.uid &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().storeId == existing().storeId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            // Action: Update status
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) ||
+            // Action: Edit gap details and action plan
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'category', 'priority', 'status', 'notes', 'actionPlan', 'updatedAt'])
+          );
+
+        allow delete: if isVerifiedUser() && isValidId(storeId) && isValidId(gapId) &&
+          existing().ownerId == request.auth.uid && isStoreOwner(storeId);
+      }
+
+      // Fast-Assist Bills Subcollection (Master Gate)
+      match /fast_bills/{billId} {
+        allow get: if isSignedIn() && isValidId(storeId) && isValidId(billId) &&
+          existing().ownerId == request.auth.uid && isStoreOwner(storeId);
+        allow list: if isSignedIn() && isValidId(storeId) &&
+          existing().ownerId == request.auth.uid && isStoreOwner(storeId);
+
+        allow create: if isVerifiedUser() &&
+          isValidId(storeId) &&
+          isValidId(billId) &&
+          isValidFastBill(incoming(), storeId) &&
+          isStoreOwner(storeId) &&
+          incoming().createdAt == request.time;
+
+        allow delete: if isVerifiedUser() && isValidId(storeId) && isValidId(billId) &&
+          existing().ownerId == request.auth.uid && isStoreOwner(storeId);
+      }
+    }
+
+    // Client Bootcamps Collection (Personalized Tamil Nadu Retail Bootcamps)
+    match /client_bootcamps/{bootcampId} {
+      allow get: if isSignedIn() && isValidId(bootcampId) && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(bootcampId) &&
+        isValidClientBootcamp(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(bootcampId) &&
+        isValidClientBootcamp(incoming()) &&
+        existing().ownerId == request.auth.uid &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          // Action: Toggle completed SOP checkboxes
+          incoming().diff(existing()).affectedKeys().hasOnly(['completedStepIds', 'updatedAt']) ||
+          // Action: Regenerate profile inputs
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'storeName', 'ownerName', 'storeType', 'maturityLevel',
+            'stateRegion', 'districtTier', 'localityName', 'catchment', 'customerSegments',
+            'peakRush', 'competition', 'storeArea', 'dailyBills', 'avgBillValue',
+            'billingTech', 'categories', 'headaches', 'teamSize', 'staffExperience',
+            'staffGaps', 'dailyLearningTime', 'registrations', 'moneyWorries',
+            'offerWillingness', 'digitalAssets', 'topGoals', 'languageTone',
+            'deliveryPace', 'completedStepIds', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(bootcampId) && existing().ownerId == request.auth.uid;
+    }
+
+    // User Learning Progress Collection (Strict Owner Isolation, Zero PII)
+    match /users/{userId}/learning_progress/{moduleId} {
+      allow get: if isSignedIn() && isValidId(userId) && isValidId(moduleId) &&
+        request.auth.uid == userId && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && isValidId(userId) &&
+        request.auth.uid == userId && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidId(moduleId) &&
+        request.auth.uid == userId &&
+        isValidLearningProgress(incoming(), userId, moduleId) &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidId(moduleId) &&
+        request.auth.uid == userId &&
+        isValidLearningProgress(incoming(), userId, moduleId) &&
+        existing().ownerId == request.auth.uid &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().moduleId == existing().moduleId &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['completed', 'confidenceScore', 'updatedAt']);
+
+      allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(moduleId) &&
+        request.auth.uid == userId && existing().ownerId == request.auth.uid;
+    }
+  }
+}
