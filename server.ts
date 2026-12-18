@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
+import { getBrickEngineFeed, runBrickEngineCycle } from './server/brickEngine';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -252,6 +253,45 @@ async function startServer() {
 
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({ ok: true, aiConfigured: Boolean(getGeminiClient()) });
+  });
+
+  app.get('/api/brick/feed', async (_req: Request, res: Response) => {
+    try {
+      const snapshot = await getBrickEngineFeed();
+      res.json(snapshot);
+    } catch (error) {
+      res.status(502).json({
+        error: error instanceof Error ? error.message : 'Unable to load Brick Engine feed.',
+      });
+    }
+  });
+
+  app.post('/api/brick/refresh', async (_req: Request, res: Response) => {
+    try {
+      const snapshot = await runBrickEngineCycle({
+        forceRefresh: true,
+        evolveChapters: false,
+      });
+      res.json(snapshot);
+    } catch (error) {
+      res.status(502).json({
+        error: error instanceof Error ? error.message : 'Unable to refresh Brick Engine feed.',
+      });
+    }
+  });
+
+  app.post('/api/brick/evolve', async (_req: Request, res: Response) => {
+    try {
+      const snapshot = await runBrickEngineCycle({
+        forceRefresh: true,
+        evolveChapters: true,
+      });
+      res.json(snapshot);
+    } catch (error) {
+      res.status(502).json({
+        error: error instanceof Error ? error.message : 'Unable to run chapter evolution cycle.',
+      });
+    }
   });
 
   app.post('/api/ai/academy-plan', async (req: Request, res: Response) => {

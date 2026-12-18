@@ -28,16 +28,17 @@ import {
   sanitizeId,
   testConnection,
 } from '../firebase';
-import { STARTER_GAPS, STARTER_STORES } from '../data/retailKnowledge';
-import { DEFAULT_INTAKE_PROFILE } from '../data/tnBootcampRepo';
 import type {
   ClientBootcampRecord,
+  ContentSourceMode,
   FastBillRecord,
   GapCategory,
   GapPriority,
   GapStatus,
   LearningProgressRecord,
   LearningTrack,
+  SavedAiNoteRecord,
+  SavedArticleRecord,
   StateRegion,
   StoreGap,
   StoreIntakeProfile,
@@ -45,7 +46,9 @@ import type {
   StoreType,
 } from '../types';
 
-const LOCAL_BOOTCAMPS_KEY = 'kadaigrowth_local_bootcamps_v1';
+const LOCAL_BOOTCAMPS_KEY = 'brick_local_bootcamps_v1';
+const LOCAL_SAVED_ARTICLES_KEY = 'brick_local_saved_articles_v1';
+const LOCAL_SAVED_NOTES_KEY = 'brick_local_saved_notes_v1';
 
 function clampStringList(arr: string[], maxItems: number, maxStrLen = 120): string[] {
   return arr
@@ -60,18 +63,9 @@ export function usePortalData() {
   const [connectionState, setConnectionState] = useState<'checking' | 'online' | 'offline'>('checking');
   const [authError, setAuthError] = useState<string | null>(null);
 
-  const [stores, setStores] = useState<StoreRecord[]>(() =>
-    STARTER_STORES.map((s) => ({ ...s, ownerId: 'preview' }))
-  );
-  const [selectedStoreId, setSelectedStoreId] = useState<string>('client-supermarket');
-  const [gapsByStore, setGapsByStore] = useState<Record<string, StoreGap[]>>(() => {
-    const grouped: Record<string, StoreGap[]> = {};
-    for (const gap of STARTER_GAPS) {
-      grouped[gap.storeId] = grouped[gap.storeId] || [];
-      grouped[gap.storeId].push({ ...gap, ownerId: 'preview' });
-    }
-    return grouped;
-  });
+  const [stores, setStores] = useState<StoreRecord[]>([]);
+  const [selectedStoreId, setSelectedStoreId] = useState<string>('');
+  const [gapsByStore, setGapsByStore] = useState<Record<string, StoreGap[]>>({});
   const [fastBillsByStore, setFastBillsByStore] = useState<Record<string, FastBillRecord[]>>({});
   const [learningProgress, setLearningProgress] = useState<Record<string, LearningProgressRecord>>({});
 
@@ -80,27 +74,62 @@ export function usePortalData() {
       const raw = localStorage.getItem(LOCAL_BOOTCAMPS_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as ClientBootcampRecord[];
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed.map((item) => ({
-            ...item,
-            stateRegion: item.stateRegion || 'Tamil Nadu',
-          }));
+        if (Array.isArray(parsed)) {
+          return parsed
+            .filter((item) => item.id !== 'preview-maligai-bootcamp')
+            .map((item) => ({
+              ...item,
+              stateRegion: item.stateRegion || 'Tamil Nadu',
+            }));
         }
       }
     } catch {
       // ignore storage errors
     }
-    return [
-      {
-        id: 'preview-maligai-bootcamp',
-        ownerId: 'preview',
-        ...DEFAULT_INTAKE_PROFILE,
-        completedStepIds: [],
-      },
-    ];
+    return [];
   });
-  const [activeBootcampId, setActiveBootcampId] = useState<string>('preview-maligai-bootcamp');
-  const [seeding, setSeeding] = useState(false);
+  const [activeBootcampId, setActiveBootcampId] = useState<string>(() => {
+    try {
+      const raw = localStorage.getItem(LOCAL_BOOTCAMPS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as ClientBootcampRecord[];
+        const first = Array.isArray(parsed)
+          ? parsed.find((item) => item.id !== 'preview-maligai-bootcamp')
+          : undefined;
+        return first?.id || '';
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return '';
+  });
+  const [seeding] = useState(false);
+
+  const [savedArticles, setSavedArticles] = useState<SavedArticleRecord[]>(() => {
+    try {
+      const raw = localStorage.getItem(LOCAL_SAVED_ARTICLES_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as SavedArticleRecord[];
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return [];
+  });
+
+  const [savedNotes, setSavedNotes] = useState<SavedAiNoteRecord[]>(() => {
+    try {
+      const raw = localStorage.getItem(LOCAL_SAVED_NOTES_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as SavedAiNoteRecord[];
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return [];
+  });
 
   useEffect(() => {
     let active = true;
@@ -112,7 +141,7 @@ export function usePortalData() {
     };
   }, []);
 
-  // Persist local bootcamps when signed out
+  // Persist local state when signed out
   useEffect(() => {
     if (!user) {
       try {
@@ -124,18 +153,33 @@ export function usePortalData() {
   }, [savedBootcamps, user]);
 
   useEffect(() => {
+    if (!user) {
+      try {
+        localStorage.setItem(LOCAL_SAVED_ARTICLES_KEY, JSON.stringify(savedArticles));
+      } catch {
+        // ignore quota errors
+      }
+    }
+  }, [savedArticles, user]);
+
+  useEffect(() => {
+    if (!user) {
+      try {
+        localStorage.setItem(LOCAL_SAVED_NOTES_KEY, JSON.stringify(savedNotes));
+      } catch {
+        // ignore quota errors
+      }
+    }
+  }, [savedNotes, user]);
+
+  useEffect(() => {
     const unsub = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       setAuthReady(true);
       if (!currentUser) {
-        setStores(STARTER_STORES.map((s) => ({ ...s, ownerId: 'preview' })));
-        const grouped: Record<string, StoreGap[]> = {};
-        for (const gap of STARTER_GAPS) {
-          grouped[gap.storeId] = grouped[gap.storeId] || [];
-          grouped[gap.storeId].push({ ...gap, ownerId: 'preview' });
-        }
-        setGapsByStore(grouped);
-        setSelectedStoreId('client-supermarket');
+        setStores([]);
+        setGapsByStore({});
+        setSelectedStoreId('');
         setFastBillsByStore({});
         setLearningProgress({});
       }
@@ -223,10 +267,54 @@ export function usePortalData() {
       }
     );
 
+    const savedArticlesPath = `users/${uid}/saved_articles`;
+    const savedArticlesQuery = query(
+      collection(db, savedArticlesPath),
+      where('ownerId', '==', uid),
+      limit(100)
+    );
+
+    const unsubSavedArticles = onSnapshot(
+      savedArticlesQuery,
+      (snapshot) => {
+        const loaded: SavedArticleRecord[] = snapshot.docs.map((d) => ({
+          id: d.id,
+          ...(d.data() as Omit<SavedArticleRecord, 'id'>),
+        }));
+        setSavedArticles(loaded);
+      },
+      (error) => {
+        handleFirestoreError(error, OperationType.LIST, savedArticlesPath);
+      }
+    );
+
+    const savedNotesPath = `users/${uid}/saved_notes`;
+    const savedNotesQuery = query(
+      collection(db, savedNotesPath),
+      where('ownerId', '==', uid),
+      limit(100)
+    );
+
+    const unsubSavedNotes = onSnapshot(
+      savedNotesQuery,
+      (snapshot) => {
+        const loaded: SavedAiNoteRecord[] = snapshot.docs.map((d) => ({
+          id: d.id,
+          ...(d.data() as Omit<SavedAiNoteRecord, 'id'>),
+        }));
+        setSavedNotes(loaded);
+      },
+      (error) => {
+        handleFirestoreError(error, OperationType.LIST, savedNotesPath);
+      }
+    );
+
     return () => {
       unsubStores();
       unsubBootcamps();
       unsubProgress();
+      unsubSavedArticles();
+      unsubSavedNotes();
     };
   }, [authReady, user?.uid]);
 
@@ -408,51 +496,8 @@ export function usePortalData() {
   );
 
   const seedStarterClients = useCallback(async () => {
-    const uid = user?.uid;
-    if (!uid) return;
-    setSeeding(true);
-    try {
-      const batch = writeBatch(db);
-      for (const store of STARTER_STORES) {
-        const safeStoreId = sanitizeId(`${store.id}-${uid.slice(0, 6)}`, 'store');
-        const storeRef = doc(db, 'stores', safeStoreId);
-        batch.set(storeRef, {
-          ownerId: uid,
-          name: clampText(store.name, 120, 'Client Store'),
-          storeType: store.storeType,
-          stage: clampText(store.stage, 80, 'Phase 1'),
-          posStatus: clampText(store.posStatus, 120, 'Active'),
-          primaryGoal: clampText(store.primaryGoal, 240, 'Improve sales'),
-          whatsappNumber: clampText(store.whatsappNumber, 30),
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
-
-        const matchingGaps = STARTER_GAPS.filter((g) => g.storeId === store.id);
-        for (const gap of matchingGaps) {
-          const safeGapId = sanitizeId(gap.id, 'gap');
-          const gapRef = doc(db, `stores/${safeStoreId}/gaps`, safeGapId);
-          batch.set(gapRef, {
-            ownerId: uid,
-            storeId: safeStoreId,
-            title: clampText(gap.title, 160, 'Store Gap'),
-            category: gap.category,
-            priority: gap.priority,
-            status: gap.status,
-            notes: clampText(gap.notes, 600),
-            actionPlan: clampText(gap.actionPlan, 600),
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp(),
-          });
-        }
-      }
-      await batch.commit();
-    } catch (error) {
-      handleFirestoreError(error, OperationType.WRITE, 'stores/seedBatch');
-    } finally {
-      setSeeding(false);
-    }
-  }, [user?.uid]);
+    // Starter demo seeding disabled — users configure stores from scratch.
+  }, []);
 
   const addStore = useCallback(
     async (input: {
@@ -645,6 +690,139 @@ export function usePortalData() {
     [user?.uid, learningProgress]
   );
 
+  const toggleSaveArticle = useCallback(
+    async (input: {
+      itemId: string;
+      kind: 'news' | 'classic' | 'job';
+      title: string;
+      url: string;
+      source: string;
+      regionOrCompany: string;
+      summary: string;
+      publishedAt: string;
+    }): Promise<boolean> => {
+      const safeId = sanitizeId(input.itemId, 'saved').slice(0, 120);
+      const exists = savedArticles.some((a) => a.id === safeId || a.itemId === safeId);
+
+      if (!user?.uid) {
+        if (exists) {
+          setSavedArticles((prev) => prev.filter((a) => a.id !== safeId && a.itemId !== safeId));
+          return false;
+        }
+        const localRec: SavedArticleRecord = {
+          id: safeId,
+          ownerId: 'preview',
+          itemId: safeId,
+          kind: input.kind,
+          title: clampText(input.title, 240, 'Saved Retail Item'),
+          url: clampText(input.url, 500, 'https://news.google.com'),
+          source: clampText(input.source, 120, 'Brick'),
+          regionOrCompany: clampText(input.regionOrCompany, 120, 'Retail'),
+          summary: clampText(input.summary, 600),
+          publishedAt: clampText(input.publishedAt, 60, new Date().toISOString()),
+        };
+        setSavedArticles((prev) => [localRec, ...prev]);
+        return true;
+      }
+
+      const path = `users/${user.uid}/saved_articles/${safeId}`;
+      try {
+        if (exists) {
+          await deleteDoc(doc(db, `users/${user.uid}/saved_articles`, safeId));
+          return false;
+        }
+        await setDoc(doc(db, `users/${user.uid}/saved_articles`, safeId), {
+          ownerId: user.uid,
+          itemId: safeId,
+          kind: input.kind,
+          title: clampText(input.title, 240, 'Saved Retail Item'),
+          url: clampText(input.url, 500, 'https://news.google.com'),
+          source: clampText(input.source, 120, 'Brick'),
+          regionOrCompany: clampText(input.regionOrCompany, 120, 'Retail'),
+          summary: clampText(input.summary, 600),
+          publishedAt: clampText(input.publishedAt, 60, new Date().toISOString()),
+          savedAt: serverTimestamp(),
+        });
+        return true;
+      } catch (error) {
+        handleFirestoreError(error, OperationType.WRITE, path);
+      }
+    },
+    [savedArticles, user?.uid]
+  );
+
+  const saveAiNote = useCallback(
+    async (input: {
+      chapterId: string;
+      chapterTitle: string;
+      snippetType: SavedAiNoteRecord['snippetType'];
+      content: string;
+      stateRegion: string;
+      sourceMode: ContentSourceMode;
+    }): Promise<string> => {
+      const cleanedContent = clampText(input.content, 1200, 'Retail Insight');
+      const existing = savedNotes.find(
+        (n) =>
+          n.chapterId === input.chapterId &&
+          n.snippetType === input.snippetType &&
+          n.content === cleanedContent
+      );
+      if (existing) return existing.id;
+
+      const safeChapterId = sanitizeId(input.chapterId, 'ch').slice(0, 80);
+      const safeId = sanitizeId(`note-${safeChapterId}-${Date.now()}`, 'note').slice(0, 120);
+
+      if (!user?.uid) {
+        const localNote: SavedAiNoteRecord = {
+          id: safeId,
+          ownerId: 'preview',
+          chapterId: safeChapterId,
+          chapterTitle: clampText(input.chapterTitle, 160, 'Chapter Insight'),
+          snippetType: input.snippetType,
+          content: cleanedContent,
+          stateRegion: clampText(input.stateRegion, 60, 'Tamil Nadu'),
+          sourceMode: input.sourceMode,
+        };
+        setSavedNotes((prev) => [localNote, ...prev]);
+        return safeId;
+      }
+
+      const path = `users/${user.uid}/saved_notes/${safeId}`;
+      try {
+        await setDoc(doc(db, `users/${user.uid}/saved_notes`, safeId), {
+          ownerId: user.uid,
+          chapterId: safeChapterId,
+          chapterTitle: clampText(input.chapterTitle, 160, 'Chapter Insight'),
+          snippetType: input.snippetType,
+          content: cleanedContent,
+          stateRegion: clampText(input.stateRegion, 60, 'Tamil Nadu'),
+          sourceMode: input.sourceMode,
+          savedAt: serverTimestamp(),
+        });
+        return safeId;
+      } catch (error) {
+        handleFirestoreError(error, OperationType.WRITE, path);
+      }
+    },
+    [savedNotes, user?.uid]
+  );
+
+  const deleteSavedNote = useCallback(
+    async (noteId: string) => {
+      if (!user?.uid) {
+        setSavedNotes((prev) => prev.filter((n) => n.id !== noteId));
+        return;
+      }
+      const path = `users/${user.uid}/saved_notes/${noteId}`;
+      try {
+        await deleteDoc(doc(db, `users/${user.uid}/saved_notes`, noteId));
+      } catch (error) {
+        handleFirestoreError(error, OperationType.DELETE, path);
+      }
+    },
+    [user?.uid]
+  );
+
   return {
     authReady,
     user,
@@ -659,12 +837,17 @@ export function usePortalData() {
     savedBootcamps,
     activeBootcampId,
     setActiveBootcampId,
+    savedArticles,
+    savedNotes,
     seeding,
     signInWithGoogle,
     signOutUser,
     saveClientBootcamp,
     toggleBootcampSopStep,
     deleteClientBootcamp,
+    toggleSaveArticle,
+    saveAiNote,
+    deleteSavedNote,
     seedStarterClients,
     addStore,
     addGap,

@@ -121,6 +121,53 @@ service cloud.firestore {
         data.updatedAt is timestamp;
     }
 
+    function isValidSavedArticle(data, userId, articleId) {
+      return data.keys().hasAll([
+          'ownerId', 'itemId', 'kind', 'title', 'url', 'source',
+          'regionOrCompany', 'summary', 'publishedAt', 'savedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'itemId', 'kind', 'title', 'url', 'source',
+          'regionOrCompany', 'summary', 'publishedAt', 'savedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == userId &&
+        data.ownerId == request.auth.uid &&
+        isValidId(data.itemId) &&
+        data.itemId == articleId &&
+        data.itemId.size() <= 120 &&
+        data.kind in ['news', 'classic', 'job'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 240 &&
+        data.url is string && data.url.size() >= 1 && data.url.size() <= 500 &&
+        data.source is string && data.source.size() >= 1 && data.source.size() <= 120 &&
+        data.regionOrCompany is string && data.regionOrCompany.size() >= 1 && data.regionOrCompany.size() <= 120 &&
+        data.summary is string && data.summary.size() <= 600 &&
+        data.publishedAt is string && data.publishedAt.size() <= 60 &&
+        data.savedAt is timestamp;
+    }
+
+    function isValidSavedNote(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'chapterId', 'chapterTitle', 'snippetType',
+          'content', 'stateRegion', 'sourceMode', 'savedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'chapterId', 'chapterTitle', 'snippetType',
+          'content', 'stateRegion', 'sourceMode', 'savedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == userId &&
+        data.ownerId == request.auth.uid &&
+        isValidId(data.chapterId) &&
+        data.chapterId.size() <= 80 &&
+        data.chapterTitle is string && data.chapterTitle.size() >= 1 && data.chapterTitle.size() <= 160 &&
+        data.snippetType in ['takeaway', 'script', 'example', 'field-update'] &&
+        data.content is string && data.content.size() >= 1 && data.content.size() <= 1200 &&
+        data.stateRegion is string && data.stateRegion.size() >= 1 && data.stateRegion.size() <= 60 &&
+        data.sourceMode in ['library', 'ai'] &&
+        data.savedAt is timestamp;
+    }
+
     function isValidStringArray(arr, maxLen) {
       return arr is list &&
         arr.size() <= maxLen &&
@@ -322,6 +369,42 @@ service cloud.firestore {
         incoming().diff(existing()).affectedKeys().hasOnly(['completed', 'confidenceScore', 'updatedAt']);
 
       allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(moduleId) &&
+        request.auth.uid == userId && existing().ownerId == request.auth.uid;
+    }
+
+    // User Saved Articles & Jobs Collection (Strict Owner Isolation)
+    match /users/{userId}/saved_articles/{articleId} {
+      allow get: if isSignedIn() && isValidId(userId) && isValidId(articleId) &&
+        request.auth.uid == userId && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && isValidId(userId) &&
+        request.auth.uid == userId && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidId(articleId) &&
+        request.auth.uid == userId &&
+        isValidSavedArticle(incoming(), userId, articleId) &&
+        incoming().savedAt == request.time;
+
+      allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(articleId) &&
+        request.auth.uid == userId && existing().ownerId == request.auth.uid;
+    }
+
+    // User Saved AI / Chapter Snippets Collection (Strict Owner Isolation)
+    match /users/{userId}/saved_notes/{noteId} {
+      allow get: if isSignedIn() && isValidId(userId) && isValidId(noteId) &&
+        request.auth.uid == userId && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && isValidId(userId) &&
+        request.auth.uid == userId && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidId(noteId) &&
+        request.auth.uid == userId &&
+        isValidSavedNote(incoming(), userId) &&
+        incoming().savedAt == request.time;
+
+      allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(noteId) &&
         request.auth.uid == userId && existing().ownerId == request.auth.uid;
     }
   }

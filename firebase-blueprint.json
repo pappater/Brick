@@ -418,6 +418,127 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "SavedArticle": {
+      "title": "SavedArticle",
+      "description": "A retail news article, evergreen guide, or job posting bookmarked by a signed-in Brick user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["news", "classic", "job"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "regionOrCompany": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "publishedAt": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "itemId",
+        "kind",
+        "title",
+        "url",
+        "source",
+        "regionOrCompany",
+        "summary",
+        "publishedAt",
+        "savedAt"
+      ]
+    },
+    "SavedAiNote": {
+      "title": "SavedAiNote",
+      "description": "A curated chapter insight, AI-generated takeaway, script, or field note saved by a signed-in Brick user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chapterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chapterTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "snippetType": {
+          "type": "string",
+          "enum": ["takeaway", "script", "example", "field-update"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        },
+        "stateRegion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sourceMode": {
+          "type": "string",
+          "enum": ["library", "ai"]
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "chapterId",
+        "chapterTitle",
+        "snippetType",
+        "content",
+        "stateRegion",
+        "sourceMode",
+        "savedAt"
+      ]
     }
   },
   "firestore": {
@@ -436,6 +557,14 @@
     "/users/{userId}/learning_progress/{moduleId}": {
       "schema": { "$ref": "#/entities/LearningProgress" },
       "description": "Per-user completion and confidence scores across knowledge base and salesperson training modules."
+    },
+    "/users/{userId}/saved_articles/{articleId}": {
+      "schema": { "$ref": "#/entities/SavedArticle" },
+      "description": "Saved retail news articles, evergreen guides, and job postings for a signed-in user."
+    },
+    "/users/{userId}/saved_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/SavedAiNote" },
+      "description": "Saved AI-curated insights, chapter takeaways, and store scripts for a signed-in user."
     },
     "/client_bootcamps/{bootcampId}": {
       "schema": { "$ref": "#/entities/ClientBootcamp" },

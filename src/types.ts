@@ -303,4 +303,127 @@ export interface PlaybookIdea {
   quickTip: string;
 }
 
-export type PortalTab = 'profiler' | 'training' | 'execution';
+export type PortalTab =
+  | 'profiler'
+  | 'training'
+  | 'execution'
+  | 'news'
+  | 'jobs'
+  | 'saved';
+
+export type NewsRegionScope =
+  | 'Tamil Nadu'
+  | 'South India'
+  | 'India Business'
+  | 'Global'
+  | 'Evergreen Classics';
+
+export interface RetailArticle {
+  id: string;
+  title: string;
+  url: string;
+  domain: string;
+  source: string;
+  region: NewsRegionScope;
+  kind: 'news' | 'classic';
+  publishedAt: string;
+  ageLabel: string;
+  summary: string;
+  points: number;
+  tags: string[];
+  evergreen?: boolean;
+}
+
+export type RetailJobRole =
+  | 'Store Manager'
+  | 'Cashier & Billing'
+  | 'Floor & Inventory'
+  | 'Warehouse & Ops'
+  | 'Procurement & Category';
+
+export interface RetailJob {
+  id: string;
+  title: string;
+  company: string;
+  location: string;
+  stateFocus: 'Tamil Nadu' | 'Kerala' | 'Andhra Pradesh' | 'South India' | 'India';
+  roleType: RetailJobRole;
+  url: string;
+  source: string;
+  publishedAt: string;
+  summary: string;
+  payHint?: string;
+}
+
+export interface BrickChapterUpdate {
+  id: string;
+  chapterId: string;
+  chapterNumber: string;
+  title: string;
+  takeaway: string;
+  actionHint: string;
+  sourceArticleTitle: string;
+  sourceUrl: string;
+  addedAt: string;
+}
+
+export type SetupGrowthField =
+  | 'headaches'
+  | 'competition'
+  | 'topGoals'
+  | 'digitalAssets';
+
+export interface BrickSetupGrowthItem {
+  id: string;
+  field: SetupGrowthField;
+  optionLabel: string;
+  rationale: string;
+  addedAt: string;
+}
+
+export interface BrickEvolutionLogEntry {
+  date: string;
+  summary: string;
+  articlesScanned: number;
+  updatesAdded: number;
+}
+
+export interface BrickEngineSnapshot {
+  version: number;
+  lastUpdatedAt: string;
+  lastChapterEvolutionAt: string;
+  sourceMode: 'live-server' | 'gist' | 'daily-snapshot' | 'seed';
+  gistConfigured: boolean;
+  articles: RetailArticle[];
+  jobs: RetailJob[];
+  chapterUpdates: BrickChapterUpdate[];
+  setupGrowth: BrickSetupGrowthItem[];
+  evolutionLog: BrickEvolutionLogEntry[];
+}
+
+export interface SavedArticleRecord {
+  id: string;
+  ownerId: string;
+  itemId: string;
+  kind: 'news' | 'classic' | 'job';
+  title: string;
+  url: string;
+  source: string;
+  regionOrCompany: string;
+  summary: string;
+  publishedAt: string;
+  savedAt?: unknown;
+}
+
+export interface SavedAiNoteRecord {
+  id: string;
+  ownerId: string;
+  chapterId: string;
+  chapterTitle: string;
+  snippetType: 'takeaway' | 'script' | 'example' | 'field-update';
+  content: string;
+  stateRegion: string;
+  sourceMode: ContentSourceMode;
+  savedAt?: unknown;
+}
+

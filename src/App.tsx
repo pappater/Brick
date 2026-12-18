@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LiveExecutionView } from './components/LiveExecutionView';
+import { RetailJobsView } from './components/RetailJobsView';
+import { RetailNewsView } from './components/RetailNewsView';
+import { SavedLibraryView } from './components/SavedLibraryView';
 import { StoreProfilerWizard } from './components/StoreProfilerWizard';
 import { TrainingGuideView } from './components/TrainingGuideView';
+import { BRICK_ENGINE_SEED } from './data/brickEngineSeed';
 import { usePortalData } from './hooks/usePortalData';
 import {
   buildPlanFromAiPayload,
@@ -15,12 +19,21 @@ import {
   saveCachedAiPlan,
 } from './utils/aiClient';
 import { generatePersonalizedAcademy } from './utils/bootcampGenerator';
+import {
+  evolveBrickChaptersNow,
+  fetchBrickFeed,
+  loadCachedBrickSnapshot,
+  refreshBrickFeed,
+} from './utils/brickClient';
 import type {
   AiAcademyPlanPayload,
+  BrickEngineSnapshot,
   ClientBootcampRecord,
   ContentSourceMode,
   PersonalizedChapter,
   PortalTab,
+  RetailArticle,
+  RetailJob,
   StoreIntakeProfile,
   TrainingChapter,
 } from './types';
@@ -33,6 +46,13 @@ function PortalShell() {
   const [focusedChapterId, setFocusedChapterId] = useState<string | null>(null);
   const [savingBootcamp, setSavingBootcamp] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const [brickSnapshot, setBrickSnapshot] = useState<BrickEngineSnapshot>(() =>
+    loadCachedBrickSnapshot() || BRICK_ENGINE_SEED
+  );
+  const [brickLoading, setBrickLoading] = useState(false);
+  const [brickRefreshing, setBrickRefreshing] = useState(false);
+  const [brickEvolving, setBrickEvolving] = useState(false);
 
   const [contentMode, setContentMode] = useState<ContentSourceMode>(() => {
     try {
@@ -64,10 +84,15 @@ function PortalShell() {
     savedBootcamps,
     activeBootcampId,
     setActiveBootcampId,
+    savedArticles,
+    savedNotes,
     signInWithGoogle,
     signOutUser,
     saveClientBootcamp,
     toggleBootcampSopStep,
+    toggleSaveArticle,
+    saveAiNote,
+    deleteSavedNote,
     upsertLearningProgress,
   } = usePortalData();
 
@@ -84,6 +109,74 @@ function PortalShell() {
       // ignore storage errors
     }
   }, [contentMode]);
+
+  // Auto-refresh Brick Engine snapshot on visit (works on Express live server + GitHub Pages daily JSON)
+  useEffect(() => {
+    let active = true;
+    setBrickLoading(true);
+    fetchBrickFeed()
+      .then((snap) => {
+        if (active) setBrickSnapshot(snap);
+      })
+      .finally(() => {
+        if (active) setBrickLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleRefreshBrick = useCallback(async () => {
+    setBrickRefreshing(true);
+    try {
+      const { snapshot } = await refreshBrickFeed();
+      setBrickSnapshot(snapshot);
+    } finally {
+      setBrickRefreshing(false);
+    }
+  }, []);
+
+  const handleEvolveBrick = useCallback(async () => {
+    setBrickEvolving(true);
+    try {
+      const { snapshot } = await evolveBrickChaptersNow();
+      setBrickSnapshot(snapshot);
+    } finally {
+      setBrickEvolving(false);
+    }
+  }, []);
+
+  const handleToggleSaveArticleItem = useCallback(
+    async (art: RetailArticle) => {
+      await toggleSaveArticle({
+        itemId: art.id,
+        kind: art.kind,
+        title: art.title,
+        url: art.url,
+        source: art.source,
+        regionOrCompany: art.region,
+        summary: art.summary,
+        publishedAt: art.publishedAt,
+      });
+    },
+    [toggleSaveArticle]
+  );
+
+  const handleToggleSaveJobItem = useCallback(
+    async (job: RetailJob) => {
+      await toggleSaveArticle({
+        itemId: job.id,
+        kind: 'job',
+        title: job.title,
+        url: job.url,
+        source: job.source,
+        regionOrCompany: `${job.company} · ${job.location}`,
+        summary: job.summary,
+        publishedAt: job.publishedAt,
+      });
+    },
+    [toggleSaveArticle]
+  );
 
   const activeFingerprint = activeBootcamp ? getProfileFingerprint(activeBootcamp) : '';
   const activeCacheKey = activeBootcamp ? `${activeBootcamp.id}_${activeFingerprint}` : '';
@@ -272,24 +365,46 @@ function PortalShell() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#ECECE6] text-[#171717]">
-      {/* Ultra-Minimal Non-Sticky Editorial Micro-Row (Matches Tacto Studio Aesthetic) */}
-      <div className="max-w-[1160px] w-full mx-auto px-5 sm:px-10 pt-6 sm:pt-8 no-print">
-        <div className="flex items-center justify-between gap-4 text-[11px] sm:text-xs font-mono uppercase tracking-[0.14em]">
-          <button
-            type="button"
-            onClick={() => handleNavigate(activeBootcamp ? 'training' : 'profiler')}
-            className="text-[#171717] font-medium lowercase tracking-tight text-sm hover:opacity-70 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
-          >
-            kadaigrowth /
-          </button>
-
+      {/* Ultra-Minimal Non-Sticky Editorial Top Bar */}
+      <header className="max-w-[1160px] w-full mx-auto px-5 sm:px-10 pt-6 sm:pt-8 no-print">
+        <div className="flex items-center justify-between gap-4 sm:gap-8 text-[11px] sm:text-xs font-mono uppercase tracking-[0.14em]">
           <button
             type="button"
             onClick={() => handleNavigate('profiler')}
-            className="text-[#1E40AF] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+            className="text-[#171717] font-medium lowercase tracking-tight text-base hover:opacity-70 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
           >
-            {activeBootcamp ? 'EDIT STORE' : 'STORE SETUP'}
+            brick /
           </button>
+
+          <nav aria-label="Primary sections" className="flex items-center gap-4 sm:gap-6">
+            <button
+              type="button"
+              onClick={() => handleNavigate('news')}
+              className={`hover:underline cursor-pointer whitespace-nowrap shrink-0 ${
+                activeTab === 'news' ? 'text-[#171717] underline underline-offset-4' : 'text-[#1E40AF]'
+              }`}
+            >
+              NEWS
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavigate('jobs')}
+              className={`hover:underline cursor-pointer whitespace-nowrap shrink-0 ${
+                activeTab === 'jobs' ? 'text-[#171717] underline underline-offset-4' : 'text-[#1E40AF]'
+              }`}
+            >
+              JOBS
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavigate('saved')}
+              className={`hidden sm:inline-block hover:underline cursor-pointer whitespace-nowrap shrink-0 ${
+                activeTab === 'saved' ? 'text-[#171717] underline underline-offset-4' : 'text-[#1E40AF]'
+              }`}
+            >
+              SAVED
+            </button>
+          </nav>
 
           <button
             type="button"
@@ -307,7 +422,7 @@ function PortalShell() {
             aria-label="Manual navigation and store options"
             className="mt-6 pt-6 pb-8 border-t border-b border-[#171717]/20 space-y-8"
           >
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
               <button
                 type="button"
                 onClick={() => handleNavigate('profiler')}
@@ -331,7 +446,7 @@ function PortalShell() {
                 </div>
                 <div className="text-xs font-mono text-zinc-600 tabular-nums">
                   {activeBootcamp
-                    ? `${studiedChapters}/${totalChapters} chapters studied`
+                    ? `${studiedChapters}/${totalChapters} chapters · +${brickSnapshot.chapterUpdates.length} Brick updates`
                     : 'Create store profile first'}
                 </div>
               </button>
@@ -359,8 +474,47 @@ function PortalShell() {
                   {allTrainingDone
                     ? 'Unlocked · Ready for shop floor'
                     : activeBootcamp
-                      ? `Locked · Study all ${totalChapters} chapters to unlock (${studiedChapters}/${totalChapters})`
+                      ? `Locked · Study all ${totalChapters} chapters (${studiedChapters}/${totalChapters})`
                       : 'Locked until all training is done'}
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleNavigate('news')}
+                className="text-left group cursor-pointer space-y-1"
+              >
+                <div className="font-display text-2xl sm:text-3xl font-normal tracking-tight text-[#171717] group-hover:text-[#1E40AF] transition-colors">
+                  ↘ Retail Wire
+                </div>
+                <div className="text-xs font-mono text-zinc-600 tabular-nums">
+                  TN, South India, India & Global articles ({brickSnapshot.articles.length})
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleNavigate('jobs')}
+                className="text-left group cursor-pointer space-y-1"
+              >
+                <div className="font-display text-2xl sm:text-3xl font-normal tracking-tight text-[#171717] group-hover:text-[#1E40AF] transition-colors">
+                  ↘ Retail Jobs
+                </div>
+                <div className="text-xs font-mono text-zinc-600 tabular-nums">
+                  DMart, Reliance Digital, Smart & Ops ({brickSnapshot.jobs.length})
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleNavigate('saved')}
+                className="text-left group cursor-pointer space-y-1"
+              >
+                <div className="font-display text-2xl sm:text-3xl font-normal tracking-tight text-[#171717] group-hover:text-[#1E40AF] transition-colors">
+                  ↘ Saved Library
+                </div>
+                <div className="text-xs font-mono text-zinc-600 tabular-nums">
+                  {savedBootcamps.length} stores · {savedArticles.length} bookmarks · {savedNotes.length} notes
                 </div>
               </button>
             </div>
@@ -439,7 +593,7 @@ function PortalShell() {
             </div>
           </nav>
         )}
-      </div>
+      </header>
 
       <main className="flex-1 max-w-[1160px] w-full mx-auto px-5 sm:px-10 pt-10 sm:pt-14 pb-20 space-y-12">
         {authError && (
@@ -460,6 +614,7 @@ function PortalShell() {
               setAiChapterError(null);
               setContentMode(mode);
             }}
+            setupGrowth={brickSnapshot.setupGrowth}
             hasExistingStore={Boolean(activeBootcamp)}
             studiedChapters={studiedChapters}
             totalChapters={totalChapters}
@@ -499,6 +654,9 @@ function PortalShell() {
             aiChapterLoadingId={aiChapterLoadingId}
             aiChapterError={aiChapterError}
             onEnsureAiChapter={ensureAiChapter}
+            chapterUpdates={brickSnapshot.chapterUpdates}
+            savedNotes={savedNotes}
+            onSaveNote={saveAiNote}
             learningProgress={learningProgress}
             initialChapterId={focusedChapterId}
             onToggleChapterStudied={async (chapterId, nextStudied) => {
@@ -553,9 +711,74 @@ function PortalShell() {
             }}
           />
         )}
+
+        {activeTab === 'news' && (
+          <RetailNewsView
+            snapshot={brickSnapshot}
+            loading={brickLoading}
+            refreshing={brickRefreshing}
+            evolving={brickEvolving}
+            savedArticles={savedArticles}
+            isSignedIn={Boolean(user)}
+            onRefreshFeed={handleRefreshBrick}
+            onEvolveChapters={handleEvolveBrick}
+            onToggleSaveArticle={handleToggleSaveArticleItem}
+            onOpenSaved={() => handleNavigate('saved')}
+          />
+        )}
+
+        {activeTab === 'jobs' && (
+          <RetailJobsView
+            snapshot={brickSnapshot}
+            refreshing={brickRefreshing}
+            savedArticles={savedArticles}
+            onRefreshFeed={handleRefreshBrick}
+            onToggleSaveJob={handleToggleSaveJobItem}
+            onOpenSaved={() => handleNavigate('saved')}
+          />
+        )}
+
+        {activeTab === 'saved' && (
+          <SavedLibraryView
+            isSignedIn={Boolean(user)}
+            userEmail={user?.email}
+            onSignIn={signInWithGoogle}
+            savedBootcamps={savedBootcamps}
+            activeBootcampId={activeBootcamp?.id || ''}
+            onSelectBootcamp={(id) => {
+              setAiPlanError(null);
+              setAiChapterError(null);
+              setActiveBootcampId(id);
+            }}
+            onEditBootcamp={(id) => {
+              setEditingBootcampId(id);
+              handleNavigate('profiler');
+            }}
+            onNewStore={() => {
+              setEditingBootcampId(null);
+              handleNavigate('profiler');
+            }}
+            savedArticles={savedArticles}
+            savedNotes={savedNotes}
+            onRemoveArticle={async (item) => {
+              await toggleSaveArticle({
+                itemId: item.itemId || item.id,
+                kind: item.kind,
+                title: item.title,
+                url: item.url,
+                source: item.source,
+                regionOrCompany: item.regionOrCompany,
+                summary: item.summary,
+                publishedAt: item.publishedAt,
+              });
+            }}
+            onRemoveNote={deleteSavedNote}
+            onNavigate={handleNavigate}
+          />
+        )}
       </main>
 
-      {/* Quiet Editorial Split Footer (Mirrors Reference Directory & Scroll-to-Top) */}
+      {/* Quiet Editorial Split Footer */}
       <footer className="bg-[#E4E8EE] border-t border-[#171717]/15 text-[#171717] no-print">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-10 py-10 sm:py-12 space-y-8">
           <div className="flex justify-end">
@@ -587,26 +810,40 @@ function PortalShell() {
               </button>
             </div>
 
-            <span className="font-mono text-xs text-zinc-500 pt-1">M</span>
-            <div>
+            <span className="font-mono text-xs text-zinc-500 pt-1">W</span>
+            <div className="space-y-1">
               <button
                 type="button"
-                onClick={() => handleNavigate('training')}
-                className="text-[#1E40AF] hover:underline cursor-pointer"
+                onClick={() => handleNavigate('news')}
+                className="text-[#1E40AF] hover:underline cursor-pointer block"
               >
-                ↘ Training Manual ({studiedChapters}/{totalChapters || 18})
+                ↘ Retail Wire ({brickSnapshot.articles.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('jobs')}
+                className="text-[#1E40AF] hover:underline cursor-pointer block"
+              >
+                ↘ Retail Jobs ({brickSnapshot.jobs.length})
               </button>
             </div>
 
-            <span className="font-mono text-xs text-zinc-500 pt-1">E</span>
-            <div>
+            <span className="font-mono text-xs text-zinc-500 pt-1">M</span>
+            <div className="space-y-1">
+              <button
+                type="button"
+                onClick={() => handleNavigate('training')}
+                className="text-[#1E40AF] hover:underline cursor-pointer block"
+              >
+                ↘ Training Manual ({studiedChapters}/{totalChapters || 18})
+              </button>
               <button
                 type="button"
                 disabled={!allTrainingDone}
                 onClick={() => {
                   if (allTrainingDone) handleNavigate('execution');
                 }}
-                className={` ${
+                className={`block ${
                   allTrainingDone
                     ? 'text-[#1E40AF] hover:underline cursor-pointer'
                     : 'text-zinc-500 cursor-not-allowed'
@@ -620,7 +857,7 @@ function PortalShell() {
           </div>
 
           <div className="text-xs font-mono text-zinc-600 pt-4">
-            © KadaiGrowth · End-to-End Retail Documentation
+            © Brick · Self-Growing Retail Engine & Manual
           </div>
         </div>
       </footer>

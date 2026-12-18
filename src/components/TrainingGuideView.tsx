@@ -3,6 +3,7 @@ import { Check, Copy, ExternalLink, RefreshCw } from 'lucide-react';
 import { STATE_REGION_OPTIONS } from '../data/tnBootcampRepo';
 import { computeStoreEconomics } from '../utils/bootcampGenerator';
 import type {
+  BrickChapterUpdate,
   ClientBootcampRecord,
   ContentSourceMode,
   GeneratedAcademyPlan,
@@ -11,6 +12,7 @@ import type {
   PersonalizedChapter,
   PortalTab,
   RetailPillar,
+  SavedAiNoteRecord,
   StateRegion,
 } from '../types';
 
@@ -28,6 +30,16 @@ interface TrainingGuideViewProps {
   aiChapterLoadingId: string | null;
   aiChapterError: string | null;
   onEnsureAiChapter: (chapter: PersonalizedChapter, force?: boolean) => void;
+  chapterUpdates?: BrickChapterUpdate[];
+  savedNotes?: SavedAiNoteRecord[];
+  onSaveNote?: (input: {
+    chapterId: string;
+    chapterTitle: string;
+    snippetType: SavedAiNoteRecord['snippetType'];
+    content: string;
+    stateRegion: string;
+    sourceMode: ContentSourceMode;
+  }) => Promise<unknown>;
   learningProgress: Record<string, LearningProgressRecord>;
   initialChapterId?: string | null;
   onToggleChapterStudied: (chapterId: string, nextStudied: boolean) => Promise<void>;
@@ -153,6 +165,9 @@ export function TrainingGuideView({
   aiChapterLoadingId,
   aiChapterError,
   onEnsureAiChapter,
+  chapterUpdates = [],
+  savedNotes = [],
+  onSaveNote,
   learningProgress,
   initialChapterId,
   onToggleChapterStudied,
@@ -170,6 +185,7 @@ export function TrainingGuideView({
   const [activeChapterId, setActiveChapterId] = useState<string>(initialChapterId || '');
   const [scriptToneOverride, setScriptToneOverride] = useState<LanguageTone | null>(null);
   const [copiedScript, setCopiedScript] = useState(false);
+  const [savedFeedbackKey, setSavedFeedbackKey] = useState<string | null>(null);
 
   const initialPrefs = useMemo(() => loadReaderPrefs(), []);
   const [fontScale, setFontScale] = useState<FontScaleId>(initialPrefs.fontScale);
@@ -301,6 +317,36 @@ export function TrainingGuideView({
   const isActiveStudied = activeChapter
     ? Boolean(learningProgress[activeChapter.id]?.completed)
     : false;
+
+  const matchingUpdates = useMemo(() => {
+    if (!activeChapter) return [];
+    return chapterUpdates.filter(
+      (u) =>
+        u.chapterId === activeChapter.id ||
+        u.chapterNumber === activeChapter.chapterNumber
+    );
+  }, [activeChapter, chapterUpdates]);
+
+  const isSnippetSaved = (content: string) =>
+    savedNotes.some((n) => n.content === content.trim());
+
+  const handleSaveSnippet = async (
+    key: string,
+    snippetType: SavedAiNoteRecord['snippetType'],
+    content: string
+  ) => {
+    if (!activeChapter || !onSaveNote) return;
+    await onSaveNote({
+      chapterId: activeChapter.id,
+      chapterTitle: `${activeChapter.chapterNumber}. ${activeChapter.title}`,
+      snippetType,
+      content,
+      stateRegion: activeState,
+      sourceMode: contentMode,
+    });
+    setSavedFeedbackKey(key);
+    window.setTimeout(() => setSavedFeedbackKey(null), 1600);
+  };
 
   const handleCopyScript = async (text: string) => {
     try {
@@ -782,9 +828,33 @@ export function TrainingGuideView({
               <>
                 {/* 1. Core Guide */}
                 <section className="space-y-7">
-                  <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
-                    01. Core Guide
-                  </h2>
+                  <div className="flex items-center justify-between gap-4">
+                    <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
+                      01. Core Guide
+                    </h2>
+                    {onSaveNote && activeChapter.overviewParagraphs[0] && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleSaveSnippet(
+                            'core-summary',
+                            'takeaway',
+                            activeChapter.overviewParagraphs.join(' ').replace(/\*\*/g, '')
+                          )
+                        }
+                        className={`font-mono text-xs underline underline-offset-4 cursor-pointer no-print ${
+                          isDark ? 'text-zinc-300 hover:text-white' : 'text-[#1E40AF]'
+                        }`}
+                      >
+                        {savedFeedbackKey === 'core-summary' ||
+                        isSnippetSaved(
+                          activeChapter.overviewParagraphs.join(' ').replace(/\*\*/g, '')
+                        )
+                          ? 'Saved ✓'
+                          : 'Save Core Insight'}
+                      </button>
+                    )}
+                  </div>
                   <div
                     className={`space-y-7 ${
                       isDark ? 'text-zinc-200' : 'text-[#171717]'
@@ -796,6 +866,86 @@ export function TrainingGuideView({
                   </div>
                 </section>
 
+                {/* Brick Engine Growing Field Updates */}
+                {matchingUpdates.length > 0 && (
+                  <section
+                    className={`border-t pt-12 space-y-6 ${
+                      isDark ? 'border-zinc-800' : 'border-[#171717]/20'
+                    }`}
+                  >
+                    <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
+                      Brick Engine · Weekly Field Updates ({matchingUpdates.length})
+                    </h2>
+                    <div
+                      className={`divide-y ${
+                        isDark ? 'divide-zinc-800' : 'divide-[#171717]/15'
+                      }`}
+                    >
+                      {matchingUpdates.map((upd) => {
+                        const noteText = `${upd.title} — ${upd.takeaway} Action: ${upd.actionHint}`;
+                        const saved =
+                          savedFeedbackKey === upd.id || isSnippetSaved(noteText);
+                        return (
+                          <div key={upd.id} className="py-5 first:pt-0 space-y-2.5">
+                            <div className="flex flex-wrap items-baseline justify-between gap-2">
+                              <h3
+                                className={`font-display text-xl sm:text-2xl font-normal ${
+                                  isDark ? 'text-white' : 'text-[#171717]'
+                                }`}
+                              >
+                                {upd.title}
+                              </h3>
+                              <span className="font-mono text-xs text-zinc-500">
+                                Added {upd.addedAt.slice(0, 10)}
+                              </span>
+                            </div>
+                            <p
+                              className={`${
+                                isDark ? 'text-zinc-300' : 'text-zinc-700'
+                              } ${activeScale.detailClass}`}
+                            >
+                              {upd.takeaway}
+                            </p>
+                            <p
+                              className={`font-medium ${
+                                isDark ? 'text-white' : 'text-[#171717]'
+                              } ${activeScale.tableClass}`}
+                            >
+                              Store Step: {upd.actionHint}
+                            </p>
+                            <div className="flex flex-wrap items-center gap-4 text-xs font-mono no-print">
+                              <a
+                                href={upd.sourceUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`hover:underline ${
+                                  isDark ? 'text-zinc-300' : 'text-[#1E40AF]'
+                                }`}
+                              >
+                                Source: {upd.sourceArticleTitle.slice(0, 68)}
+                                {upd.sourceArticleTitle.length > 68 ? '...' : ''}
+                              </a>
+                              {onSaveNote && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleSaveSnippet(upd.id, 'field-update', noteText)
+                                  }
+                                  className={`underline cursor-pointer ${
+                                    isDark ? 'text-white' : 'text-[#171717]'
+                                  }`}
+                                >
+                                  {saved ? 'Saved ✓' : 'Save Update'}
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </section>
+                )}
+
                 {/* 2. Worked Rupee Example */}
                 {activeChapter.workedExample && (
                   <section
@@ -803,9 +953,31 @@ export function TrainingGuideView({
                       isDark ? 'border-zinc-800' : 'border-[#171717]/20'
                     }`}
                   >
-                    <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
-                      02. Worked Store Math
-                    </h2>
+                    <div className="flex items-center justify-between gap-4">
+                      <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
+                        02. Worked Store Math
+                      </h2>
+                      {onSaveNote && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const ex = activeChapter.workedExample!;
+                            const formatted = `${ex.title}: ${ex.scenario} Steps: ${ex.calculationSteps.join(' | ')} Takeaway: ${ex.takeaway}`.replace(/\*\*/g, '');
+                            handleSaveSnippet('worked-math', 'example', formatted);
+                          }}
+                          className={`font-mono text-xs underline underline-offset-4 cursor-pointer no-print ${
+                            isDark ? 'text-zinc-300 hover:text-white' : 'text-[#1E40AF]'
+                          }`}
+                        >
+                          {savedFeedbackKey === 'worked-math' ||
+                          isSnippetSaved(
+                            `${activeChapter.workedExample.title}: ${activeChapter.workedExample.scenario} Steps: ${activeChapter.workedExample.calculationSteps.join(' | ')} Takeaway: ${activeChapter.workedExample.takeaway}`.replace(/\*\*/g, '')
+                          )
+                            ? 'Saved ✓'
+                            : 'Save Worked Math'}
+                        </button>
+                      )}
+                    </div>
                     <div className="space-y-4">
                       <h3
                         className={`font-display text-2xl sm:text-3xl font-normal ${
@@ -1073,25 +1245,48 @@ export function TrainingGuideView({
                       “{activeChapter.scripts[activeTone]}”
                     </p>
 
-                    <button
-                      type="button"
-                      onClick={() => handleCopyScript(activeChapter.scripts[activeTone])}
-                      className={`inline-flex items-center gap-2 text-sm font-mono underline underline-offset-4 cursor-pointer no-print ${
-                        isDark ? 'text-zinc-300 hover:text-white' : 'text-[#1E40AF]'
-                      }`}
-                    >
-                      {copiedScript ? (
-                        <>
-                          <Check className="w-4 h-4" />
-                          Copied Script
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-4 h-4" />
-                          Copy Script
-                        </>
+                    <div className="flex flex-wrap items-center gap-6 no-print">
+                      <button
+                        type="button"
+                        onClick={() => handleCopyScript(activeChapter.scripts[activeTone])}
+                        className={`inline-flex items-center gap-2 text-sm font-mono underline underline-offset-4 cursor-pointer ${
+                          isDark ? 'text-zinc-300 hover:text-white' : 'text-[#1E40AF]'
+                        }`}
+                      >
+                        {copiedScript ? (
+                          <>
+                            <Check className="w-4 h-4" />
+                            Copied Script
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-4 h-4" />
+                            Copy Script
+                          </>
+                        )}
+                      </button>
+
+                      {onSaveNote && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleSaveSnippet(
+                              `script-${activeTone}`,
+                              'script',
+                              activeChapter.scripts[activeTone]
+                            )
+                          }
+                          className={`text-sm font-mono underline underline-offset-4 cursor-pointer ${
+                            isDark ? 'text-zinc-200 hover:text-white' : 'text-[#171717]'
+                          }`}
+                        >
+                          {savedFeedbackKey === `script-${activeTone}` ||
+                          isSnippetSaved(activeChapter.scripts[activeTone])
+                            ? 'Script Saved ✓'
+                            : 'Save Script for Reference'}
+                        </button>
                       )}
-                    </button>
+                    </div>
                   </div>
 
                   <div className="space-y-4 no-print">

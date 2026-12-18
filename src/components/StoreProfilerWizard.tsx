@@ -23,6 +23,7 @@ import {
   TOP_90_DAY_GOALS,
 } from '../data/tnBootcampRepo';
 import type {
+  BrickSetupGrowthItem,
   ContentSourceMode,
   DeliveryPace,
   LanguageTone,
@@ -37,6 +38,7 @@ interface StoreProfilerWizardProps {
   saving?: boolean;
   contentMode: ContentSourceMode;
   onChangeContentMode: (mode: ContentSourceMode) => void;
+  setupGrowth?: BrickSetupGrowthItem[];
   hasExistingStore: boolean;
   studiedChapters: number;
   totalChapters: number;
@@ -71,6 +73,7 @@ export function StoreProfilerWizard({
   saving = false,
   contentMode,
   onChangeContentMode,
+  setupGrowth = [],
   hasExistingStore,
   studiedChapters,
   totalChapters,
@@ -86,6 +89,18 @@ export function StoreProfilerWizard({
     ...initialProfile,
     stateRegion: initialProfile?.stateRegion || DEFAULT_INTAKE_PROFILE.stateRegion,
   }));
+
+  const mergeGrowth = (base: string[], field: BrickSetupGrowthItem['field']) => {
+    const extras = setupGrowth
+      .filter((item) => item.field === field)
+      .map((item) => item.optionLabel);
+    return Array.from(new Set([...base, ...extras]));
+  };
+
+  const competitionOptions = mergeGrowth(COMPETITION_TYPES, 'competition');
+  const headacheOptions = mergeGrowth(OPERATIONAL_HEADACHES, 'headaches');
+  const digitalAssetOptions = mergeGrowth(DIGITAL_ASSETS, 'digitalAssets');
+  const topGoalOptions = mergeGrowth(TOP_90_DAY_GOALS, 'topGoals');
 
   const activeState: StateRegion = profile.stateRegion || 'Tamil Nadu';
   const activeStateMeta =
@@ -292,7 +307,7 @@ export function StoreProfilerWizard({
                   type="text"
                   value={profile.storeName}
                   onChange={(e) => setProfile((p) => ({ ...p, storeName: e.target.value }))}
-                  placeholder="Sri Lakshmi Provisions"
+                  placeholder="Enter your store name"
                   className="w-full py-2.5 text-lg sm:text-xl bg-transparent border-b border-[#171717]/30 focus:outline-none focus:border-[#171717]"
                 />
               </div>
@@ -305,7 +320,7 @@ export function StoreProfilerWizard({
                   type="text"
                   value={profile.ownerName}
                   onChange={(e) => setProfile((p) => ({ ...p, ownerName: e.target.value }))}
-                  placeholder="Ramesh / Anitha"
+                  placeholder="Enter owner or manager name"
                   className="w-full py-2.5 text-lg sm:text-xl bg-transparent border-b border-[#171717]/30 focus:outline-none focus:border-[#171717]"
                 />
               </div>
@@ -517,7 +532,7 @@ export function StoreProfilerWizard({
             <div className="space-y-3">
               <p className="text-lg sm:text-xl font-medium text-[#171717]">5. Nearby Competition</p>
               <div className="flex flex-wrap gap-2.5">
-                {COMPETITION_TYPES.map((comp) => {
+                {competitionOptions.map((comp) => {
                   const active = profile.competition.includes(comp);
                   return (
                     <button
@@ -672,7 +687,7 @@ export function StoreProfilerWizard({
             <div className="space-y-3">
               <p className="text-lg sm:text-xl font-medium text-[#171717]">4. Top Headaches</p>
               <div className="flex flex-wrap gap-2.5">
-                {OPERATIONAL_HEADACHES.map((h) => {
+                {headacheOptions.map((h) => {
                   const active = profile.headaches.includes(h);
                   return (
                     <button
@@ -890,7 +905,7 @@ export function StoreProfilerWizard({
                 1. Active Digital Assets
               </p>
               <div className="flex flex-wrap gap-2.5">
-                {DIGITAL_ASSETS.map((asset) => {
+                {digitalAssetOptions.map((asset) => {
                   const active = profile.digitalAssets.includes(asset);
                   return (
                     <button
@@ -925,7 +940,7 @@ export function StoreProfilerWizard({
                 </span>
               </div>
               <div className="flex flex-wrap gap-2.5">
-                {TOP_90_DAY_GOALS.map((goal) => {
+                {topGoalOptions.map((goal) => {
                   const active = profile.topGoals.includes(goal);
                   return (
                     <button
