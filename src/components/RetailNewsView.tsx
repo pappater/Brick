@@ -45,11 +45,20 @@ export function RetailNewsView({
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [showEngineNotes, setShowEngineNotes] = useState(false);
+  const [visibleLimit, setVisibleLimit] = useState(12);
 
   const savedIds = useMemo(
     () => new Set(savedArticles.map((item) => item.itemId || item.id)),
     [savedArticles]
   );
+
+  const regionCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: snapshot.articles.length };
+    for (const art of snapshot.articles) {
+      counts[art.region] = (counts[art.region] || 0) + 1;
+    }
+    return counts;
+  }, [snapshot.articles]);
 
   const filteredArticles = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -61,6 +70,9 @@ export function RetailNewsView({
         .includes(q);
     });
   }, [snapshot.articles, regionFilter, searchQuery]);
+
+  const visibleArticles = filteredArticles.slice(0, visibleLimit);
+  const hasMore = filteredArticles.length > visibleLimit;
 
   const updatedDate = snapshot.lastUpdatedAt
     ? new Date(snapshot.lastUpdatedAt).toLocaleString('en-IN', {
@@ -122,11 +134,12 @@ export function RetailNewsView({
               How Brick Engine Works · Zero Clutter + Daily Growth
             </div>
             <p className="leading-relaxed">
-              Brick combines <strong>real-time visit refresh</strong> (live India/TN/Global RSS feeds deduplicated by canonical URL & headline similarity) with a <strong>daily scheduled workflow</strong> that updates the stored snapshot (and optional archival GitHub Gist), pruning stale clutter while keeping evergreen classics and distilling weekly insights directly into your 18 Chapters and Store Setup choices.
+              Brick combines <strong>real-time visit refresh</strong> (live India/TN/Global RSS feeds deduplicated by canonical URL & headline similarity) with a <strong>daily scheduled workflow</strong> that updates the stored snapshot (and optional archival GitHub Gist), pruning stale clutter while keeping evergreen classics and distilling weekly insights directly into your chapters and Store Setup choices.
             </p>
             <div className="flex flex-wrap gap-6 text-xs font-mono text-zinc-600 tabular-nums">
               <span>Last Feed Refresh: {updatedDate}</span>
               <span>Articles Kept: {snapshot.articles.length}</span>
+              <span>Evergreen Classics: {regionCounts['Evergreen Classics'] || 0}</span>
               <span>Chapter Updates Added: {snapshot.chapterUpdates.length}</span>
               <span>Setup Growth Options: {snapshot.setupGrowth.length}</span>
               <span>Archive: {snapshot.gistConfigured ? 'GitHub Gist + Daily JSON' : 'Daily Snapshot JSON'}</span>
@@ -150,7 +163,10 @@ export function RetailNewsView({
               <button
                 key={scope}
                 type="button"
-                onClick={() => setRegionFilter(scope)}
+                onClick={() => {
+                  setRegionFilter(scope);
+                  setVisibleLimit(12);
+                }}
                 className={`cursor-pointer pb-0.5 border-b whitespace-nowrap ${
                   regionFilter === scope
                     ? 'border-[#171717] text-[#171717] font-semibold'
@@ -158,6 +174,9 @@ export function RetailNewsView({
                 }`}
               >
                 {scope}
+                <span className="font-mono text-xs text-zinc-500 ml-1 tabular-nums">
+                  ({regionCounts[scope] || 0})
+                </span>
               </button>
             ))}
           </div>
@@ -166,7 +185,10 @@ export function RetailNewsView({
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setVisibleLimit(12);
+              }}
               placeholder="Filter stories (GST, DMart, UPI, rice)..."
               className="w-full sm:w-64 py-1 text-sm bg-transparent border-b border-[#171717]/25 focus:outline-none focus:border-[#171717]"
             />
@@ -189,86 +211,105 @@ export function RetailNewsView({
           No stories match that filter. Switch back to All or clear search.
         </p>
       ) : (
-        <ol className="divide-y divide-[#171717]/15 border-b border-[#171717]/20">
-          {filteredArticles.map((art, index) => {
-            const isSaved = savedIds.has(art.id);
-            const isExpanded = expandedId === art.id;
-            const rank = String(index + 1).padStart(2, '0');
+        <div className="space-y-6">
+          <ol className="divide-y divide-[#171717]/15 border-b border-[#171717]/20">
+            {visibleArticles.map((art, index) => {
+              const isSaved = savedIds.has(art.id);
+              const isExpanded = expandedId === art.id;
+              const rank = String(index + 1).padStart(2, '0');
 
-            return (
-              <li key={art.id} className="py-5 space-y-2">
-                <div className="flex items-baseline gap-3 sm:gap-4">
-                  <span className="font-mono text-sm text-zinc-500 tabular-nums shrink-0">
-                    {rank}.
-                  </span>
-                  <div className="min-w-0 space-y-1.5 flex-1">
-                    <div className="text-lg sm:text-[21px] leading-snug text-[#171717]">
-                      <a
-                        href={art.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:underline font-medium inline"
-                      >
-                        {art.title}
-                      </a>
-                      <span className="font-mono text-xs text-zinc-500 ml-2">
-                        ({art.domain})
-                      </span>
-                    </div>
-
-                    {/* Clean Unboxed HN Metadata Line */}
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-zinc-600">
-                      <span className="tabular-nums">{art.points} pts</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{art.region}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{art.source}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{art.ageLabel}</span>
-                      <span aria-hidden="true">·</span>
-                      <button
-                        type="button"
-                        onClick={() => onToggleSaveArticle(art)}
-                        className={`cursor-pointer hover:underline ${
-                          isSaved ? 'text-[#171717] font-semibold' : 'text-[#1E40AF]'
-                        }`}
-                      >
-                        {isSaved ? 'saved ✓' : 'save'}
-                      </button>
-                      <span aria-hidden="true">·</span>
-                      <button
-                        type="button"
-                        onClick={() => setExpandedId(isExpanded ? null : art.id)}
-                        className="text-zinc-700 hover:underline cursor-pointer"
-                      >
-                        {isExpanded ? 'hide takeaway' : 'shop takeaway'}
-                      </button>
-                    </div>
-
-                    {isExpanded && (
-                      <div className="pt-3 pb-1 space-y-2 text-base sm:text-lg text-zinc-800 leading-relaxed max-w-2xl">
-                        <p>{art.summary}</p>
-                        <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-zinc-600">
-                          <a
-                            href={art.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[#1E40AF] hover:underline"
-                          >
-                            Read source article <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
-                          {!isSignedIn && (
-                            <span>Tip: Sign in via MENU to keep saved stories across devices.</span>
-                          )}
-                        </div>
+              return (
+                <li key={art.id} className="py-5 space-y-2">
+                  <div className="flex items-baseline gap-3 sm:gap-4">
+                    <span className="font-mono text-sm text-zinc-500 tabular-nums shrink-0">
+                      {rank}.
+                    </span>
+                    <div className="min-w-0 space-y-1.5 flex-1">
+                      <div className="text-lg sm:text-[21px] leading-snug text-[#171717]">
+                        <a
+                          href={art.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:underline font-medium inline"
+                        >
+                          {art.title}
+                        </a>
+                        <span className="font-mono text-xs text-zinc-500 ml-2">
+                          ({art.domain})
+                        </span>
                       </div>
-                    )}
+
+                      {/* Clean Unboxed HN Metadata Line */}
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-zinc-600">
+                        <span className="tabular-nums">{art.points} pts</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{art.region}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{art.source}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{art.ageLabel}</span>
+                        <span aria-hidden="true">·</span>
+                        <button
+                          type="button"
+                          onClick={() => onToggleSaveArticle(art)}
+                          className={`cursor-pointer hover:underline ${
+                            isSaved ? 'text-[#171717] font-semibold' : 'text-[#1E40AF]'
+                          }`}
+                        >
+                          {isSaved ? 'saved ✓' : 'save'}
+                        </button>
+                        <span aria-hidden="true">·</span>
+                        <button
+                          type="button"
+                          onClick={() => setExpandedId(isExpanded ? null : art.id)}
+                          className="text-zinc-700 hover:underline cursor-pointer"
+                        >
+                          {isExpanded ? 'hide takeaway' : 'shop takeaway'}
+                        </button>
+                      </div>
+
+                      {isExpanded && (
+                        <div className="pt-3 pb-1 space-y-2.5 text-base sm:text-lg text-zinc-800 leading-relaxed max-w-2xl">
+                          <p>{art.summary}</p>
+                          <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-zinc-600">
+                            <span>Topics: {art.tags.join(', ')}</span>
+                            <a
+                              href={art.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-[#1E40AF] hover:underline"
+                            >
+                              Read / search full story <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                            {!isSignedIn && (
+                              <span>Sign in via MENU to sync saved reading across devices.</span>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+                </li>
+              );
+            })}
+          </ol>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-zinc-600">
+            <span className="tabular-nums">
+              Showing {visibleArticles.length} of {filteredArticles.length}{' '}
+              {regionFilter === 'All' ? 'articles' : `${regionFilter} items`}
+            </span>
+            {hasMore && (
+              <button
+                type="button"
+                onClick={() => setVisibleLimit((prev) => prev + 12)}
+                className="px-4 py-2 border border-[#171717]/30 text-[#171717] hover:border-[#171717] cursor-pointer"
+              >
+                Load more ({filteredArticles.length - visibleLimit} remaining)
+              </button>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );

@@ -243,9 +243,9 @@ export function deduplicateArticles(items: RetailArticle[]): RetailArticle[] {
     });
   }
 
-  // Keep fresh news first (up to 32) + up to 8 evergreen classics
-  const freshNews = kept.filter((a) => a.kind === 'news').slice(0, 32);
-  const classics = kept.filter((a) => a.kind === 'classic').slice(0, 8);
+  // Keep fresh news first (up to 40) + up to 24 evergreen classics
+  const freshNews = kept.filter((a) => a.kind === 'news').slice(0, 40);
+  const classics = kept.filter((a) => a.kind === 'classic').slice(0, 24);
   return [...freshNews, ...classics];
 }
 
@@ -267,7 +267,7 @@ export function deduplicateJobs(jobs: RetailJob[]): RetailJob[] {
     seen.add(key);
     out.push(job);
   }
-  return out.slice(0, 26);
+  return out.slice(0, 40);
 }
 
 function classifyJobCompany(title: string): {
@@ -280,13 +280,20 @@ function classifyJobCompany(title: string): {
   let company = 'Modern Retail Chain';
   if (lower.includes('dmart') || lower.includes('avenue supermarts')) company = 'DMart (Avenue Supermarts)';
   else if (lower.includes('reliance digital')) company = 'Reliance Digital';
-  else if (lower.includes('jiomart')) company = 'JioMart / Reliance Smart';
+  else if (lower.includes('jiomart') || lower.includes('reliance smart')) company = 'Reliance Smart / JioMart Retail';
   else if (lower.includes('reliance')) company = 'Reliance Retail';
   else if (lower.includes('spencer')) company = "Spencer's Retail";
   else if (lower.includes('more retail') || lower.includes('more supermarket')) company = 'More Retail';
+  else if (lower.includes('lulu')) company = 'LuLu Hypermarket';
+  else if (lower.includes('ratnadeep')) company = 'Ratnadeep Supermarket';
+  else if (lower.includes('croma')) company = 'Croma (Tata)';
+  else if (lower.includes('zudio') || lower.includes('trent') || lower.includes('westside')) company = 'Trent / Zudio';
+  else if (lower.includes('bigbasket') || lower.includes('bbnow')) company = 'BigBasket (BBNow)';
+  else if (lower.includes('instamart') || lower.includes('swiggy')) company = 'Swiggy Instamart';
   else if (lower.includes('blinkit')) company = 'Blinkit';
   else if (lower.includes('zepto')) company = 'Zepto';
   else if (lower.includes('metro')) company = 'Metro Wholesale';
+  else if (lower.includes('nilgiris') || lower.includes('heritage')) company = 'Nilgiris / Heritage Fresh';
 
   let roleType: RetailJobRole = 'Floor & Inventory';
   if (lower.includes('manager') || lower.includes('lead') || lower.includes('supervisor')) {
@@ -343,8 +350,8 @@ function synthesizeKnowledgeGrowth(
   }[] = [
     {
       keywords: ['gst', 'fssai', 'plastic', 'tax', 'compliance'],
-      chapterId: 'ch-07',
-      chapterNumber: '07',
+      chapterId: 'ch-05-tn-compliance-gst',
+      chapterNumber: '05',
       title: 'Loose Pre-Pack Date Stamps & Carry-Bag Compliance Check',
       takeaway: 'Recent municipal and food-safety drives prioritize clear packed-date labels on store-sealed staples and compliant non-plastic carry bags.',
       actionHint: 'Check all store-packed 500g/1kg dal pouches this week for shop name, weight, and packed-month stamp.',
@@ -354,8 +361,8 @@ function synthesizeKnowledgeGrowth(
     },
     {
       keywords: ['quick commerce', 'blinkit', 'zepto', 'instamart', '10-minute', 'delivery'],
-      chapterId: 'ch-17',
-      chapterNumber: '17',
+      chapterId: 'ch-18-delivery-packaging-recovery',
+      chapterNumber: '18',
       title: 'Beat 10-Min Apps With Fixed Batch Windows & Loose-Gram Trust',
       takeaway: 'Neighborhood stores keep family orders by eliminating surge/handling fees and offering custom loose weights unavailable on dark-store apps.',
       actionHint: 'Pin a morning 11 AM & evening 6 PM zero-fee WhatsApp delivery notice at your billing desk.',
@@ -365,8 +372,8 @@ function synthesizeKnowledgeGrowth(
     },
     {
       keywords: ['private label', 'dmart', 'reliance', 'margin', 'staples'],
-      chapterId: 'ch-05',
-      chapterNumber: '05',
+      chapterId: 'ch-03-sourcing-wholesale',
+      chapterNumber: '03',
       title: 'In-House Graded Staple Packs Lift Margin to 18–24%',
       takeaway: 'Organized chains grow gross profit on unbranded pulses, poha, and spices; single-store owners can mirror this with sieved, clean-sealed house packs.',
       actionHint: 'Display 3 house-graded staple pouches right beside national brands at eye level.',
@@ -376,8 +383,8 @@ function synthesizeKnowledgeGrowth(
     },
     {
       keywords: ['upi', 'rbi', 'credit', 'digital payment', 'working capital'],
-      chapterId: 'ch-09',
-      chapterNumber: '09',
+      chapterId: 'ch-11-cash-upi-udhar',
+      chapterNumber: '11',
       title: 'Clean UPI Ledger Flows Unlock Lower-Cost Bank Credit',
       takeaway: 'Consolidating counter QR settlements into a primary business account replaces expensive informal borrowing during festival stocking.',
       actionHint: 'Reconcile UPI soundbox totals with drawer cash every night at closing.',
@@ -387,7 +394,7 @@ function synthesizeKnowledgeGrowth(
     },
     {
       keywords: ['inflation', 'tomato', 'onion', 'dal', 'pulse', 'oil', 'mandi', 'wholesale'],
-      chapterId: 'ch-04',
+      chapterId: 'ch-04-pricing-offers',
       chapterNumber: '04',
       title: 'Weekly Mandi Price Swing Shield for Thin-Margin Staples',
       takeaway: 'Volatile edible oil and dal wholesale rates compress fixed-MRP cash flow unless buffer stock is bought on 7–10 day cycles.',
@@ -398,8 +405,8 @@ function synthesizeKnowledgeGrowth(
     },
     {
       keywords: ['fmcg', 'sachet', 'small pack', 'rural', 'urban', 'demand', 'shrinkage', 'expiry'],
-      chapterId: 'ch-11',
-      chapterNumber: '11',
+      chapterId: 'ch-10-fifo-inventory',
+      chapterNumber: '10',
       title: 'Balance ₹10 Trial Packs With Salary-Week Value Pouches',
       takeaway: 'Fresh demand cycles show shoppers buying smaller mid-month packs while saving larger family packs for 1st–7th salary week.',
       actionHint: 'Move 2-month slow-moving packs to front-counter combo clearance before expiry hits 30 days.',
@@ -707,7 +714,7 @@ export async function runBrickEngineCycle(options?: {
         l.includes('staff')
       );
     })
-    .slice(0, 12)
+    .slice(0, 14)
     .map((item) => {
       const meta = classifyJobCompany(item.cleanTitle);
       return {
@@ -718,6 +725,7 @@ export async function runBrickEngineCycle(options?: {
         stateFocus: meta.stateFocus,
         roleType: meta.roleType,
         url: item.link,
+        searchUrl: `https://www.google.com/search?q=${encodeURIComponent(`${meta.company} ${meta.roleType} jobs ${meta.stateFocus === 'India' ? 'India' : meta.stateFocus}`)}`,
         source: item.source,
         publishedAt: item.pubDate,
         summary: `Opening update surfaced via ${item.source}. Open link to check eligibility, location availability, and direct application portal.`,

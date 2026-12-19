@@ -202,6 +202,11 @@ export function LiveExecutionView({
 
         <div className="border-t border-[#171717]/35 pt-4 space-y-4">
           <p className="text-xl sm:text-2xl text-zinc-700 leading-[1.7]">{plan.headlineSummary}</p>
+          {plan.paceScheduleSummary && (
+            <p className="font-mono text-xs sm:text-sm text-zinc-600 leading-relaxed">
+              {plan.paceScheduleSummary}
+            </p>
+          )}
 
           <div className="flex flex-wrap items-center gap-6 text-xs font-mono uppercase tracking-[0.12em]">
             <button
@@ -265,12 +270,35 @@ export function LiveExecutionView({
 
       {/* Paced Shop-Floor Actions (Ruled Editorial Rows) */}
       <section className="space-y-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#171717]/25 pb-4">
-          <h2 className="font-display text-2xl sm:text-3xl font-normal text-[#171717]">
-            Shop-Floor Action Plan
-          </h2>
+        <div className="space-y-4 border-b border-[#171717]/25 pb-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <h2 className="font-display text-2xl sm:text-3xl font-normal text-[#171717]">
+              Shop-Floor Action Plan
+            </h2>
+            <span className="font-mono text-xs text-zinc-600 tabular-nums">
+              {plan.liveDays.length} {plan.liveDays.length === 1 ? 'Day' : 'Days'} Scheduled
+            </span>
+          </div>
 
-          <div className="flex items-center gap-4 overflow-x-auto font-mono text-xs sm:text-sm">
+          {plan.liveDays.length > 10 && (
+            <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-zinc-600">
+              <span className="uppercase text-zinc-500">Jump:</span>
+              {[1, 8, 15, 22, 29]
+                .filter((start) => start <= plan.liveDays.length)
+                .map((start, idx) => (
+                  <button
+                    key={start}
+                    type="button"
+                    onClick={() => setSelectedDay(start)}
+                    className="hover:underline text-[#1E40AF] cursor-pointer whitespace-nowrap"
+                  >
+                    Week {idx + 1} (D{start})
+                  </button>
+                ))}
+            </div>
+          )}
+
+          <div className="flex items-center gap-3.5 overflow-x-auto pb-1 font-mono text-xs sm:text-sm">
             <button
               type="button"
               onClick={() => setSelectedDay('all')}
@@ -280,7 +308,7 @@ export function LiveExecutionView({
                   : 'border-transparent text-zinc-500 hover:text-[#171717]'
               }`}
             >
-              All
+              All ({plan.liveDays.length})
             </button>
             {plan.liveDays.map((day) => (
               <button
@@ -293,7 +321,7 @@ export function LiveExecutionView({
                     : 'border-transparent text-zinc-500 hover:text-[#171717]'
                 }`}
               >
-                Session {day.dayNumber}
+                D{day.dayNumber}
               </button>
             ))}
           </div>
@@ -301,14 +329,19 @@ export function LiveExecutionView({
 
         <div className="space-y-12">
           {visibleDays.map((day) => (
-            <div key={day.dayNumber} className="space-y-8">
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="font-display text-2xl font-normal text-[#171717]">
-                  {day.dayTitle}
-                </h3>
-                <span className="font-mono text-xs text-zinc-500 tabular-nums">
-                  {day.chapters.length} topic{day.chapters.length > 1 ? 's' : ''}
-                </span>
+            <div key={day.dayNumber} className="space-y-6">
+              <div className="space-y-1.5">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="font-display text-2xl font-normal text-[#171717]">
+                    {day.dayTitle}
+                  </h3>
+                  <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                    {day.chapters.length} topic{day.chapters.length > 1 ? 's' : ''}
+                  </span>
+                </div>
+                {day.focusNote && (
+                  <p className="font-mono text-xs sm:text-sm text-zinc-600">{day.focusNote}</p>
+                )}
               </div>
 
               <div className="divide-y divide-[#171717]/15 border-t border-b border-[#171717]/15">

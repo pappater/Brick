@@ -194,52 +194,77 @@ export function buildPlanFromAiPayload(
   });
 
   // Order priority chapters first for Live Execution scheduling
+  const sortRank = (num: string) =>
+    num.startsWith('B') ? 100 + (parseInt(num.slice(1), 10) || 0) : Number(num) || 99;
   const prioritizedForLive = [...chapters].sort((a, b) => {
     if (a.isTopMatch !== b.isTopMatch) return a.isTopMatch ? -1 : 1;
-    return Number(a.chapterNumber) - Number(b.chapterNumber);
+    return sortRank(a.chapterNumber) - sortRank(b.chapterNumber);
   });
 
   const paceDayMap = {
     '1-day': 1,
     '5-day': 5,
-    '14-day': 7,
-    '30-day': 10,
+    '14-day': 14,
+    '30-day': 30,
   } as const;
 
   const dayCount = paceDayMap[profile.deliveryPace];
-  const chaptersPerDay =
-    profile.deliveryPace === '1-day'
-      ? Math.min(8, prioritizedForLive.length)
-      : profile.dailyLearningTime.includes('15 min')
-        ? 1
-        : 2;
-
-  const selectedLive = prioritizedForLive.slice(
-    0,
-    Math.min(prioritizedForLive.length, dayCount * chaptersPerDay)
-  );
-
   const liveDays: GeneratedAcademyPlan['liveDays'] = [];
-  for (let d = 0; d < dayCount; d++) {
-    const slice = selectedLive.slice(d * chaptersPerDay, (d + 1) * chaptersPerDay);
-    if (slice.length === 0) break;
 
-    let dayTitle = `Session ${d + 1} · ${slice[0].pillar}`;
-    if (profile.deliveryPace === '1-day') {
-      dayTitle = '1-Day AI Intensive Store Reset';
-    } else if (profile.deliveryPace === '5-day') {
-      dayTitle = `Day ${d + 1} · ${slice[0].pillar}`;
-    } else if (profile.deliveryPace === '14-day') {
-      dayTitle = `Days ${d * 2 + 1}–${d * 2 + 2} · ${slice[0].pillar}`;
-    } else {
-      dayTitle = `Days ${d * 3 + 1}–${d * 3 + 3} · ${slice[0].pillar}`;
-    }
-
+  if (profile.deliveryPace === '1-day') {
     liveDays.push({
-      dayNumber: d + 1,
-      dayTitle,
-      chapters: slice,
+      dayNumber: 1,
+      dayTitle: '1-Day AI Intensive Store Reset',
+      chapters: prioritizedForLive.slice(0, Math.min(10, prioritizedForLive.length)),
     });
+  } else if (profile.deliveryPace === '5-day') {
+    const perDay = Math.max(1, Math.ceil(prioritizedForLive.length / 5));
+    for (let d = 0; d < 5; d++) {
+      const slice = prioritizedForLive.slice(d * perDay, (d + 1) * perDay);
+      if (slice.length === 0) break;
+      liveDays.push({
+        dayNumber: d + 1,
+        dayTitle: `Day ${d + 1} · ${slice[0].pillar}`,
+        chapters: slice,
+      });
+    }
+  } else {
+    let chIdx = 0;
+    for (let d = 1; d <= dayCount; d++) {
+      const isWeeklyReview = d % 7 === 0 || d === dayCount;
+      if (isWeeklyReview && chIdx < prioritizedForLive.length && d !== dayCount) {
+        const recent = prioritizedForLive.slice(Math.max(0, chIdx - 2), chIdx);
+        liveDays.push({
+          dayNumber: d,
+          dayTitle: `Day ${d} · Weekly Audit & Habit Review`,
+          chapters: recent.length > 0 ? recent : [prioritizedForLive[0]],
+          focusNote: 'Review cash drawer, billing accuracy, and expiry box from this week.',
+        });
+      } else if (chIdx < prioritizedForLive.length) {
+        const ch = prioritizedForLive[chIdx];
+        liveDays.push({
+          dayNumber: d,
+          dayTitle: `Day ${d} · ${ch.pillar}`,
+          chapters: [ch],
+          focusNote: `Apply Chapter ${ch.chapterNumber}: ${ch.title}`,
+        });
+        chIdx++;
+      } else {
+        const reinforce = prioritizedForLive[(d - 1) % prioritizedForLive.length];
+        liveDays.push({
+          dayNumber: d,
+          dayTitle:
+            d === dayCount
+              ? `Day ${d} · Graduation & Monthly Review`
+              : `Day ${d} · Reinforcement (${reinforce.pillar})`,
+          chapters: [reinforce],
+          focusNote:
+            d === dayCount
+              ? 'Audit monthly sales, wastage, and credit ledger against Day-1 baseline.'
+              : `Lock in core habits from ${reinforce.title}.`,
+        });
+      }
+    }
   }
 
   const totalLiveSteps = liveDays.reduce(
@@ -248,9 +273,29 @@ export function buildPlanFromAiPayload(
     0
   );
 
+  const bonusChapterCount = chapters.filter((c) => Boolean(c.isConfigBonusChapter)).length;
+  const coreChapterCount = chapters.length - bonusChapterCount;
+  const totalConfigAdditions = chapters.reduce(
+    (sum, c) => sum + (c.configAdditions?.length || 0),
+    0
+  );
+
+  const paceScheduleSummary =
+    profile.deliveryPace === '1-day'
+      ? `1-Day AI Intensive combines all ${chapters.length} chapters into 1 focused checklist.`
+      : profile.deliveryPace === '5-day'
+        ? `5-Day AI Sprint bundles all ${chapters.length} chapters into 5 action days.`
+        : profile.deliveryPace === '14-day'
+          ? `14-Day AI Plan stretches rollout across 14 daily steps with weekly review pauses.`
+          : `30-Day AI Plan paces ${chapters.length} chapters across 30 calm daily milestones with weekly audits.`;
+
   return {
     profile,
     headlineSummary: payload.headlineSummary,
+    paceScheduleSummary,
+    coreChapterCount,
+    bonusChapterCount,
+    totalConfigAdditions,
     localityBrief: payload.localityBrief,
     whatsappTimingRule: payload.whatsappTimingRule,
     complianceReminders: payload.complianceReminders,

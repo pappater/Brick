@@ -136,7 +136,19 @@ export function StoreProfilerWizard({
 
   const scrollToForm = () => {
     const el = document.getElementById('profiler-form');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const goToStep = (nextStep: number) => {
+    const clamped = Math.max(0, Math.min(STEP_LABELS.length - 1, nextStep));
+    setStep(clamped);
+    window.requestAnimationFrame(() => {
+      scrollToForm();
+    });
   };
 
   return (
@@ -282,7 +294,7 @@ export function StoreProfilerWizard({
             <button
               key={label}
               type="button"
-              onClick={() => setStep(idx)}
+              onClick={() => goToStep(idx)}
               className={`font-mono text-xs sm:text-sm whitespace-nowrap shrink-0 pb-1 transition-colors cursor-pointer border-b-2 ${
                 step === idx
                   ? 'border-[#171717] text-[#171717] font-medium'
@@ -1033,7 +1045,7 @@ export function StoreProfilerWizard({
             {step > 0 && (
               <button
                 type="button"
-                onClick={() => setStep((s) => Math.max(0, s - 1))}
+                onClick={() => goToStep(step - 1)}
                 className="text-base sm:text-lg text-zinc-600 hover:text-[#171717] cursor-pointer"
               >
                 ← Back
@@ -1054,7 +1066,7 @@ export function StoreProfilerWizard({
           {step < 5 ? (
             <button
               type="button"
-              onClick={() => setStep((s) => Math.min(5, s + 1))}
+              onClick={() => goToStep(step + 1)}
               className="px-7 py-3.5 text-base sm:text-lg font-medium bg-[#171717] text-[#ECECE6] hover:bg-zinc-800 transition-colors cursor-pointer"
             >
               Next Step →

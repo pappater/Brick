@@ -132,12 +132,29 @@ export interface TrainingChapter {
   };
 }
 
+export interface ConfigAdditionItem {
+  id: string;
+  triggerField: string;
+  triggerValue: string;
+  title: string;
+  detail: string;
+  actionStep?: string;
+}
+
 export interface PersonalizedChapter extends TrainingChapter {
   score: number;
   isTopMatch: boolean;
   whyRecommended: string;
   aiGenerated?: boolean;
   aiLoaded?: boolean;
+  isConfigBonusChapter?: boolean;
+  bonusTriggerLabel?: string;
+  configAdditions?: ConfigAdditionItem[];
+  configComputedMath?: {
+    title: string;
+    lines: string[];
+    takeaway: string;
+  };
 }
 
 export interface FestivalPromoIdea {
@@ -152,6 +169,10 @@ export interface FestivalPromoIdea {
 export interface GeneratedAcademyPlan {
   profile: StoreIntakeProfile;
   headlineSummary: string;
+  paceScheduleSummary: string;
+  coreChapterCount: number;
+  bonusChapterCount: number;
+  totalConfigAdditions: number;
   localityBrief: string;
   whatsappTimingRule: string;
   complianceReminders: string[];
@@ -160,6 +181,7 @@ export interface GeneratedAcademyPlan {
     dayNumber: number;
     dayTitle: string;
     chapters: PersonalizedChapter[];
+    focusNote?: string;
   }[];
   customPromos: FestivalPromoIdea[];
   totalLiveSteps: number;
@@ -349,10 +371,15 @@ export interface RetailJob {
   stateFocus: 'Tamil Nadu' | 'Kerala' | 'Andhra Pradesh' | 'South India' | 'India';
   roleType: RetailJobRole;
   url: string;
+  searchUrl?: string;
   source: string;
   publishedAt: string;
   summary: string;
   payHint?: string;
+  experience?: string;
+  shiftType?: string;
+  skills?: string[];
+  howToApply?: string;
 }
 
 export interface BrickChapterUpdate {

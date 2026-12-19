@@ -80,6 +80,8 @@ function PortalShell() {
     authReady,
     user,
     authError,
+    clearAuthError,
+    signingIn,
     learningProgress,
     savedBootcamps,
     activeBootcampId,
@@ -583,10 +585,14 @@ function PortalShell() {
                 ) : (
                   <button
                     type="button"
-                    onClick={signInWithGoogle}
-                    className="text-[#1E40AF] hover:underline cursor-pointer"
+                    disabled={signingIn}
+                    onClick={() => {
+                      setMenuOpen(false);
+                      void signInWithGoogle();
+                    }}
+                    className="text-[#1E40AF] hover:underline cursor-pointer disabled:opacity-50"
                   >
-                    Sign in to Sync
+                    {signingIn ? 'Signing in...' : 'Sign in to Sync'}
                   </button>
                 )}
               </div>
@@ -597,8 +603,24 @@ function PortalShell() {
 
       <main className="flex-1 max-w-[1160px] w-full mx-auto px-5 sm:px-10 pt-10 sm:pt-14 pb-20 space-y-12">
         {authError && (
-          <div className="border-t border-b border-red-400 py-3 text-sm text-red-800">
-            Sign-in notice: {authError}
+          <div
+            role="alert"
+            className="border-t border-b border-red-400 py-3 px-1 flex items-start justify-between gap-4 text-sm text-red-800"
+          >
+            <div className="leading-relaxed">
+              <span className="font-mono text-xs uppercase tracking-wider mr-2">
+                Sign-in notice:
+              </span>
+              {authError}
+            </div>
+            <button
+              type="button"
+              onClick={clearAuthError}
+              aria-label="Dismiss sign-in notice"
+              className="font-mono text-xs uppercase tracking-wider text-red-800 hover:underline shrink-0 cursor-pointer"
+            >
+              Dismiss ×
+            </button>
           </div>
         )}
 

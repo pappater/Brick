@@ -181,6 +181,8 @@ export function TrainingGuideView({
 
   const [sortMode, setSortMode] = useState<'syllabus' | 'recommended'>('syllabus');
   const [selectedPillar, setSelectedPillar] = useState<'All' | RetailPillar>('All');
+  const [chapterOriginFilter, setChapterOriginFilter] = useState<'all' | 'extras' | 'core'>('all');
+  const [highlightConfigExtras, setHighlightConfigExtras] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeChapterId, setActiveChapterId] = useState<string>(initialChapterId || '');
   const [scriptToneOverride, setScriptToneOverride] = useState<LanguageTone | null>(null);
@@ -211,8 +213,19 @@ export function TrainingGuideView({
     if (!plan) return [];
     let list = [...plan.chapters];
 
+    const sortRank = (num: string) =>
+      num.startsWith('B') ? 100 + (parseInt(num.slice(1), 10) || 0) : Number(num) || 99;
+
     if (sortMode === 'syllabus') {
-      list.sort((a, b) => Number(a.chapterNumber) - Number(b.chapterNumber));
+      list.sort((a, b) => sortRank(a.chapterNumber) - sortRank(b.chapterNumber));
+    }
+
+    if (chapterOriginFilter === 'extras') {
+      list = list.filter(
+        (ch) => Boolean(ch.isConfigBonusChapter) || (ch.configAdditions?.length || 0) > 0
+      );
+    } else if (chapterOriginFilter === 'core') {
+      list = list.filter((ch) => !ch.isConfigBonusChapter);
     }
 
     if (selectedPillar !== 'All') {
@@ -226,6 +239,10 @@ export function TrainingGuideView({
           ch.title,
           ch.subtitle,
           ch.pillar,
+          ch.bonusTriggerLabel || '',
+          ...(ch.configAdditions?.map(
+            (a) => `${a.triggerField} ${a.triggerValue} ${a.title} ${a.detail}`
+          ) || []),
           ...ch.overviewParagraphs,
           ...(ch.workedExample
             ? [
@@ -250,7 +267,7 @@ export function TrainingGuideView({
     }
 
     return list;
-  }, [plan, sortMode, selectedPillar, searchQuery]);
+  }, [plan, sortMode, selectedPillar, chapterOriginFilter, searchQuery]);
 
   const activeChapter: PersonalizedChapter | null =
     filteredChapters.find((ch) => ch.id === activeChapterId) || filteredChapters[0] || null;
@@ -402,6 +419,22 @@ export function TrainingGuideView({
           <div className="flex flex-wrap items-center gap-5">
             <button
               type="button"
+              onClick={() => setHighlightConfigExtras((v) => !v)}
+              className={`cursor-pointer hover:underline ${
+                highlightConfigExtras
+                  ? isDark
+                    ? 'text-amber-200 font-semibold'
+                    : 'text-[#8A4B08] font-semibold'
+                  : isDark
+                    ? 'text-zinc-400'
+                    : 'text-zinc-500'
+              }`}
+            >
+              {highlightConfigExtras ? '● Highlights: ON' : '○ Highlights: OFF'}
+            </button>
+
+            <button
+              type="button"
               onClick={() => {
                 setOptionsOpen(false);
                 setIndexOpen((v) => !v);
@@ -427,6 +460,34 @@ export function TrainingGuideView({
             </button>
           </div>
         </div>
+
+        {/* Config Composition & Pace Summary (Transparent Testing Readout) */}
+        {plan && (
+          <div
+            className={`border-b pb-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 text-xs font-mono no-print ${
+              isDark ? 'border-zinc-800 text-zinc-400' : 'border-[#171717]/15 text-zinc-600'
+            }`}
+          >
+            <div className="tabular-nums">
+              <strong className={isDark ? 'text-white' : 'text-[#171717]'}>
+                {plan.coreChapterCount} Core
+              </strong>
+              {' + '}
+              <strong className={isDark ? 'text-amber-200' : 'text-[#8A4B08]'}>
+                {plan.bonusChapterCount} Config Bonus Chapter
+                {plan.bonusChapterCount === 1 ? '' : 's'}
+              </strong>
+              {' · '}
+              <strong className={isDark ? 'text-amber-200' : 'text-[#8A4B08]'}>
+                {plan.totalConfigAdditions} Config-Matched Point
+                {plan.totalConfigAdditions === 1 ? '' : 's'}
+              </strong>
+            </div>
+            <div className="sm:text-right max-w-md leading-relaxed">
+              {plan.paceScheduleSummary}
+            </div>
+          </div>
+        )}
 
         {/* Hidden Until Manually Selected: READER OPTIONS DRAWER */}
         {optionsOpen && (
@@ -660,7 +721,7 @@ export function TrainingGuideView({
                     sortMode === 'syllabus' ? 'underline font-semibold' : 'text-zinc-500'
                   }`}
                 >
-                  01–18
+                  Syllabus
                 </button>
                 <button
                   type="button"
@@ -674,23 +735,50 @@ export function TrainingGuideView({
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3 text-xs font-mono">
-              {PILLARS.map((pillar) => (
-                <button
-                  key={pillar}
-                  type="button"
-                  onClick={() => setSelectedPillar(pillar)}
-                  className={`cursor-pointer pb-0.5 border-b ${
-                    selectedPillar === pillar
-                      ? isDark
-                        ? 'border-white text-white'
-                        : 'border-[#171717] text-[#171717]'
-                      : 'border-transparent text-zinc-500 hover:text-zinc-800'
-                  }`}
-                >
-                  {pillar}
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+              <div className="flex flex-wrap gap-3">
+                {PILLARS.map((pillar) => (
+                  <button
+                    key={pillar}
+                    type="button"
+                    onClick={() => setSelectedPillar(pillar)}
+                    className={`cursor-pointer pb-0.5 border-b ${
+                      selectedPillar === pillar
+                        ? isDark
+                          ? 'border-white text-white'
+                          : 'border-[#171717] text-[#171717]'
+                        : 'border-transparent text-zinc-500 hover:text-zinc-800'
+                    }`}
+                  >
+                    {pillar}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-3 shrink-0">
+                {(
+                  [
+                    { id: 'all', label: 'All' },
+                    { id: 'extras', label: 'Config Extras Only' },
+                    { id: 'core', label: 'Core 18 Only' },
+                  ] as const
+                ).map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setChapterOriginFilter(tab.id)}
+                    className={`cursor-pointer pb-0.5 border-b whitespace-nowrap ${
+                      chapterOriginFilter === tab.id
+                        ? isDark
+                          ? 'border-amber-200 text-amber-200 font-semibold'
+                          : 'border-[#8A4B08] text-[#8A4B08] font-semibold'
+                        : 'border-transparent text-zinc-500 hover:text-zinc-800'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div
@@ -701,6 +789,7 @@ export function TrainingGuideView({
               {filteredChapters.map((ch) => {
                 const isSelected = activeChapter?.id === ch.id;
                 const isStudied = Boolean(learningProgress[ch.id]?.completed);
+                const extrasCount = ch.configAdditions?.length || 0;
                 return (
                   <button
                     key={ch.id}
@@ -717,12 +806,38 @@ export function TrainingGuideView({
                     }`}
                   >
                     <div className="flex items-baseline gap-4 min-w-0">
-                      <span className="font-mono text-sm text-zinc-500 tabular-nums shrink-0">
+                      <span
+                        className={`font-mono text-sm tabular-nums shrink-0 ${
+                          ch.isConfigBonusChapter
+                            ? isDark
+                              ? 'text-amber-200 font-semibold'
+                              : 'text-[#8A4B08] font-semibold'
+                            : 'text-zinc-500'
+                        }`}
+                      >
                         {ch.chapterNumber}
                       </span>
-                      <span className={`text-base sm:text-lg truncate ${isSelected ? 'font-semibold' : ''}`}>
-                        {ch.title}
-                      </span>
+                      <div className="min-w-0">
+                        <span
+                          className={`text-base sm:text-lg block truncate ${
+                            isSelected ? 'font-semibold' : ''
+                          }`}
+                        >
+                          {ch.title}
+                        </span>
+                        {highlightConfigExtras &&
+                          (ch.isConfigBonusChapter || extrasCount > 0) && (
+                            <span
+                              className={`font-mono text-[11px] block mt-0.5 ${
+                                isDark ? 'text-amber-200/90' : 'text-[#8A4B08]'
+                              }`}
+                            >
+                              {ch.isConfigBonusChapter
+                                ? `CONFIG BONUS CHAPTER · ${ch.bonusTriggerLabel || 'From your store setup'}`
+                                : `+${extrasCount} config extra${extrasCount === 1 ? '' : 's'} added`}
+                            </span>
+                          )}
+                      </div>
                     </div>
                     <span className="font-mono text-xs text-zinc-500 shrink-0 tabular-nums">
                       {isStudied ? 'DONE' : `${ch.readMinutes}M`}
@@ -772,8 +887,19 @@ export function TrainingGuideView({
           <article className="space-y-14 sm:space-y-16">
             {/* Giant Minimal Chapter Title Header */}
             <header className="space-y-5">
-              <div className="font-mono text-xs sm:text-sm uppercase tracking-[0.14em] text-zinc-500">
-                Chapter {activeChapter.chapterNumber} of {totalCount} · {activeChapter.pillar} ·{' '}
+              <div
+                className={`font-mono text-xs sm:text-sm uppercase tracking-[0.14em] ${
+                  activeChapter.isConfigBonusChapter && highlightConfigExtras
+                    ? isDark
+                      ? 'text-amber-200'
+                      : 'text-[#8A4B08]'
+                    : 'text-zinc-500'
+                }`}
+              >
+                {activeChapter.isConfigBonusChapter
+                  ? `Bonus Config Chapter ${activeChapter.chapterNumber}`
+                  : `Chapter ${activeChapter.chapterNumber} · Core Baseline`}{' '}
+                · {activeChapter.pillar} ·{' '}
                 <span className="tabular-nums">{activeChapter.readMinutes} min read</span>
                 {isActiveStudied && ' · STUDIED'}
               </div>
@@ -798,8 +924,20 @@ export function TrainingGuideView({
                 >
                   {activeChapter.subtitle}
                 </p>
-                <p className={`text-sm sm:text-base font-mono ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                  Why for your store: {activeChapter.whyRecommended}
+                <p
+                  className={`text-sm sm:text-base font-mono ${
+                    activeChapter.isConfigBonusChapter && highlightConfigExtras
+                      ? isDark
+                        ? 'text-amber-200'
+                        : 'text-[#8A4B08]'
+                      : isDark
+                        ? 'text-zinc-400'
+                        : 'text-zinc-600'
+                  }`}
+                >
+                  {activeChapter.isConfigBonusChapter
+                    ? `Triggered by config: ${activeChapter.bonusTriggerLabel || activeChapter.whyRecommended}`
+                    : `Why for your store: ${activeChapter.whyRecommended}`}
                 </p>
               </div>
             </header>
@@ -826,11 +964,148 @@ export function TrainingGuideView({
               )
             ) : (
               <>
+                {/* Config-Specific Calculated Math Box */}
+                {activeChapter.configComputedMath && (
+                  <section
+                    className={`border p-6 sm:p-7 space-y-3 ${
+                      highlightConfigExtras
+                        ? isDark
+                          ? 'bg-zinc-900 border-amber-300/40'
+                          : 'bg-[#E2E0D6] border-[#8A4B08]/35'
+                        : isDark
+                          ? 'bg-zinc-900/60 border-zinc-700'
+                          : 'bg-[#E5E3DA] border-[#171717]/20'
+                    }`}
+                  >
+                    <div
+                      className={`font-mono text-xs uppercase tracking-[0.14em] ${
+                        highlightConfigExtras
+                          ? isDark
+                            ? 'text-amber-200'
+                            : 'text-[#8A4B08]'
+                          : 'text-zinc-500'
+                      }`}
+                    >
+                      {highlightConfigExtras
+                        ? 'CONFIG MATH · Calculated From Your Store Inputs'
+                        : 'Store Math'}
+                    </div>
+                    <div
+                      className={`font-display text-xl sm:text-2xl font-normal ${
+                        isDark ? 'text-white' : 'text-[#171717]'
+                      }`}
+                    >
+                      {activeChapter.configComputedMath.title}
+                    </div>
+                    <ul
+                      className={`space-y-1.5 font-mono ${
+                        isDark ? 'text-zinc-200' : 'text-[#171717]'
+                      } ${activeScale.tableClass}`}
+                    >
+                      {activeChapter.configComputedMath.lines.map((line, i) => (
+                        <li key={i} className="tabular-nums">
+                          {line}
+                        </li>
+                      ))}
+                    </ul>
+                    <p
+                      className={`pt-2 border-t text-sm sm:text-base font-medium ${
+                        isDark ? 'border-zinc-700 text-zinc-200' : 'border-[#171717]/15 text-[#171717]'
+                      }`}
+                    >
+                      {activeChapter.configComputedMath.takeaway}
+                    </p>
+                  </section>
+                )}
+
+                {/* Config-Matched Additions Block (Clear Traceability for Testing) */}
+                {activeChapter.configAdditions && activeChapter.configAdditions.length > 0 && (
+                  <section
+                    className={`border p-6 sm:p-8 space-y-6 ${
+                      highlightConfigExtras
+                        ? isDark
+                          ? 'bg-zinc-900 border-amber-300/45'
+                          : 'bg-[#E2E0D6] border-[#8A4B08]/40'
+                        : isDark
+                          ? 'bg-transparent border-zinc-800'
+                          : 'bg-transparent border-[#171717]/20'
+                    }`}
+                  >
+                    <div className="space-y-1.5">
+                      <h2
+                        className={`font-mono text-xs uppercase tracking-[0.14em] ${
+                          highlightConfigExtras
+                            ? isDark
+                              ? 'text-amber-200 font-semibold'
+                              : 'text-[#8A4B08] font-semibold'
+                            : 'text-zinc-500'
+                        }`}
+                      >
+                        {highlightConfigExtras
+                          ? `Added Specifically From Your Store Config (${activeChapter.configAdditions.length})`
+                          : `Store-Specific Notes (${activeChapter.configAdditions.length})`}
+                      </h2>
+                      <p className={`text-sm font-mono ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                        These points are dynamically injected from your Store Setup answers—everything below is the shared generic core chapter.
+                      </p>
+                    </div>
+
+                    <div
+                      className={`divide-y ${
+                        isDark ? 'divide-zinc-700/70' : 'divide-[#171717]/15'
+                      }`}
+                    >
+                      {activeChapter.configAdditions.map((item) => (
+                        <div key={item.id} className="py-5 first:pt-0 last:pb-0 space-y-2">
+                          <div
+                            className={`font-mono text-xs ${
+                              highlightConfigExtras
+                                ? isDark
+                                  ? 'text-amber-200/90'
+                                  : 'text-[#8A4B08]'
+                                : 'text-zinc-500'
+                            }`}
+                          >
+                            TRIGGER · {item.triggerField}: “{item.triggerValue}”
+                          </div>
+                          <h3
+                            className={`font-display text-xl sm:text-2xl font-normal ${
+                              isDark ? 'text-white' : 'text-[#171717]'
+                            }`}
+                          >
+                            {item.title}
+                          </h3>
+                          <p
+                            className={`${
+                              isDark ? 'text-zinc-200' : 'text-[#171717]'
+                            } ${activeScale.detailClass}`}
+                          >
+                            {item.detail}
+                          </p>
+                          {item.actionStep && (
+                            <p
+                              className={`font-medium ${
+                                isDark ? 'text-zinc-100' : 'text-[#171717]'
+                              } ${activeScale.tableClass}`}
+                            >
+                              Config Action: {item.actionStep}
+                            </p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
                 {/* 1. Core Guide */}
                 <section className="space-y-7">
                   <div className="flex items-center justify-between gap-4">
                     <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
-                      01. Core Guide
+                      {activeChapter.isConfigBonusChapter
+                        ? '01. Bonus Config Playbook'
+                        : highlightConfigExtras
+                          ? '01. Core Guide · Generic Baseline'
+                          : '01. Core Guide'}
                     </h2>
                     {onSaveNote && activeChapter.overviewParagraphs[0] && (
                       <button

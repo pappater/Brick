@@ -62,6 +62,7 @@ export function usePortalData() {
   const [user, setUser] = useState<User | null>(null);
   const [connectionState, setConnectionState] = useState<'checking' | 'online' | 'offline'>('checking');
   const [authError, setAuthError] = useState<string | null>(null);
+  const [signingIn, setSigningIn] = useState(false);
 
   const [stores, setStores] = useState<StoreRecord[]>([]);
   const [selectedStoreId, setSelectedStoreId] = useState<string>('');
@@ -349,15 +350,51 @@ export function usePortalData() {
     };
   }, [authReady, user?.uid, selectedStoreId, stores]);
 
-  const signInWithGoogle = useCallback(async () => {
+  // Auto-dismiss auth notice after 8 seconds
+  useEffect(() => {
+    if (!authError) return;
+    const timer = window.setTimeout(() => {
+      setAuthError(null);
+    }, 8000);
+    return () => window.clearTimeout(timer);
+  }, [authError]);
+
+  const clearAuthError = useCallback(() => {
     setAuthError(null);
+  }, []);
+
+  const signInWithGoogle = useCallback(async () => {
+    if (signingIn) return;
+    setAuthError(null);
+    setSigningIn(true);
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Unable to sign in with Google.';
+      const code =
+        typeof error === 'object' && error !== null && 'code' in error
+          ? String((error as { code?: unknown }).code || '')
+          : '';
+      const host = typeof window !== 'undefined' ? window.location.hostname : '';
+
+      let message = 'Unable to sign in with Google. Please try again.';
+      if (code === 'auth/unauthorized-domain') {
+        message = `This domain (${host || 'current URL'}) is not authorized in Firebase Authentication. Add "${host}" under Firebase Console → Authentication → Settings → Authorized domains.`;
+      } else if (code === 'auth/popup-blocked') {
+        message = 'Your browser blocked the Google sign-in popup. Allow popups for this site and click Sign in again.';
+      } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        message = 'Sign-in popup was closed before finishing. Click Sign in to try again.';
+      } else if (code === 'auth/network-request-failed') {
+        message = 'Network issue while contacting Google sign-in. Check your connection and retry.';
+      } else if (code === 'auth/operation-not-allowed') {
+        message = 'Google sign-in is disabled for this Firebase project. Enable it in Firebase Console → Authentication → Sign-in method.';
+      } else if (error instanceof Error && error.message) {
+        message = error.message;
+      }
       setAuthError(message);
+    } finally {
+      setSigningIn(false);
     }
-  }, []);
+  }, [signingIn]);
 
   const signOutUser = useCallback(async () => {
     setAuthError(null);
@@ -828,6 +865,8 @@ export function usePortalData() {
     user,
     connectionState,
     authError,
+    clearAuthError,
+    signingIn,
     stores,
     selectedStoreId,
     setSelectedStoreId,
