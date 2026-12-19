@@ -1,10 +1,109 @@
 {
-  "version": 2,
-  "lastUpdatedAt": "2026-12-18T14:17:17.383Z",
-  "lastChapterEvolutionAt": "2026-12-18T14:17:17.383Z",
-  "sourceMode": "live-server",
-  "gistConfigured": false,
+  "version": 3,
+  "lastUpdatedAt": "2026-12-19T07:09:56.264Z",
+  "lastChapterEvolutionAt": "2026-12-19T07:09:56.264Z",
+  "sourceMode": "gist",
+  "gistConfigured": true,
   "articles": [
+    {
+      "id": "art-india-business-ludic-opens-first-standalone-stor-6z1wlt",
+      "title": "Ludic Opens First Standalone Store at Anjuna, Goa",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxORlBCMVdERHpobFdQcFNXeWp1VE9GYkNYTWdVajZxS1VPaG1qY0FoVFF0UjF2N2FsSkFHS3RrS1VXODVMM3ZiLUo3QUFYWkc3T3NtcE0tYjdheG1KWUtFcEJ6U3FNWjh5eEFhdHUzc0IzZWhZUldlOVc4MVI5LUtSejlDb2RXRkY0?oc=5",
+      "domain": "indianretailer.in",
+      "source": "Indian Retailer",
+      "region": "India Business",
+      "kind": "news",
+      "publishedAt": "2026-12-19T06:48:51.000Z",
+      "ageLabel": "1h ago",
+      "summary": "Adjust weekly loose-staple buffer stock and pre-pack combo rates early when mandi prices swing.",
+      "points": 89,
+      "tags": [
+        "India Business",
+        "Commodity Rates"
+      ]
+    },
+    {
+      "id": "art-india-business-sammmm-sees-strong-d2c-traction-w-oh2pg",
+      "title": "SAMMMM Sees Strong D2C Traction with First Co-Created Tint",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQUEJYVEljZXpYaFpJMlRZbkRDRlZvTGhSM2JxTE13MmZSeHE2eDFYTV9zMlBMVFgyVXkyMGxidnhITmpucGZ0VTl0TTAyZmwxbjQ1TDJTZE1RNWhma1N0TkMxYXBaQU02eG5IQ0I2akpUenlFVGxGQlF2QWQyM204cDBCc1V4Q25EamZoSzI0NWczakk?oc=5",
+      "domain": "indianretailer.in",
+      "source": "Indian Retailer",
+      "region": "India Business",
+      "kind": "news",
+      "publishedAt": "2026-12-19T06:39:17.000Z",
+      "ageLabel": "1h ago",
+      "summary": "Key retail briefing from Indian Retailer relevant to daily margin, stocking, and neighborhood store decisions.",
+      "points": 82,
+      "tags": [
+        "India Business"
+      ]
+    },
+    {
+      "id": "art-india-business-pernod-ricard-diageo-other-giants-wys66c",
+      "title": "Pernod Ricard, Diageo & other giants resist Indian demands to reveal Scotch secrets on labels",
+      "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPX2diQlBKTHRNem9HbjZPbkZwSm00SmxkOEJhcDhUNkJMeVNRcm01TXlBdExkNGtwaVV2MUFNR2ViTDIwMmU0WmktVm10Tkl1V0pHeGNqMi1XMWNMU1RCU3gwWmFuYVpQN0x5NnJ2bWlBZnV0N1NDZVFfbEpOdlQwZGxVY29Sc2ZMZHkyVHM3eDRqN3J1WHJCM280TVhjZFoxRmprQzF6ME5WRjN1R3k2VjdMbEVWQm9qbnc1QUlOczJ4bmIxWDlvelBiYUktWTJiWVQzVGZJZm44Z0Q4VmlUX1ZrY3NaZzZKS3l5cnlUWk1TS2VmdmMteGtxMEIzWTFPLVJYQ09yUnBPUlc4LVY5aUFWeVZFN1dkVWgyZk5WY1BKRnRDUVFWcHpB0gGvAkFVX3lxTFBKSldNajBHRllST3cwQlJyNFBpNk5MemgxU2xYalhyTC10dTE3NUw1bVN0SlZ3SF9DdVN2NXppYnBLT2xFX2Y4UEZialNrazRwbV9fVElXOFJtWEZZSWZxNl9FaS1sdldXcWJQVjhRd25XNFZrNkpKcVA3S3RlWVZ1UWh4RGxHSFE5bUZVQzcyYmVOUHJJaXlmWE5DU3VydHh4RkNUR1Y2RzMtaUNxUnYyc3ItT3JnN0wtLWs4emNHeDA1SkVIT1hkX1l0WThGUXZvYURhOE5pejEtQ2E1SXdKRlNHUjA1dkdlMlJjTml2TS1JRGpXT2VqOTQwZUlPN2dUdUxPdGlXYVk3UEVYVlNnbi1LdnB2MmJhMWxpemNkaGlfLWdFTTF1UDdSa2Z4aw?oc=5",
+      "domain": "etretail.in",
+      "source": "ET Retail",
+      "region": "India Business",
+      "kind": "news",
+      "publishedAt": "2026-12-19T05:09:44.000Z",
+      "ageLabel": "2h ago",
+      "summary": "Watch pack-size demand shifts (₹10 sachets vs 1kg value packs) to balance fast-turning shelf space.",
+      "points": 86,
+      "tags": [
+        "India Business",
+        "FMCG Demand"
+      ]
+    },
+    {
+      "id": "art-india-business-india-uk-consider-corrigendum-to--wkngx",
+      "title": "India, UK consider corrigendum to resolve bulk Scotch whisky duty row",
+      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNM0J6MW9WV1dYQldfWFJhMkh3djZIdUNnQ2E4c3RpTkctdTE1eHc3dnRzclBZLWNoYnU4aWFHNVNZUmZZZzY4czd1TlhIVXotdGdyU3ZzU0FnOC15R0FGQkZmVnlybVQyaGVGcUVwaWJfZHhIanFoX0gwbGhiR0taTmFFVW9BSm54c0hLNnM1LWlxRjN4dGJPbUNoNExLZTlTc0gzX1hfYUtYeXQ0d2pyM1hvRVVrZ1JoZmIzMFlzWGxQSXByeTNwUXh6YlpFMFJhYWpBS25YWXJCVjBEWHo0NVBYRnR5VFYwQXUteGkzQjc1OVo5UW5qM01pVGo4bXpGN1d6dEtJczljLXFN0gGSAkFVX3lxTE5RUFJRTVBUMUV2c0J1TGdMZ0k4SzhYNVJqZ0k0MGp3QkMzaHF1elRVZmE0NW5yajlCWjAxaEk3UURsc0NPNTl6enNkNWVtM2ZjS2kyaDhrbXg1cVpZRVhxd21WRWhDVTY0RDNJZy1IWE1HMGRaallJcXU2M2ZkVWptTWZIZnp0S3lEYXNOQThTVENwaGN6Y1hsQm9UTHRZNUR0bDZWQ29aRzZCcDZXQVY4b0hJWmE0WFJRcld6aGpGTVIyMjRqZURqQWVUWUItanpPMzVSOHFYVzZnbmphVF9Na2c0TTIxalRsRzFRMndFYU5pclNNUENlcjJ6clJjOEdFMzl4dXpxdGY0YnhkVmdiT3c?oc=5",
+      "domain": "etretail.in",
+      "source": "ET Retail",
+      "region": "India Business",
+      "kind": "news",
+      "publishedAt": "2026-12-19T03:08:00.000Z",
+      "ageLabel": "4h ago",
+      "summary": "Key retail briefing from ET Retail relevant to daily margin, stocking, and neighborhood store decisions.",
+      "points": 82,
+      "tags": [
+        "India Business"
+      ]
+    },
+    {
+      "id": "art-india-business-krbl-limited-issues-clarification-125wxtv",
+      "title": "KRBL Limited issues clarification on single-batch scope of FSSAI recall notice for India Gate Super 1.5 kg r..",
+      "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxOekZNZk01SXVWNjZObVhFWU9GY0JzNVdPU1VBY2M2VHdycWY0R3NTUEVHRzVpOERCMHVySWh5akUxQ1MzUG1rMVdtQWRlVFlmN1JaUUtSTjc2NldaY09sV3VYVndGZFJzVnVlYWRURThMYVJEOGdpVERwajY0YVpDdml4TzE2U3h3U3UwTDJfOGF1THlJQ3hLZVY1MWZUSDVjaFRmNGxlNG84V2xKWDkxQTVFbmh5aUl4Y3JEZi1vZUJlU1B4NlV6a2JtczA5SFNtU3dBSlprSFg3U2RlN3lQY1ZoaTJESW5sZE05OEcxMWRpb2ViZ3ZnRHQ3VmZoR1ZxQ2Z6NllzWjk1Rk01YVJEd0ZIbEFXYVFkRnhzcTA3RlphQ0HSAagCQVVfeXFMUEo1QTlhWkxneU1JdHFqQzRsbEEzLTVzSUM0NWI3QlhrVm84b2JaU21QSnpWNHE5LXdvT3dyZUYxcVFudk5OVUMtSlNaa3Noajk4d0RqdFlLdU1ESE5HNnFXbXBOVjN4aDZqUHlWcXJxc3hFTkJ6N2FadlJKZVdLTkVPakNVd0JLNkJzQnlmMEFtcjkyY21XLVBJM2hETHdiaGsweGc4OXhBc18wb2V1NElDWjhhU1BnUE01MlJRUUxwZVhyd1JzYlZFUXMtNUxYckFXSkRpQXJkVTdhY1FhOW9mNWI4UjNLWTZMNEpReUpKbnd6b0RoSHhhTDZyZ0Z3Z05SazRXdGtLWGp4S2wwOWNhRDVVaUpPV0xkeFBfdGYtaW1EMERhN0o?oc=5",
+      "domain": "etretail.in",
+      "source": "ET Retail",
+      "region": "India Business",
+      "kind": "news",
+      "publishedAt": "2026-12-19T02:52:00.000Z",
+      "ageLabel": "4h ago",
+      "summary": "Check GST slab billing or FSSAI pack labelling discipline so your counter stays audit-ready without penalty risk.",
+      "points": 88,
+      "tags": [
+        "India Business",
+        "Compliance"
+      ]
+    },
+    {
+      "id": "art-india-business-skinoro-and-sw-international-laun-t0tsyz",
+      "title": "Skinoro and SW International Launch K-Beauty Clinic and Korean Cosmetics Retail Experience in Mumbai",
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOZmdSVkhvbmFmNlNNQ1h3N0hBSXJnYzg3LTQ1emFwdlpuT2xVcUh6aVFLc1hNRUxqeVR0eUt1NlRUQlZQb0o0allYNmE1aUY0aHBKOWI5SkRwZ2lZOG1iSjgtZHh3MFZMVjJjZGV0d1AtVXVaTFRycG1yRDBWYzlUWUdtdzcxSUUtNUpBUmxEQlBkTDdEOFZGS3VfUjJtcWRibzlMeG5tTWJBcTNlamx6X2dxbGNLUFVzSmF2c0dQbUNzYzRPd3J0b3JfQlBvUkFhay1KUjhoVVNoeWlzek9KYmRXaVNWUlU?oc=5",
+      "domain": "aninews.in",
+      "source": "ANI News",
+      "region": "India Business",
+      "kind": "news",
+      "publishedAt": "2026-12-18T18:44:08.000Z",
+      "ageLabel": "12h ago",
+      "summary": "Key retail briefing from ANI News relevant to daily margin, stocking, and neighborhood store decisions.",
+      "points": 82,
+      "tags": [
+        "India Business"
+      ]
+    },
     {
       "id": "art-india-business-meezaan-jafri-ventures-into-men-s-1tt610n",
       "title": "Meezaan Jafri Ventures into Men's Jewellery with Zi Men",
@@ -14,7 +113,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T10:31:41.000Z",
-      "ageLabel": "4h ago",
+      "ageLabel": "21h ago",
       "summary": "Key retail briefing from Indian Retailer relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 82,
       "tags": [
@@ -30,7 +129,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T09:34:00.000Z",
-      "ageLabel": "5h ago",
+      "ageLabel": "22h ago",
       "summary": "Key retail briefing from ANI News relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 82,
       "tags": [
@@ -46,11 +145,28 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T09:12:03.000Z",
-      "ageLabel": "5h ago",
+      "ageLabel": "22h ago",
       "summary": "Key retail briefing from The Economic Times relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 82,
       "tags": [
         "India Business"
+      ]
+    },
+    {
+      "id": "art-india-business-radhakishan-damani-owned-stock-ge-1anvc2m",
+      "title": "Radhakishan Damani-owned stock gets bearish call; brokerage sees shift in consumer habits as threat | Avenue Supermarts",
+      "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOeHdzYmM3YV93UjZCT2o4Wk1FV2VJWTFKR2Q1cW5MUlJhUFZNb29BcHNPdy1xM2hnX2hGNjlObWpuS3hxYml6cXhCVFVOektpMnU5YWhMRzRzLUtGUE5CVEVXcWRpelNKb29BLXdUdkFwWWZGajhUdENTQ05xMFFuZUxOd0lqQ2x5RzMxbGVlT1RrR3JYeDNyY05PSkEyNUJtS21nMDZGOTkzT2ZMOXZVNEJOdzd0enJFUHFxaWFseXluVllsekg5WmVHbUlwQ2QwVlNYcnJfdVBpZ01VU20tSHdYcTRTUTYzd3NJbmtvM3NZOHpadjdJYVl1SHNZQ2cwR0tadWhQVy1wN01OUWpLS1pYQdIBmAJBVV95cUxOaFFZRjdBOF8yd2ZuQ3RHaHdLMnZxcm1kVWNEUFlSVDdQbzRvRkl0MEdtU051cWlRRXNvcUx6TnFLVHZqcmUyWDVYOUZSaTFsUDM4cXNQeWVKZEhUTGMzb1hhWUFjam5xSU5GTXNQY3AyM2Z1UDF1QVN5VWlNM2dEZDNETFBRdWxoYjBQa1FpV0hGRHRYOXh1NEhxQnQxZjVFSDQ0MEoyOV9INGpPRUpYMHd4MHVVZVM0NXlUVllYdEY0eUVxRFRQZm5JMEExVHB0OTc5Q2g2QzVPSnI3MWdfOXJ6cnVGT0kxWm8zUUFmeWpWY0tiYjVtVkQtQmJoc0FHU3hCZkxJQV9RaWNudmxNQlRRWUIzYWhT?oc=5",
+      "domain": "livemint.in",
+      "source": "Livemint",
+      "region": "India Business",
+      "kind": "news",
+      "publishedAt": "2026-12-18T09:05:40.000Z",
+      "ageLabel": "22h ago",
+      "summary": "Watch pack-size demand shifts (₹10 sachets vs 1kg value packs) to balance fast-turning shelf space.",
+      "points": 86,
+      "tags": [
+        "India Business",
+        "FMCG Demand"
       ]
     },
     {
@@ -62,7 +178,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T08:26:13.000Z",
-      "ageLabel": "6h ago",
+      "ageLabel": "23h ago",
       "summary": "Check GST slab billing or FSSAI pack labelling discipline so your counter stays audit-ready without penalty risk.",
       "points": 88,
       "tags": [
@@ -79,7 +195,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T06:41:00.000Z",
-      "ageLabel": "8h ago",
+      "ageLabel": "1d ago",
       "summary": "Adjust weekly loose-staple buffer stock and pre-pack combo rates early when mandi prices swing.",
       "points": 89,
       "tags": [
@@ -96,7 +212,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T04:57:25.000Z",
-      "ageLabel": "9h ago",
+      "ageLabel": "1d ago",
       "summary": "Key retail briefing from Moneycontrol.com relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 82,
       "tags": [
@@ -112,7 +228,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T04:54:45.000Z",
-      "ageLabel": "9h ago",
+      "ageLabel": "1d ago",
       "summary": "Key retail briefing from ET Retail relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 82,
       "tags": [
@@ -128,12 +244,29 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T04:41:15.000Z",
-      "ageLabel": "10h ago",
+      "ageLabel": "1d ago",
       "summary": "Watch pack-size demand shifts (₹10 sachets vs 1kg value packs) to balance fast-turning shelf space.",
       "points": 86,
       "tags": [
         "India Business",
         "FMCG Demand"
+      ]
+    },
+    {
+      "id": "art-india-business-india-may-import-2-3-mt-sugar-in--bcf0v4",
+      "title": "India may import 2-3 mt sugar in 2026-27; retail prices may ease: Food Secy",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOQ01FNjUwY281NzFxU0ZiaHUwUVRkbmotTlhVeDFkTFNYeGhMb0hGeWVYOEFpUVpJbmtfS1FnVWdENS03dnQ2My16MGxRWFBZODNKWDJwRkZpc3dSakNMRU52a2ZPci1pQkUzZF9ZdG9oZjZxSHBRNFF3eGJUdVFTWnd0TWc4MExLakU3bXZLRVk0SkhTU3RYY1VNSVpTVURCakMzUzRKYW5aN19FdVJfa0NDOGdEaE1rVmFBbW9zbGJhQzltWGZIelhwc2lJTkJNa0xyYTQyUjRwQ3V1Q3fSAd4BQVVfeXFMTkNNRTY1MGNvNTcxcVNGYmh1MFFUZG5qLU5YVXgxZExTWHhoTG9IRnllWDhBaVFaSW5rX0tRZ1VnRDUtN3Z0NjMtejBsUVhQWTgzSlgycEZGaXN3UmpDTEVOdmtmT3ItaUJFM2RfWXRvaGY2cUhwUTRRd3hiVHVRU1p3dE1nODBMS2pFN212S0VZNEpIU1N0WGNVTUlaU1VEQmpDM1M0SmFuWjdfRXVSX2tDQzhnRGhNa1ZhQW1vc2xiYUM5bVhmSHpYcHNpSU5CTWtMcmE0MlI0cEN1dUN3?oc=5",
+      "domain": "businessstandard.in",
+      "source": "Business Standard",
+      "region": "India Business",
+      "kind": "news",
+      "publishedAt": "2026-12-17T12:56:50.000Z",
+      "ageLabel": "2d ago",
+      "summary": "Adjust weekly loose-staple buffer stock and pre-pack combo rates early when mandi prices swing.",
+      "points": 89,
+      "tags": [
+        "India Business",
+        "Commodity Rates"
       ]
     },
     {
@@ -145,7 +278,7 @@
       "region": "South India",
       "kind": "news",
       "publishedAt": "2026-12-16T07:11:54.000Z",
-      "ageLabel": "2d ago",
+      "ageLabel": "3d ago",
       "summary": "Adjust weekly loose-staple buffer stock and pre-pack combo rates early when mandi prices swing.",
       "points": 91,
       "tags": [
@@ -162,7 +295,7 @@
       "region": "South India",
       "kind": "news",
       "publishedAt": "2026-12-15T08:08:44.000Z",
-      "ageLabel": "3d ago",
+      "ageLabel": "4d ago",
       "summary": "Key retail briefing from India Retailing relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 84,
       "tags": [
@@ -178,7 +311,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-14T11:01:00.000Z",
-      "ageLabel": "4d ago",
+      "ageLabel": "5d ago",
       "summary": "Clean current-account UPI settlements turn everyday counter sales into verifiable creditworthiness for low-cost working capital.",
       "points": 87,
       "tags": [
@@ -195,7 +328,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-14T10:37:26.000Z",
-      "ageLabel": "4d ago",
+      "ageLabel": "5d ago",
       "summary": "Adjust weekly loose-staple buffer stock and pre-pack combo rates early when mandi prices swing.",
       "points": 89,
       "tags": [
@@ -212,7 +345,7 @@
       "region": "South India",
       "kind": "news",
       "publishedAt": "2026-12-11T12:43:34.000Z",
-      "ageLabel": "7d ago",
+      "ageLabel": "8d ago",
       "summary": "Key retail briefing from The Retail Jeweller India relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 84,
       "tags": [
@@ -228,7 +361,7 @@
       "region": "South India",
       "kind": "news",
       "publishedAt": "2026-12-10T12:49:18.000Z",
-      "ageLabel": "8d ago",
+      "ageLabel": "9d ago",
       "summary": "Key retail briefing from IFAB MEDIA relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 84,
       "tags": [
@@ -244,7 +377,7 @@
       "region": "Tamil Nadu",
       "kind": "news",
       "publishedAt": "2026-12-10T05:25:48.000Z",
-      "ageLabel": "8d ago",
+      "ageLabel": "9d ago",
       "summary": "Key retail briefing from DT Next relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 88,
       "tags": [
@@ -260,7 +393,7 @@
       "region": "South India",
       "kind": "news",
       "publishedAt": "2026-12-09T07:30:02.000Z",
-      "ageLabel": "9d ago",
+      "ageLabel": "10d ago",
       "summary": "Key retail briefing from Business Standard relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 84,
       "tags": [
@@ -276,7 +409,7 @@
       "region": "Tamil Nadu",
       "kind": "news",
       "publishedAt": "2026-12-08T12:36:09.000Z",
-      "ageLabel": "10d ago",
+      "ageLabel": "11d ago",
       "summary": "Key retail briefing from BusinessLine relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 88,
       "tags": [
@@ -292,7 +425,7 @@
       "region": "Tamil Nadu",
       "kind": "news",
       "publishedAt": "2026-12-07T08:00:00.000Z",
-      "ageLabel": "11d ago",
+      "ageLabel": "12d ago",
       "summary": "Watch pack-size demand shifts (₹10 sachets vs 1kg value packs) to balance fast-turning shelf space.",
       "points": 92,
       "tags": [
@@ -309,7 +442,7 @@
       "region": "Tamil Nadu",
       "kind": "news",
       "publishedAt": "2026-11-29T13:55:08.000Z",
-      "ageLabel": "19d ago",
+      "ageLabel": "20d ago",
       "summary": "Key retail briefing from Autocar Professional relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 88,
       "tags": [
@@ -325,7 +458,7 @@
       "region": "Tamil Nadu",
       "kind": "news",
       "publishedAt": "2026-11-29T08:00:00.000Z",
-      "ageLabel": "19d ago",
+      "ageLabel": "20d ago",
       "summary": "Key retail briefing from The Times of India relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 88,
       "tags": [
@@ -341,7 +474,7 @@
       "region": "Tamil Nadu",
       "kind": "news",
       "publishedAt": "2026-11-26T08:00:00.000Z",
-      "ageLabel": "22d ago",
+      "ageLabel": "23d ago",
       "summary": "Key retail briefing from Indian Retailer relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 88,
       "tags": [
@@ -357,7 +490,7 @@
       "region": "South India",
       "kind": "news",
       "publishedAt": "2026-11-22T08:00:00.000Z",
-      "ageLabel": "26d ago",
+      "ageLabel": "27d ago",
       "summary": "Adjust weekly loose-staple buffer stock and pre-pack combo rates early when mandi prices swing.",
       "points": 91,
       "tags": [
@@ -374,7 +507,7 @@
       "region": "South India",
       "kind": "news",
       "publishedAt": "2026-11-19T08:00:00.000Z",
-      "ageLabel": "29d ago",
+      "ageLabel": "30d ago",
       "summary": "Adjust weekly loose-staple buffer stock and pre-pack combo rates early when mandi prices swing.",
       "points": 91,
       "tags": [
@@ -383,149 +516,20 @@
       ]
     },
     {
-      "id": "art-south-india-kia-opens-india-s-largest-showroom-i-1hfwcn0",
-      "title": "Kia opens India’s largest showroom in Calicut, adds three Kerala outlets",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPMEJIYkdVWFotZHNTZGp6eDY1TzZuNkRtMGRWREsyYnFWSGk1R1RpeWdGdDVVZ2ZxSENpT0xqZ3Z2WkNUMEp0M2duUGdEamNyS1YzS2JhaFV4Z055S0UtZk1nNE9ZUk13SGVYa3VPOERhUTBOTmJ2Q2FNQ2xkX1RPdS1oa3M3UFNhWlRRNUhUQzFMY0VRUHkzM1BtOTlqNGFHN2pZdnFnWXUyM05rY2RLS3VNeW44STZRT3RsUE41VV91UnBxdjhuRE4ydk1LOFFkbmZ2OVBLU1pyZGY4b3fSAeMBQVVfeXFMT3JMVndOVGxnS0w1Uk9CVU5OMFhpSmZBOTk2YlBEcG1mVlpPX3RmVGV4MzRQQkVOYkFCVEM1ZlRmTTlZOVFwUWphNzlVTkJtdExiY0JWR2lDdDAzYWN5cnhmTjBmdUhrZTNZUlZ4WTI4UU1pWkNaaXNwa1FVc1pMc2FsNjBRRF9wWnFjbE5QeVlZMkdISHdVTWozSmlRX3RoQW1QS0JNbzJ0Nk5reDZyZldKVGl2WENjcG82dXlPem5hSmZvU05oOHd5bGlxeFk3VkRLalhQUFJMQUJCMU9BMnp5LXM?oc=5",
-      "domain": "etauto.in",
-      "source": "ET Auto",
+      "id": "art-south-india-why-your-monthly-grocery-bill-is-ris-1xzlwlo",
+      "title": "Why your monthly grocery bill is rising: Onion prices jump 116%, garlic 61% as South India feels inflation heat",
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPZHdTb2VVMjUtOFRWQTctM0MwbTFMTldRcmVuS0prYW1jYTdUQVRoRGd3cTRVR1ZXR25HQlBKUFBSOFB5cEVqSEM1OWtvZFF0UUY5RVFYQkpZTGtVQ2NvZVdVZm1BaHFzOHZtdzdDWlJZb2NBTjUtN2ZibzNGc2VnTDRWOTFJamtyMGlyRVZta3AyVkFFYUlUWGVsUTNZRmJLV19EVHlIQmh6YzVZdmhRanZBOWlEM2kybEJWNjFTNU1UYW8wZV9la0VJZ01KYU1wMGdMSU82SFJtdmwxXzRLNnNydjJTb09aZmFOR1UzRWlQd9IB9wFBVV95cUxOZ2djdURGWHRTUWozM1pNYkZicVM1WXU1WFZLWmltZE9OOHNMeTJHOFhlRlprNnJIbldNY3Axd3c2X3pUMXJVRkd5ek83TkJEakNqU19IWW9uSXJUVmZFMjk1aGRYWkZTTTZqNXVDcmNqbUZXalhsNU1GMFNOcGNiOFRtWnVRb2o5RWZ0czN1UW9GMmVSZ0dIUzlNRkN6elRTdnlrWFJobW90YmVuYUp1T0RaNjRLQVNucXVVZ2xjclZsdmFBQ1MzVGZwdFc5c2hndmNXZGVrZk1ubXk0OFd0YjFEVTZBal80eXNnY0h0MGZEVDVlN2RR?oc=5",
+      "domain": "livemint.in",
+      "source": "Livemint",
       "region": "South India",
       "kind": "news",
-      "publishedAt": "2026-11-07T08:26:30.000Z",
-      "ageLabel": "1mo ago",
-      "summary": "Key retail briefing from ET Auto relevant to daily margin, stocking, and neighborhood store decisions.",
-      "points": 84,
-      "tags": [
-        "South India"
-      ]
-    },
-    {
-      "id": "art-tamil-nadu-deepavali-tn-s-vegetable-grocery-pack-1tfp8hf",
-      "title": "Deepavali: TN's vegetable, grocery packs selling fast, but Rs 30 rice faces flak",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZTlXU3BMMTFpczVyb3ZOQ3JDTnBjZjU4ZXFFak01eWw2bGxjRWtPMXZWcEQ3MkR5Qmt5bVhBN0kxdm8ydFdXdUFteUpHSEVlOXFjSVNOMWRnYTRha3FyYUNhZGZ3cUhMUWpaNW5JM3BoMEE3YlJWX09YTUtOZFJLVk1YelFFeFg2YmMzV1ZWVzJkdTdueHhKZkZTTFRDTE5hWFVuWVlqejV0bnFXbmZyUWxzWDNGRzNz?oc=5",
-      "domain": "thefederal.in",
-      "source": "The Federal",
-      "region": "Tamil Nadu",
-      "kind": "news",
-      "publishedAt": "2026-11-07T08:00:00.000Z",
+      "publishedAt": "2026-11-14T08:00:00.000Z",
       "ageLabel": "1mo ago",
       "summary": "Adjust weekly loose-staple buffer stock and pre-pack combo rates early when mandi prices swing.",
-      "points": 95,
+      "points": 91,
       "tags": [
-        "Tamil Nadu",
+        "South India",
         "Commodity Rates"
-      ]
-    },
-    {
-      "id": "art-global-5-food-and-beverage-industry-trends-for-2-st5cdo",
-      "title": "5 Food and Beverage Industry Trends for 2026",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPTUI3cnhPSnFxU2xZYy1qNFZXSVdjUGl3ODhvYndfbXFZRzMyeTlOeWNZQ3dOZzYtYXFRUmcxM1FuQWc3MTl1dW1zWUh5LUpLQS02RVhQdmxaQmJ0SGV6U0UtaU5Lc0FHZmJ1YTVoaTUzMHFsQlo5NmQzV2lwMDJ5N0kyU2RnVHZlam90angyOTNHOVM2bmdhYTF0UkhCOGM?oc=5",
-      "domain": "oraclenetsuite.in",
-      "source": "Oracle NetSuite",
-      "region": "Global",
-      "kind": "news",
-      "publishedAt": "2026-10-30T07:00:00.000Z",
-      "ageLabel": "2mo ago",
-      "summary": "Key retail briefing from Oracle NetSuite relevant to daily margin, stocking, and neighborhood store decisions.",
-      "points": 76,
-      "tags": [
-        "Global"
-      ]
-    },
-    {
-      "id": "art-south-india-how-nikshan-electronics-a-retail-bra-x8n8wl",
-      "title": "How Nikshan Electronics, a retail brand from North Kerala with 8 stores, gives tough competition to brands with 100+ stores",
-      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNSWtETkhQcHEwQ2NaSEt1b2VtdHdQbW44bmdTSWZoVFo5bjRtOF9nczZwZTZXRENJWlNiVjdPVV9pRnJQZzIxM3hvVndMNnpMM2pIRWl4SXhNY2c1THFrc05iY2E1V3J1czhGN2wxa3YyY3lOWEFvZldDWDFQQm5TTlBDTEV0b09FeHBNaGtyTmhyelpLbjdEMThXS1h6bkhFNnNta2Z4NkFhN2YteXN2OVFsUU1rNGQ2Z2ZRQmxnSjNKa0x2akQ2MWo0b1V5ekQ2MmRUZE8xZlRvSWxTdjBjSEhLZ3libm9rcUNEdDV4VVnSAfYBQVVfeXFMTjE5VkRuVUw4WGZVVWdEOW9ZQTFoLWJmcF9INzVNQ1VaNURIdzA0dGRzU3BiTy15UnpTeC1SeUk4bnNqVnlBNUZtS1BETEMtblZtTDRSbUVoa3JqeTJSelBUN0kzQ0RhaDJ5a1BHUVpJMnNzUGNMVU0tT0JCVklES2w1ZnFBQ24tbTJpWTZlc2VocDU2ZjJDX2VfdVE0a0h6aW5kWV9YMEZlbnVDVFFPQ0JsRXJ0QU1NRmNubGRweGozMDFEVkZUYTJhUkFHWmpZMU1zRlY1cDlNaXQ2aGNiTkFfOUpiTXNtV3VNLUp2MHFQZ2FVOE5R?oc=5",
-      "domain": "thewirein.in",
-      "source": "TheWire.in",
-      "region": "South India",
-      "kind": "news",
-      "publishedAt": "2026-10-27T07:00:00.000Z",
-      "ageLabel": "2mo ago",
-      "summary": "Key retail briefing from TheWire.in relevant to daily margin, stocking, and neighborhood store decisions.",
-      "points": 84,
-      "tags": [
-        "South India"
-      ]
-    },
-    {
-      "id": "art-global-global-retail-trends-2027-1w69pdv",
-      "title": "Global retail trends 2027",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5iMXYtckhYZ0hXZnRHZ2JhRnRXcEFYMXdwdE9mczJScHBCbHlkX19tUXYtV2ZfMm1MdmphWVBJSTZqXzNKMmUzeDMtY2Zud1lRblhHUkJ1aVFRd1NqM0VLLW1MTjdRWmJXWVhJ?oc=5",
-      "domain": "igdinstituteofgrocerydistribution.in",
-      "source": "IGD (Institute of Grocery Distribution)",
-      "region": "Global",
-      "kind": "news",
-      "publishedAt": "2026-10-22T07:00:00.000Z",
-      "ageLabel": "2mo ago",
-      "summary": "Key retail briefing from IGD (Institute of Grocery Distribution) relevant to daily margin, stocking, and neighborhood store decisions.",
-      "points": 76,
-      "tags": [
-        "Global"
-      ]
-    },
-    {
-      "id": "art-tamil-nadu-tamil-nadu-overtakes-telangana-with-h-1la673t",
-      "title": "Tamil Nadu overtakes Telangana with highest retail inflation in September",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNb29kYW1mN1ZPdjNLNXRPX0lMOHZWbENwZVlCY05JN3VtalhlT2l1YUlmUnduaVhxZmkwV3E5b0dFZVg2eUh5OFBxMXU1UTYxU1lWSGp2WEZSOVBwUGcwU1k5UEZXampGTk9VQmx5WWRrU0ptckFvdFh4MlpfN0VsSmhlRFg0QnRvWldnazhndXBjb2Y2UDZTV1RPVzMteTBQdW92VHo3THo0dWRObW5lXzAtMVJzLV95eXlWMlZYa1FpU1pzSDZWWDhLZXRjQ25YdXpwUF92Z9IB3AFBVV95cUxOamJhc2JVTTJrQ0o0bWNPSU8yaEhGc0dmVDI1SEMzRmlTd05LV1JReEh2cS1relEwcURWdU9SNWNoSlZHc2VtUVpzQlpRYURicElYZDlocUhvbzBpQ1A3aTNHZnVtUFFaSXVGeHR3cU0ycTB5TllUcVBmb01oaHphVDJlZi02ZFJya3gwMEJJNUU5VlpqcmJVLTZ6RmhFRGpkTWxEZUUwT1lfY25Hd19EdUFmT0liUlR2SFhJSXdQd25UUjZKd0FWcHhOaUZsNHdjVl9tYV9NTmUtbFRr?oc=5",
-      "domain": "businessstandard.in",
-      "source": "Business Standard",
-      "region": "Tamil Nadu",
-      "kind": "news",
-      "publishedAt": "2026-10-13T07:00:00.000Z",
-      "ageLabel": "2mo ago",
-      "summary": "Adjust weekly loose-staple buffer stock and pre-pack combo rates early when mandi prices swing.",
-      "points": 95,
-      "tags": [
-        "Tamil Nadu",
-        "Commodity Rates"
-      ]
-    },
-    {
-      "id": "art-tamil-nadu-tamil-nadu-s-retail-market-is-thrivin-1q4yc31",
-      "title": "Tamil Nadu’s retail market is thriving. So, what went wrong with Viveks?",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNdHRWdmYtR1hKLURudTVHUXIwSk01eThHYmx5VENzbmI2cWJ4bmlHdTJiQUotb25TR2RfNFlRRXNFMC1vdkUyaG5jZVUwcjBYWDdES2hkY1dOdHVKYTJPOTB0MFFRcHBra3FDODYwazNIVGNnQ201MFFLMHFkT291cUVzWGlWTE1xYllQRlBvRWgwaUUwZ2dZN0VzV0E5R2pzeTFJek42M0VESGUzMHNaSUZ1V2hfRXJBWXNiMFlDYVY2NFp3?oc=5",
-      "domain": "exchange4media.in",
-      "source": "Exchange4Media",
-      "region": "Tamil Nadu",
-      "kind": "news",
-      "publishedAt": "2026-09-15T07:00:00.000Z",
-      "ageLabel": "3mo ago",
-      "summary": "Key retail briefing from Exchange4Media relevant to daily margin, stocking, and neighborhood store decisions.",
-      "points": 88,
-      "tags": [
-        "Tamil Nadu"
-      ]
-    },
-    {
-      "id": "art-tamil-nadu-manoj-jewellers-limited-is-an-experie-1il1wsu",
-      "title": "'Manoj Jewellers Limited' is an experienced company engaged in the wholesale and retail jewellery business in Tamil Nadu",
-      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOQ2I2MjRFNVhVN05yem5lMkREY2c3Q3hWM21sZTdycERaLU83Tk1xajZsbFRyWm1xcE4wbm9RTmxiVDJrRk9fdUg1U3l2b3FPY1g3d0hEUlA5SjZ5c19GNUlfSm9pWHBPVDYyRXZ6TmkwOE1rNS1rTFlhUXZuYW1hTkxqRms1TWhYQlRJejc1SC0yeTBuOUVNTGNuWVU4Z3NUeVlqS212UXg4ZHIwa2tIODlPMjZIUWhHZndMcFVnVWc2RWdFUlE4dVYyZDNXd3Y1RWNqbkZHQmFydlY3Und3NFNpVTZWa0steDdGR3FzRG9ybFpNMlZkdHh1c3cyUzQ?oc=5",
-      "domain": "aninews.in",
-      "source": "ANI News",
-      "region": "Tamil Nadu",
-      "kind": "news",
-      "publishedAt": "2026-09-07T07:00:00.000Z",
-      "ageLabel": "3mo ago",
-      "summary": "Key retail briefing from ANI News relevant to daily margin, stocking, and neighborhood store decisions.",
-      "points": 88,
-      "tags": [
-        "Tamil Nadu"
-      ]
-    },
-    {
-      "id": "art-global-the-state-of-grocery-retail-europe-2026-m-1evnnw4",
-      "title": "The State of Grocery Retail Europe 2026: Margins under pressure, models in motion",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNSUt6QURSRnF6X3FTa2tDZFVaSUdZSjB2WGptQ1RwYi1OaU5TZVBNQW5WVkh2elkxQ0ZQVXFEanNpaU9HM2FOQ201T1IyMTYzb19yal96SHl4SFRCc1pSbVFRQmtTVVlqWTdmTVBzVFJFX1dXb0VreEY3c3N0MjhCclhpT29NYUR5dUloSmNiTQ?oc=5",
-      "domain": "mckinseycompany.in",
-      "source": "McKinsey & Company",
-      "region": "Global",
-      "kind": "news",
-      "publishedAt": "2026-04-21T07:00:00.000Z",
-      "ageLabel": "8mo ago",
-      "summary": "Key retail briefing from McKinsey & Company relevant to daily margin, stocking, and neighborhood store decisions.",
-      "points": 76,
-      "tags": [
-        "Global"
       ]
     },
     {
@@ -840,6 +844,12 @@
     }
   ],
   "evolutionLog": [
+    {
+      "date": "2026-12-19",
+      "summary": "Scanned 35 retail briefs & 10 job listings; all chapters already reflect current themes.",
+      "articlesScanned": 35,
+      "updatesAdded": 0
+    },
     {
       "date": "2026-12-18",
       "summary": "Scanned 35 deduplicated retail briefs; appended 4 chapter updates & 3 Store Setup options.",
