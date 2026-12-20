@@ -41,7 +41,7 @@ jobs:
           VITE_BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
 
       - name: Add SPA 404 fallback
-        run: cp dist/index.html dist/404.html
+        run: test -f dist/404.html || cp dist/index.html dist/404.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

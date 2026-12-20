@@ -42,6 +42,7 @@ interface TrainingGuideViewProps {
   }) => Promise<unknown>;
   learningProgress: Record<string, LearningProgressRecord>;
   initialChapterId?: string | null;
+  onSelectChapter?: (chapterId: string) => void;
   onToggleChapterStudied: (chapterId: string, nextStudied: boolean) => Promise<void>;
   allTrainingDone: boolean;
   onEditInputs: () => void;
@@ -170,6 +171,7 @@ export function TrainingGuideView({
   onSaveNote,
   learningProgress,
   initialChapterId,
+  onSelectChapter,
   onToggleChapterStudied,
   allTrainingDone,
   onEditInputs,
@@ -200,6 +202,12 @@ export function TrainingGuideView({
       setActiveChapterId(initialChapterId);
     }
   }, [initialChapterId]);
+
+  useEffect(() => {
+    if (activeChapterId && onSelectChapter) {
+      onSelectChapter(activeChapterId);
+    }
+  }, [activeChapterId]);
 
   useEffect(() => {
     try {

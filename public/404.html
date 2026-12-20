@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Brick — Redirecting…</title>
+    <script>
+      // Preserve direct deep links on GitHub Pages (handles both / and /<repo>/ subpaths).
+      (function () {
+        var loc = window.location;
+        var pathname = loc.pathname;
+        var knownRoots = [
+          'setup',
+          'store-setup',
+          'profiler',
+          'training',
+          'execution',
+          'news',
+          'jobs',
+          'tools',
+          'saved',
+          'storesync',
+        ];
+        var parts = pathname.split('/').filter(Boolean);
+        var pathSegmentsToKeep = 0;
+        if (parts.length > 0 && knownRoots.indexOf(parts[0].toLowerCase()) === -1) {
+          pathSegmentsToKeep = 1;
+        }
+        var target =
+          loc.protocol +
+          '//' +
+          loc.hostname +
+          (loc.port ? ':' + loc.port : '') +
+          loc.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') +
+          '/?/' +
+          loc.pathname
+            .slice(1)
+            .split('/')
+            .slice(pathSegmentsToKeep)
+            .join('/')
+            .replace(/&/g, '~and~') +
+          (loc.search ? '&' + loc.search.slice(1).replace(/&/g, '~and~') : '') +
+          loc.hash;
+        loc.replace(target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

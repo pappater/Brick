@@ -730,7 +730,7 @@ export function usePortalData() {
   const toggleSaveArticle = useCallback(
     async (input: {
       itemId: string;
-      kind: 'news' | 'classic' | 'job';
+      kind: 'news' | 'classic' | 'job' | 'tool';
       title: string;
       url: string;
       source: string;

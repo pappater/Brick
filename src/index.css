@@ -2,6 +2,7 @@
 
 @theme {
   --font-display: "Plus Jakarta Sans", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-poster: "Barlow Condensed", "Archivo", "Arial Narrow", ui-sans-serif, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -19,6 +20,10 @@
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
     letter-spacing: -0.03em;
+  }
+
+  .font-poster {
+    font-family: var(--font-poster);
   }
 
   .tabular-nums {

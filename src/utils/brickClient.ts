@@ -3,13 +3,34 @@ import type { BrickEngineSnapshot } from '../types';
 
 const BRICK_CACHE_KEY = 'brick_engine_snapshot_v1';
 
+function normalizeSnapshot(parsed: BrickEngineSnapshot): BrickEngineSnapshot {
+  const seedTools = BRICK_ENGINE_SEED.tools || [];
+  const incomingTools = Array.isArray(parsed.tools) ? parsed.tools : [];
+  const mergedById = new Map<string, (typeof seedTools)[number]>();
+  for (const t of seedTools) mergedById.set(t.id, t);
+  for (const t of incomingTools) mergedById.set(t.id, t);
+  const tools = Array.from(mergedById.values()).sort((a, b) => {
+    if (Boolean(a.isBrickNative) !== Boolean(b.isBrickNative)) {
+      return a.isBrickNative ? -1 : 1;
+    }
+    return 0;
+  });
+
+  return {
+    ...BRICK_ENGINE_SEED,
+    ...parsed,
+    tools,
+    storesync: parsed.storesync || BRICK_ENGINE_SEED.storesync,
+  };
+}
+
 export function loadCachedBrickSnapshot(): BrickEngineSnapshot {
   try {
     const raw = localStorage.getItem(BRICK_CACHE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as BrickEngineSnapshot;
       if (Array.isArray(parsed.articles) && Array.isArray(parsed.jobs)) {
-        return parsed;
+        return normalizeSnapshot(parsed);
       }
     }
   } catch {
@@ -36,7 +57,7 @@ async function fetchStaticSnapshot(): Promise<BrickEngineSnapshot | null> {
     if (!res.ok) return null;
     const data = (await res.json()) as BrickEngineSnapshot;
     if (!Array.isArray(data.articles) || !Array.isArray(data.jobs)) return null;
-    return data;
+    return normalizeSnapshot(data);
   } catch {
     return null;
   }

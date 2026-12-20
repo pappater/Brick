@@ -3,11 +3,22 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { LiveExecutionView } from './components/LiveExecutionView';
 import { RetailJobsView } from './components/RetailJobsView';
 import { RetailNewsView } from './components/RetailNewsView';
+import { RetailToolsView } from './components/RetailToolsView';
 import { SavedLibraryView } from './components/SavedLibraryView';
 import { StoreProfilerWizard } from './components/StoreProfilerWizard';
+import { StoreSyncDocsView } from './components/StoreSyncDocsView';
+import { StoreSyncLandingView } from './components/StoreSyncLandingView';
 import { TrainingGuideView } from './components/TrainingGuideView';
 import { BRICK_ENGINE_SEED } from './data/brickEngineSeed';
+import { getStoreSyncDocBySlug } from './data/storesyncDocs';
 import { usePortalData } from './hooks/usePortalData';
+import {
+  buildPath,
+  DEFAULT_STORESYNC_DOC_SLUG,
+  getRouteDocumentTitle,
+  navigateTo,
+  parseRoute,
+} from './utils/router';
 import {
   buildPlanFromAiPayload,
   fetchAiAcademyPlan,
@@ -34,6 +45,7 @@ import type {
   PortalTab,
   RetailArticle,
   RetailJob,
+  RetailTool,
   StoreIntakeProfile,
   TrainingChapter,
 } from './types';
@@ -41,9 +53,21 @@ import type {
 const CONTENT_MODE_KEY = 'kadaigrowth_content_mode_v1';
 
 function PortalShell() {
-  const [activeTab, setActiveTab] = useState<PortalTab>('profiler');
+  const initialRoute = useMemo(
+    () =>
+      typeof window !== 'undefined'
+        ? parseRoute(window.location.pathname)
+        : { tab: 'profiler' as PortalTab },
+    []
+  );
+  const [activeTab, setActiveTab] = useState<PortalTab>(initialRoute.tab);
   const [editingBootcampId, setEditingBootcampId] = useState<string | null>(null);
-  const [focusedChapterId, setFocusedChapterId] = useState<string | null>(null);
+  const [focusedChapterId, setFocusedChapterId] = useState<string | null>(
+    initialRoute.chapterId || null
+  );
+  const [activeDocSlug, setActiveDocSlug] = useState<string>(
+    initialRoute.docSlug || DEFAULT_STORESYNC_DOC_SLUG
+  );
   const [savingBootcamp, setSavingBootcamp] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -112,6 +136,33 @@ function PortalShell() {
     }
   }, [contentMode]);
 
+  // Keep state synced with browser Back / Forward navigation
+  useEffect(() => {
+    const onPopState = () => {
+      const next = parseRoute(window.location.pathname);
+      setActiveTab(next.tab);
+      setFocusedChapterId(next.chapterId || null);
+      if (next.docSlug) setActiveDocSlug(next.docSlug);
+      setMenuOpen(false);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Update document.title dynamically for every route
+  useEffect(() => {
+    const docTitle =
+      activeTab === 'storesync-docs' ? getStoreSyncDocBySlug(activeDocSlug).title : undefined;
+    document.title = getRouteDocumentTitle(
+      {
+        tab: activeTab,
+        chapterId: focusedChapterId,
+        docSlug: activeDocSlug,
+      },
+      docTitle
+    );
+  }, [activeTab, focusedChapterId, activeDocSlug]);
+
   // Auto-refresh Brick Engine snapshot on visit (works on Express live server + GitHub Pages daily JSON)
   useEffect(() => {
     let active = true;
@@ -175,6 +226,25 @@ function PortalShell() {
         regionOrCompany: `${job.company} · ${job.location}`,
         summary: job.summary,
         publishedAt: job.publishedAt,
+      });
+    },
+    [toggleSaveArticle]
+  );
+
+  const handleToggleSaveToolItem = useCallback(
+    async (tool: RetailTool) => {
+      const resolvedUrl = tool.url.startsWith('/')
+        ? buildPath({ tab: 'storesync' })
+        : tool.url;
+      await toggleSaveArticle({
+        itemId: tool.id,
+        kind: 'tool',
+        title: tool.name,
+        url: resolvedUrl,
+        source: tool.source,
+        regionOrCompany: `${tool.category} · ${tool.scale}`,
+        summary: tool.tagline,
+        publishedAt: tool.addedAt,
       });
     },
     [toggleSaveArticle]
@@ -328,14 +398,30 @@ function PortalShell() {
     activeBootcamp && activePlan && totalChapters > 0 && studiedChapters === totalChapters
   );
 
-  const handleNavigate = (tab: PortalTab) => {
+  const handleNavigate = (
+    tab: PortalTab,
+    options?: { chapterId?: string | null; docSlug?: string | null }
+  ) => {
     if (tab === 'execution' && !allTrainingDone) {
       setActiveTab('training');
+      navigateTo({ tab: 'training', chapterId: focusedChapterId });
       setMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
+    const nextChapterId =
+      options?.chapterId !== undefined ? options.chapterId : tab === 'training' ? focusedChapterId : null;
+    const nextDocSlug =
+      options?.docSlug || (tab === 'storesync-docs' ? activeDocSlug : DEFAULT_STORESYNC_DOC_SLUG);
+
     setActiveTab(tab);
+    if (options?.chapterId !== undefined) setFocusedChapterId(options.chapterId);
+    if (tab === 'storesync-docs') setActiveDocSlug(nextDocSlug);
+    navigateTo({
+      tab,
+      chapterId: nextChapterId,
+      docSlug: tab === 'storesync-docs' ? nextDocSlug : null,
+    });
     setMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -365,11 +451,36 @@ function PortalShell() {
     }
   };
 
+  if (activeTab === 'storesync') {
+    return (
+      <StoreSyncLandingView
+        repoSnapshot={brickSnapshot.storesync}
+        onOpenDocs={(slug) =>
+          handleNavigate('storesync-docs', { docSlug: slug || DEFAULT_STORESYNC_DOC_SLUG })
+        }
+        onBackToBrick={() => handleNavigate('profiler')}
+        onOpenTools={() => handleNavigate('tools')}
+      />
+    );
+  }
+
+  if (activeTab === 'storesync-docs') {
+    return (
+      <StoreSyncDocsView
+        activeSlug={activeDocSlug}
+        repoSnapshot={brickSnapshot.storesync}
+        onSelectDoc={(slug) => handleNavigate('storesync-docs', { docSlug: slug })}
+        onBackToStoreSync={() => handleNavigate('storesync')}
+        onBackToBrick={() => handleNavigate('profiler')}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-[#ECECE6] text-[#171717]">
       {/* Ultra-Minimal Non-Sticky Editorial Top Bar */}
-      <header className="max-w-[1160px] w-full mx-auto px-5 sm:px-10 pt-6 sm:pt-8 no-print">
-        <div className="flex items-center justify-between gap-4 sm:gap-8 text-[11px] sm:text-xs font-mono uppercase tracking-[0.14em]">
+      <header className="max-w-[1160px] w-full mx-auto px-4 sm:px-10 pt-6 sm:pt-8 no-print">
+        <div className="flex items-center justify-between gap-2 sm:gap-8 text-[11px] sm:text-xs font-mono uppercase tracking-[0.1em] sm:tracking-[0.14em]">
           <button
             type="button"
             onClick={() => handleNavigate('profiler')}
@@ -378,7 +489,7 @@ function PortalShell() {
             brick /
           </button>
 
-          <nav aria-label="Primary sections" className="flex items-center gap-4 sm:gap-6">
+          <nav aria-label="Primary sections" className="flex items-center gap-3 sm:gap-6">
             <button
               type="button"
               onClick={() => handleNavigate('news')}
@@ -396,6 +507,15 @@ function PortalShell() {
               }`}
             >
               JOBS
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavigate('tools')}
+              className={`hover:underline cursor-pointer whitespace-nowrap shrink-0 ${
+                activeTab === 'tools' ? 'text-[#171717] underline underline-offset-4' : 'text-[#1E40AF]'
+              }`}
+            >
+              TOOLS
             </button>
             <button
               type="button"
@@ -504,6 +624,32 @@ function PortalShell() {
                 </div>
                 <div className="text-xs font-mono text-zinc-600 tabular-nums">
                   DMart, Reliance Digital, Smart & Ops ({brickSnapshot.jobs.length})
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleNavigate('tools')}
+                className="text-left group cursor-pointer space-y-1"
+              >
+                <div className="font-display text-2xl sm:text-3xl font-normal tracking-tight text-[#171717] group-hover:text-[#1E40AF] transition-colors">
+                  ↘ Retail Tools
+                </div>
+                <div className="text-xs font-mono text-zinc-600 tabular-nums">
+                  POS, UPI, GST &amp; backup tools ({(brickSnapshot.tools || []).length})
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleNavigate('storesync')}
+                className="text-left group cursor-pointer space-y-1"
+              >
+                <div className="font-display text-2xl sm:text-3xl font-normal tracking-tight text-[#0018FF] group-hover:underline transition-colors">
+                  ↘ StoreSync POS
+                </div>
+                <div className="text-xs font-mono text-zinc-600">
+                  Product page &amp; interactive docs (/StoreSync)
                 </div>
               </button>
 
@@ -649,7 +795,7 @@ function PortalShell() {
 
         {activeTab === 'training' && (
           <TrainingGuideView
-            key={focusedChapterId || 'training-guide'}
+            key={activeBootcamp?.id || 'training-guide'}
             bootcamp={activeBootcamp}
             savedBootcamps={savedBootcamps}
             onSelectBootcamp={(id) => {
@@ -681,6 +827,10 @@ function PortalShell() {
             onSaveNote={saveAiNote}
             learningProgress={learningProgress}
             initialChapterId={focusedChapterId}
+            onSelectChapter={(chapterId) => {
+              setFocusedChapterId(chapterId);
+              navigateTo({ tab: 'training', chapterId }, { replace: true });
+            }}
             onToggleChapterStudied={async (chapterId, nextStudied) => {
               await upsertLearningProgress(
                 chapterId,
@@ -728,8 +878,7 @@ function PortalShell() {
             }}
             onNavigate={handleNavigate}
             onReviewChapter={(chapterId) => {
-              setFocusedChapterId(chapterId);
-              handleNavigate('training');
+              handleNavigate('training', { chapterId });
             }}
           />
         )}
@@ -756,6 +905,21 @@ function PortalShell() {
             savedArticles={savedArticles}
             onRefreshFeed={handleRefreshBrick}
             onToggleSaveJob={handleToggleSaveJobItem}
+            onOpenSaved={() => handleNavigate('saved')}
+          />
+        )}
+
+        {activeTab === 'tools' && (
+          <RetailToolsView
+            snapshot={brickSnapshot}
+            refreshing={brickRefreshing}
+            savedArticles={savedArticles}
+            onRefreshFeed={handleRefreshBrick}
+            onToggleSaveTool={handleToggleSaveToolItem}
+            onOpenStoreSync={() => handleNavigate('storesync')}
+            onOpenStoreSyncDocs={(slug) =>
+              handleNavigate('storesync-docs', { docSlug: slug || DEFAULT_STORESYNC_DOC_SLUG })
+            }
             onOpenSaved={() => handleNavigate('saved')}
           />
         )}
@@ -847,6 +1011,20 @@ function PortalShell() {
                 className="text-[#1E40AF] hover:underline cursor-pointer block"
               >
                 ↘ Retail Jobs ({brickSnapshot.jobs.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('tools')}
+                className="text-[#1E40AF] hover:underline cursor-pointer block"
+              >
+                ↘ Retail Tools ({(brickSnapshot.tools || []).length})
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('storesync')}
+                className="text-[#0018FF] hover:underline cursor-pointer block"
+              >
+                ↘ StoreSync POS (/StoreSync)
               </button>
             </div>
 

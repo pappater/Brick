@@ -9,7 +9,7 @@ async function main() {
     evolveChapters: evolve,
   });
   console.log(
-    `[Brick Engine] Complete: ${snapshot.articles.length} articles, ${snapshot.jobs.length} jobs, ${snapshot.chapterUpdates.length} chapter updates, ${snapshot.setupGrowth.length} setup growth options (gistConfigured=${snapshot.gistConfigured}).`
+    `[Brick Engine] Complete: ${snapshot.articles.length} articles, ${snapshot.jobs.length} jobs, ${snapshot.tools.length} tools, StoreSync@${snapshot.storesync?.latestCommitSha || 'seed'}, ${snapshot.chapterUpdates.length} chapter updates, ${snapshot.setupGrowth.length} setup growth options (gistConfigured=${snapshot.gistConfigured}).`
   );
 }
 

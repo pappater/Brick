@@ -11,6 +11,10 @@ import type {
   RetailArticle,
   RetailJob,
   RetailJobRole,
+  RetailTool,
+  RetailToolCategory,
+  RetailToolScale,
+  StoreSyncRepoSnapshot,
 } from '../src/types';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -270,6 +274,187 @@ export function deduplicateJobs(jobs: RetailJob[]): RetailJob[] {
   return out.slice(0, 40);
 }
 
+export function deduplicateTools(tools: RetailTool[]): RetailTool[] {
+  const seen = new Set<string>();
+  const out: RetailTool[] = [];
+
+  // Always keep StoreSync featured first if present
+  const sorted = [...tools].sort((a, b) => {
+    if (Boolean(a.isBrickNative) !== Boolean(b.isBrickNative)) {
+      return a.isBrickNative ? -1 : 1;
+    }
+    return (Date.parse(b.addedAt) || 0) - (Date.parse(a.addedAt) || 0);
+  });
+
+  for (const tool of sorted) {
+    if (!tool.name || !tool.url) continue;
+    const key = tool.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const urlKey = canonicalizeUrl(tool.url);
+    if (seen.has(key) || (urlKey && seen.has(`u:${urlKey}`))) continue;
+    seen.add(key);
+    if (urlKey && !tool.url.startsWith('/')) seen.add(`u:${urlKey}`);
+    out.push(tool);
+  }
+  return out.slice(0, 50);
+}
+
+const STORESYNC_REPO_OWNER = 'pappater';
+const STORESYNC_PRIMARY_REPO = 'StoreSync';
+const STORESYNC_FALLBACK_REPO = 'StoreSync_One';
+
+async function fetchGithubRepoAndCommits(
+  repoName: string,
+  headers: Record<string, string>,
+  signal: AbortSignal
+) {
+  const [repoRes, commitsRes] = await Promise.all([
+    fetch(`https://api.github.com/repos/${STORESYNC_REPO_OWNER}/${repoName}`, {
+      headers,
+      signal,
+    }),
+    fetch(
+      `https://api.github.com/repos/${STORESYNC_REPO_OWNER}/${repoName}/commits?per_page=5`,
+      {
+        headers,
+        signal,
+      }
+    ),
+  ]);
+  if (!repoRes.ok || !commitsRes.ok) return null;
+  const repoData = (await repoRes.json()) as {
+    html_url?: string;
+    full_name?: string;
+    default_branch?: string;
+    description?: string;
+  };
+  const commitsData = (await commitsRes.json()) as {
+    sha?: string;
+    html_url?: string;
+    commit?: {
+      author?: { date?: string };
+      message?: string;
+    };
+  }[];
+  if (!Array.isArray(commitsData) || commitsData.length === 0) return null;
+  return { repoData, commitsData };
+}
+
+async function fetchStoreSyncRepoSnapshot(
+  fallback?: StoreSyncRepoSnapshot
+): Promise<StoreSyncRepoSnapshot> {
+  const base = fallback || BRICK_ENGINE_SEED.storesync!;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  try {
+    const headers: Record<string, string> = {
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'BrickRetailEngine/1.0',
+    };
+    const token = (
+      process.env.BRICK_GIST_TOKEN ||
+      process.env.GITHUB_GIST_TOKEN ||
+      process.env.GITHUB_TOKEN ||
+      ''
+    ).trim();
+    if (token) headers.Authorization = `Bearer ${token}`;
+
+    // Always try the user's primary repo (pappater/StoreSync) first.
+    const primaryResult = await fetchGithubRepoAndCommits(
+      STORESYNC_PRIMARY_REPO,
+      headers,
+      controller.signal
+    );
+    const usedFallback = !primaryResult;
+    const result =
+      primaryResult ||
+      (await fetchGithubRepoAndCommits(STORESYNC_FALLBACK_REPO, headers, controller.signal));
+
+    if (!result) {
+      return {
+        ...base,
+        repoUrl: `https://github.com/${STORESYNC_REPO_OWNER}/${STORESYNC_PRIMARY_REPO}`,
+        repoName: `${STORESYNC_REPO_OWNER}/${STORESYNC_PRIMARY_REPO}`,
+        checkedAt: new Date().toISOString(),
+      };
+    }
+
+    const activeRepoName = usedFallback ? STORESYNC_FALLBACK_REPO : STORESYNC_PRIMARY_REPO;
+    const recentUpdates = result.commitsData.slice(0, 5).map((c) => {
+      const sha = String(c.sha || '').slice(0, 7);
+      const message = String(c.commit?.message || 'Repository update').split('\n')[0];
+      return {
+        sha,
+        date: String(c.commit?.author?.date || new Date().toISOString()),
+        message,
+        url:
+          c.html_url ||
+          `https://github.com/${STORESYNC_REPO_OWNER}/${activeRepoName}/commit/${sha}`,
+      };
+    });
+
+    const latest = recentUpdates[0];
+    return {
+      repoUrl: `https://github.com/${STORESYNC_REPO_OWNER}/${STORESYNC_PRIMARY_REPO}`,
+      repoName: `${STORESYNC_REPO_OWNER}/${STORESYNC_PRIMARY_REPO}`,
+      resolvedFromUrl: usedFallback
+        ? `https://github.com/${STORESYNC_REPO_OWNER}/${STORESYNC_FALLBACK_REPO}`
+        : undefined,
+      defaultBranch: result.repoData.default_branch || base.defaultBranch,
+      description: result.repoData.description || base.description,
+      latestCommitSha: latest.sha,
+      latestCommitDate: latest.date,
+      latestCommitMessage: latest.message,
+      checkedAt: new Date().toISOString(),
+      recentUpdates,
+      sourceMode: 'live-github',
+    };
+  } catch {
+    return {
+      ...base,
+      repoUrl: `https://github.com/${STORESYNC_REPO_OWNER}/${STORESYNC_PRIMARY_REPO}`,
+      repoName: `${STORESYNC_REPO_OWNER}/${STORESYNC_PRIMARY_REPO}`,
+      checkedAt: new Date().toISOString(),
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function classifyDiscoveredTool(title: string): {
+  category: RetailToolCategory;
+  scale: RetailToolScale;
+  tags: string[];
+} {
+  const lower = title.toLowerCase();
+  let category: RetailToolCategory = 'POS & Billing';
+  let scale: RetailToolScale = 'All Sizes';
+  const tags: string[] = ['Retail Tool'];
+
+  if (lower.includes('whatsapp') || lower.includes('maps') || lower.includes('marketing')) {
+    category = 'WhatsApp & Local Growth';
+    tags.push('Growth');
+  } else if (lower.includes('upi') || lower.includes('soundbox') || lower.includes('payment') || lower.includes('qr')) {
+    category = 'UPI & Payments';
+    tags.push('Payments');
+  } else if (lower.includes('gst') || lower.includes('fssai') || lower.includes('tax') || lower.includes('compliance')) {
+    category = 'GST & Compliance';
+    tags.push('Compliance');
+  } else if (lower.includes('inventory') || lower.includes('erp') || lower.includes('warehouse')) {
+    category = 'Inventory & ERP';
+    scale = 'Growing Store';
+    tags.push('Inventory');
+  } else if (lower.includes('udhar') || lower.includes('khata') || lower.includes('credit') || lower.includes('ledger')) {
+    category = 'Credit & Ledger';
+    scale = 'Small Shop';
+    tags.push('Credit');
+  } else if (lower.includes('accounting') || lower.includes('tally') || lower.includes('bookkeeping')) {
+    category = 'Accounting & Tax';
+    tags.push('Accounting');
+  }
+
+  return { category, scale, tags };
+}
+
 function classifyJobCompany(title: string): {
   company: string;
   roleType: RetailJobRole;
@@ -516,6 +701,22 @@ async function writeSnapshotToGist(snapshot: BrickEngineSnapshot): Promise<boole
     ),
   ].join('\n');
 
+  const toolsMd = [
+    `# Brick Retail Tools Directory (${snapshot.lastUpdatedAt.slice(0, 10)})`,
+    '',
+    ...(snapshot.tools || []).map(
+      (t, idx) =>
+        `${idx + 1}. **${t.name}** (${t.category} · ${t.scale} · ${t.pricing}) — ${t.tagline} · [Open](${t.url})`
+    ),
+    '',
+    ...(snapshot.storesync
+      ? [
+          `## StoreSync Repo Watch (${snapshot.storesync.repoName})`,
+          `Latest commit: \`${snapshot.storesync.latestCommitSha}\` — ${snapshot.storesync.latestCommitMessage} (${snapshot.storesync.latestCommitDate.slice(0, 10)})`,
+        ]
+      : []),
+  ].join('\n');
+
   try {
     const res = await fetch(`https://api.github.com/gists/${gistId}`, {
       method: 'PATCH',
@@ -531,6 +732,7 @@ async function writeSnapshotToGist(snapshot: BrickEngineSnapshot): Promise<boole
           'brick-engine.json': { content: JSON.stringify(snapshot, null, 2) },
           'brick-articles.md': { content: articlesMd },
           'brick-jobs.md': { content: jobsMd },
+          'brick-tools.md': { content: toolsMd },
         },
       }),
     });
@@ -551,6 +753,11 @@ export function readSnapshotFromDisk(): BrickEngineSnapshot {
           ...parsed,
           articles: deduplicateArticles(parsed.articles),
           jobs: deduplicateJobs(parsed.jobs),
+          tools: deduplicateTools([
+            ...(BRICK_ENGINE_SEED.tools || []),
+            ...(Array.isArray(parsed.tools) ? parsed.tools : []),
+          ]),
+          storesync: parsed.storesync || BRICK_ENGINE_SEED.storesync,
         };
       }
     }
@@ -670,11 +877,15 @@ export async function runBrickEngineCycle(options?: {
     },
   ];
 
-  const [rssBatches, jobRss] = await Promise.all([
+  const [rssBatches, jobRss, toolRss, nextStoreSync] = await Promise.all([
     Promise.all(queries.map((q) => fetchRssItems(q.query).then((items) => ({ region: q.region, items })))),
     fetchRssItems(
       '(DMart OR "Reliance Digital" OR "Reliance Retail" OR JioMart OR "More Retail" OR Blinkit OR Zepto) hiring retail store manager cashier jobs India'
     ),
+    fetchRssItems(
+      '(POS OR "billing software" OR "inventory app" OR "GST billing" OR "soundbox") (kirana OR supermarket OR retail) India launch update'
+    ),
+    fetchStoreSyncRepoSnapshot(base.storesync),
   ]);
 
   const fetchedArticles: RetailArticle[] = [];
@@ -738,6 +949,45 @@ export async function runBrickEngineCycle(options?: {
     ...baseClassics,
   ]);
 
+  const discoveredTools: RetailTool[] = toolRss
+    .filter((item) => {
+      const l = item.cleanTitle.toLowerCase();
+      return (
+        l.includes('launch') ||
+        l.includes('app') ||
+        l.includes('software') ||
+        l.includes('pos') ||
+        l.includes('soundbox') ||
+        l.includes('tool') ||
+        l.includes('platform') ||
+        l.includes('billing')
+      );
+    })
+    .slice(0, 6)
+    .map((item) => {
+      const meta = classifyDiscoveredTool(item.cleanTitle);
+      return {
+        id: makeStableId('tool', item.cleanTitle),
+        name: item.cleanTitle.slice(0, 72),
+        tagline: `Daily retail software update spotted via ${item.source}.`,
+        category: meta.category,
+        scale: meta.scale,
+        pricing: 'Freemium',
+        url: item.link,
+        source: `${item.source} (Brick Engine)`,
+        summary: `Newly surfaced tool/update from daily Brick Engine scanning. Verify pricing, GST readiness, and offline support before rolling out at your counter.`,
+        bestFor: 'Store owners evaluating new retail software & hardware updates.',
+        addedAt: item.pubDate,
+        tags: [...meta.tags, 'New Discovery'].slice(0, 3),
+      };
+    });
+
+  const mergedTools = deduplicateTools([
+    ...(BRICK_ENGINE_SEED.tools || []),
+    ...(Array.isArray(base.tools) ? base.tools : []),
+    ...discoveredTools,
+  ]);
+
   const mergedJobs = deduplicateJobs([...fetchedJobs, ...base.jobs, ...baseJobs]);
 
   let chapterUpdates = [...(base.chapterUpdates || [])];
@@ -780,8 +1030,8 @@ export async function runBrickEngineCycle(options?: {
         date: lastChapterEvolutionAt.slice(0, 10),
         summary:
           updatesAdded > 0
-            ? `Scanned ${mergedArticles.length} deduplicated retail briefs; appended ${synth.newUpdates.length} chapter updates & ${synth.newSetupItems.length} Store Setup options.`
-            : `Scanned ${mergedArticles.length} retail briefs & ${mergedJobs.length} job listings; all chapters already reflect current themes.`,
+            ? `Scanned ${mergedArticles.length} briefs, ${mergedTools.length} tools & StoreSync (${nextStoreSync.latestCommitSha}); appended ${synth.newUpdates.length} chapter updates & ${synth.newSetupItems.length} Store Setup options.`
+            : `Scanned ${mergedArticles.length} briefs, ${mergedJobs.length} jobs, ${mergedTools.length} tools & StoreSync (${nextStoreSync.latestCommitSha}).`,
         articlesScanned: mergedArticles.length,
         updatesAdded,
       },
@@ -797,6 +1047,8 @@ export async function runBrickEngineCycle(options?: {
     gistConfigured,
     articles: mergedArticles,
     jobs: mergedJobs,
+    tools: mergedTools,
+    storesync: nextStoreSync,
     chapterUpdates,
     setupGrowth,
     evolutionLog,

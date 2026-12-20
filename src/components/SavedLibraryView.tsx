@@ -255,18 +255,36 @@ export function SavedLibraryView({
             {savedArticles.map((item) => (
               <div key={item.id} className="py-5 space-y-1.5">
                 <div className="text-lg font-medium text-[#171717]">
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:underline inline-flex items-baseline gap-1.5"
-                  >
-                    {item.title}
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0 inline" />
-                  </a>
+                  {item.itemId === 'tool-storesync-pos' ? (
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('storesync')}
+                      className="text-[#0018FF] hover:underline cursor-pointer text-left"
+                    >
+                      {item.title} ↘
+                    </button>
+                  ) : (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:underline inline-flex items-baseline gap-1.5"
+                    >
+                      {item.title}
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0 inline" />
+                    </a>
+                  )}
                 </div>
                 <div className="font-mono text-xs text-zinc-600 flex flex-wrap items-center gap-2">
-                  <span>{item.kind === 'job' ? 'Job Opening' : item.kind === 'classic' ? 'Evergreen Classic' : 'Retail News'}</span>
+                  <span>
+                    {item.kind === 'job'
+                      ? 'Job Opening'
+                      : item.kind === 'tool'
+                        ? 'Retail Tool'
+                        : item.kind === 'classic'
+                          ? 'Evergreen Classic'
+                          : 'Retail News'}
+                  </span>
                   <span aria-hidden="true">·</span>
                   <span>{item.regionOrCompany}</span>
                   <span aria-hidden="true">·</span>

@@ -331,7 +331,67 @@ export type PortalTab =
   | 'execution'
   | 'news'
   | 'jobs'
-  | 'saved';
+  | 'tools'
+  | 'saved'
+  | 'storesync'
+  | 'storesync-docs';
+
+export type RetailToolCategory =
+  | 'POS & Billing'
+  | 'Inventory & ERP'
+  | 'Credit & Ledger'
+  | 'UPI & Payments'
+  | 'GST & Compliance'
+  | 'WhatsApp & Local Growth'
+  | 'Accounting & Tax'
+  | 'Hardware & Backup';
+
+export type RetailToolScale =
+  | 'Small Shop'
+  | 'Growing Store'
+  | 'Supermarket'
+  | 'Multi-Branch'
+  | 'All Sizes';
+
+export type RetailToolPricing = 'Free' | 'Freemium' | 'Paid' | 'Open Source';
+
+export interface RetailTool {
+  id: string;
+  name: string;
+  tagline: string;
+  category: RetailToolCategory;
+  scale: RetailToolScale;
+  pricing: RetailToolPricing;
+  url: string;
+  docsUrl?: string;
+  isBrickNative?: boolean;
+  source: string;
+  summary: string;
+  bestFor: string;
+  addedAt: string;
+  tags: string[];
+}
+
+export interface StoreSyncCommitItem {
+  sha: string;
+  date: string;
+  message: string;
+  url: string;
+}
+
+export interface StoreSyncRepoSnapshot {
+  repoUrl: string;
+  resolvedFromUrl?: string;
+  repoName: string;
+  defaultBranch: string;
+  description: string;
+  latestCommitSha: string;
+  latestCommitDate: string;
+  latestCommitMessage: string;
+  checkedAt: string;
+  recentUpdates: StoreSyncCommitItem[];
+  sourceMode: 'live-github' | 'seed';
+}
 
 export type NewsRegionScope =
   | 'Tamil Nadu'
@@ -423,6 +483,8 @@ export interface BrickEngineSnapshot {
   gistConfigured: boolean;
   articles: RetailArticle[];
   jobs: RetailJob[];
+  tools: RetailTool[];
+  storesync?: StoreSyncRepoSnapshot;
   chapterUpdates: BrickChapterUpdate[];
   setupGrowth: BrickSetupGrowthItem[];
   evolutionLog: BrickEvolutionLogEntry[];
@@ -432,7 +494,7 @@ export interface SavedArticleRecord {
   id: string;
   ownerId: string;
   itemId: string;
-  kind: 'news' | 'classic' | 'job';
+  kind: 'news' | 'classic' | 'job' | 'tool';
   title: string;
   url: string;
   source: string;
