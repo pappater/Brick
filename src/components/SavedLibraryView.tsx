@@ -259,7 +259,7 @@ export function SavedLibraryView({
                     <button
                       type="button"
                       onClick={() => onNavigate('storesync')}
-                      className="text-[#0018FF] hover:underline cursor-pointer text-left"
+                      className="text-[#1E40AF] hover:underline cursor-pointer text-left"
                     >
                       {item.title} ↘
                     </button>

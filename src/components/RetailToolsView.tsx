@@ -129,26 +129,24 @@ export function RetailToolsView({
       {featuredStoreSync && (
         <section
           aria-label="Featured tool: StoreSync POS"
-          className="bg-white border border-[#171717]/20 p-6 sm:p-8 space-y-5"
+          className="bg-[#E4E8EE]/55 border border-[#171717]/20 p-6 sm:p-8 space-y-5"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#0018FF]">
-              Featured in Brick · Open Source POS
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#1E40AF]">
+              Featured in Brick · Free Shop Billing
             </span>
-            {snapshot.storesync && (
-              <span className="font-mono text-xs text-zinc-500 tabular-nums">
-                {snapshot.storesync.repoName} · commit {snapshot.storesync.latestCommitSha}
-              </span>
-            )}
+            <span className="font-mono text-xs text-zinc-600">
+              Version 1.0 · Works Offline
+            </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 items-end">
             <div className="space-y-2.5">
-              <h2 className="font-poster text-4xl sm:text-5xl font-bold uppercase tracking-tight leading-[0.95] text-[#0018FF]">
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.05] text-[#1E40AF]">
                 StoreSync
               </h2>
               <p className="text-base sm:text-lg text-[#171717] max-w-[60ch] leading-relaxed">
-                Local-first GST POS and multi-branch operations console built on SQLite WAL, real-time Wi-Fi LAN sync, loose-weight billing, FEFO expiry batches, Kadan Kanakku (கடன் கணக்கு), Central Hub transfers, and an Online Storefront.
+                Simple shop billing and stock app that works even when internet drops — loose-weight billing, expiry tracking, Excel/PDF product upload, Kadan Kanakku (கடன் கணக்கு), multi-branch transfers, staff attendance, Google Drive backups, and easy Windows &amp; Mac shortcuts.
               </p>
             </div>
 
@@ -156,7 +154,7 @@ export function RetailToolsView({
               <button
                 type="button"
                 onClick={onOpenStoreSync}
-                className="bg-[#0018FF] text-white px-5 py-2.5 hover:bg-[#0012C7] transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+                className="bg-[#1E40AF] text-[#ECECE6] px-5 py-2.5 hover:bg-[#1E3A8A] transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
               >
                 Explore StoreSync
                 <ArrowUpRight className="w-4 h-4" />
@@ -166,7 +164,7 @@ export function RetailToolsView({
                 onClick={() => onOpenStoreSyncDocs('overview')}
                 className="text-[#1E40AF] hover:underline underline-offset-4 cursor-pointer whitespace-nowrap shrink-0"
               >
-                ↘ Read Documentation
+                ↘ Read User Guide
               </button>
             </div>
           </div>
@@ -299,7 +297,7 @@ export function RetailToolsView({
                           <button
                             type="button"
                             onClick={onOpenStoreSync}
-                            className="text-lg sm:text-xl font-medium text-[#171717] hover:text-[#0018FF] hover:underline text-left cursor-pointer"
+                            className="text-lg sm:text-xl font-medium text-[#171717] hover:text-[#1E40AF] hover:underline text-left cursor-pointer"
                           >
                             {tool.name}
                           </button>
@@ -362,7 +360,7 @@ export function RetailToolsView({
                           <button
                             type="button"
                             onClick={onOpenStoreSync}
-                            className="text-[#0018FF] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                            className="text-[#1E40AF] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                           >
                             Product page ↘
                           </button>
@@ -371,7 +369,7 @@ export function RetailToolsView({
                             onClick={() => onOpenStoreSyncDocs('overview')}
                             className="text-[#1E40AF] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                           >
-                            Docs ↘
+                            User guide ↘
                           </button>
                         </>
                       ) : (

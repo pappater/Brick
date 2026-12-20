@@ -1,17 +1,15 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Copy, ExternalLink, Menu, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Copy, Menu, X } from 'lucide-react';
 import {
   STORESYNC_DOC_GROUPS,
   STORESYNC_DOCS,
   getStoreSyncDocBySlug,
   type DocCallout,
 } from '../data/storesyncDocs';
-import type { StoreSyncRepoSnapshot } from '../types';
 import { getShareUrl } from '../utils/router';
 
 interface StoreSyncDocsViewProps {
   activeSlug?: string | null;
-  repoSnapshot?: StoreSyncRepoSnapshot;
   onSelectDoc: (slug: string) => void;
   onBackToStoreSync: () => void;
   onBackToBrick: () => void;
@@ -41,45 +39,45 @@ function LooseGstSandbox() {
   const sgst = round2(totalTax - cgst);
 
   return (
-    <div className="my-6 border border-[#111111]/15 bg-[#F8F9FB] p-5 sm:p-6 space-y-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#111111]/10 pb-3">
-        <span className="font-mono text-xs uppercase tracking-[0.12em] text-[#0018FF] font-semibold">
+    <div className="my-6 border border-[#171717]/15 bg-[#E4E8EE]/55 p-5 sm:p-6 space-y-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#171717]/12 pb-3">
+        <span className="font-mono text-xs uppercase tracking-[0.12em] text-[#1E40AF] font-semibold">
           Try It · Loose-Weight &amp; Inclusive GST Calculator
         </span>
-        <span className="font-mono text-[11px] text-zinc-500">
-          Formula from src/lib/gst.ts
+        <span className="font-mono text-[11px] text-zinc-600">
+          Live GST &amp; weight helper
         </span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <label className="space-y-1.5 block">
-          <span className="font-mono text-xs text-zinc-600 block">Item MRP (₹ / kg)</span>
+          <span className="font-mono text-xs text-zinc-700 block">Item MRP (₹ / kg)</span>
           <input
             type="number"
             min={1}
             value={pricePerKg}
             onChange={(e) => setPricePerKg(Number(e.target.value))}
-            className="w-full bg-white border border-[#111111]/20 px-3 py-2 text-sm tabular-nums focus:outline-none focus:border-[#0018FF]"
+            className="w-full bg-[#ECECE6] border border-[#171717]/25 px-3 py-2 text-sm tabular-nums text-[#171717] focus:outline-none focus:border-[#1E40AF]"
           />
         </label>
 
         <label className="space-y-1.5 block">
-          <span className="font-mono text-xs text-zinc-600 block">Customer asks for (₹)</span>
+          <span className="font-mono text-xs text-zinc-700 block">Customer asks for (₹)</span>
           <input
             type="number"
             min={0}
             value={rupeeBudget}
             onChange={(e) => setRupeeBudget(Number(e.target.value))}
-            className="w-full bg-white border border-[#111111]/20 px-3 py-2 text-sm tabular-nums focus:outline-none focus:border-[#0018FF]"
+            className="w-full bg-[#ECECE6] border border-[#171717]/25 px-3 py-2 text-sm tabular-nums text-[#171717] focus:outline-none focus:border-[#1E40AF]"
           />
         </label>
 
         <label className="space-y-1.5 block">
-          <span className="font-mono text-xs text-zinc-600 block">GST Slab (%)</span>
+          <span className="font-mono text-xs text-zinc-700 block">GST Slab (%)</span>
           <select
             value={gstRate}
             onChange={(e) => setGstRate(Number(e.target.value) as 0 | 5 | 12 | 18 | 28)}
-            className="w-full bg-white border border-[#111111]/20 px-3 py-2 text-sm tabular-nums focus:outline-none focus:border-[#0018FF] cursor-pointer"
+            className="w-full bg-[#ECECE6] border border-[#171717]/25 px-3 py-2 text-sm tabular-nums text-[#171717] focus:outline-none focus:border-[#1E40AF] cursor-pointer"
           >
             {[0, 5, 12, 18, 28].map((r) => (
               <option key={r} value={r}>
@@ -90,25 +88,25 @@ function LooseGstSandbox() {
         </label>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-3 border-t border-[#111111]/10 tabular-nums">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-3 border-t border-[#171717]/12 tabular-nums">
         <div>
-          <div className="font-mono text-[11px] uppercase text-zinc-500">Exact Weight</div>
-          <div className="text-lg font-semibold text-[#111111]">
+          <div className="font-mono text-[11px] uppercase text-zinc-600">Exact Weight</div>
+          <div className="text-lg font-semibold text-[#171717]">
             {computedKg} kg
           </div>
-          <div className="font-mono text-xs text-zinc-500">{computedGrams} g</div>
+          <div className="font-mono text-xs text-zinc-600">{computedGrams} g</div>
         </div>
         <div>
-          <div className="font-mono text-[11px] uppercase text-zinc-500">Taxable Value</div>
-          <div className="text-lg font-semibold text-[#111111]">₹{taxableValue.toFixed(2)}</div>
+          <div className="font-mono text-[11px] uppercase text-zinc-600">Taxable Value</div>
+          <div className="text-lg font-semibold text-[#171717]">₹{taxableValue.toFixed(2)}</div>
         </div>
         <div>
-          <div className="font-mono text-[11px] uppercase text-zinc-500">CGST ({gstRate / 2}%)</div>
-          <div className="text-lg font-semibold text-[#0018FF]">₹{cgst.toFixed(2)}</div>
+          <div className="font-mono text-[11px] uppercase text-zinc-600">CGST ({gstRate / 2}%)</div>
+          <div className="text-lg font-semibold text-[#1E40AF]">₹{cgst.toFixed(2)}</div>
         </div>
         <div>
-          <div className="font-mono text-[11px] uppercase text-zinc-500">SGST ({gstRate / 2}%)</div>
-          <div className="text-lg font-semibold text-[#0018FF]">₹{sgst.toFixed(2)}</div>
+          <div className="font-mono text-[11px] uppercase text-zinc-600">SGST ({gstRate / 2}%)</div>
+          <div className="text-lg font-semibold text-[#1E40AF]">₹{sgst.toFixed(2)}</div>
         </div>
       </div>
     </div>
@@ -119,18 +117,18 @@ function CalloutBox({ callout }: { callout: DocCallout }) {
   const styles =
     callout.kind === 'pitfall'
       ? {
-          wrap: 'bg-[#FFF8F1] border-[#E7C8A0]',
-          label: 'text-[#9A4B00]',
+          wrap: 'bg-[#F3E7D8]/75 border-[#9A4B00]/30',
+          label: 'text-[#8C4300]',
           kicker: 'Pitfall',
         }
       : callout.kind === 'deep-dive'
         ? {
-            wrap: 'bg-[#F4F5FA] border-[#C9CFE8]',
-            label: 'text-[#0018FF]',
+            wrap: 'bg-[#E4E8EE]/75 border-[#1E40AF]/25',
+            label: 'text-[#1E40AF]',
             kicker: 'Deep Dive',
           }
         : {
-            wrap: 'bg-[#F6F8F7] border-[#CBD5D0]',
+            wrap: 'bg-[#E1E7E2]/75 border-[#1F4E3D]/25',
             label: 'text-[#1F4E3D]',
             kicker: 'Note',
           };
@@ -147,7 +145,6 @@ function CalloutBox({ callout }: { callout: DocCallout }) {
 
 export function StoreSyncDocsView({
   activeSlug,
-  repoSnapshot,
   onSelectDoc,
   onBackToStoreSync,
   onBackToBrick,
@@ -162,8 +159,6 @@ export function StoreSyncDocsView({
     currentIndex >= 0 && currentIndex < STORESYNC_DOCS.length - 1
       ? STORESYNC_DOCS[currentIndex + 1]
       : null;
-
-  const repoUrl = repoSnapshot?.repoUrl || 'https://github.com/pappater/StoreSync';
 
   const copyText = async (key: string, text: string) => {
     try {
@@ -181,7 +176,7 @@ export function StoreSyncDocsView({
         const items = STORESYNC_DOCS.filter((d) => d.group === group);
         return (
           <div key={group} className="space-y-2">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">
+            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-600">
               {group}
             </div>
             <ul className="space-y-1">
@@ -197,8 +192,8 @@ export function StoreSyncDocsView({
                       }}
                       className={`w-full text-left py-1.5 px-2.5 text-sm transition-colors cursor-pointer ${
                         active
-                          ? 'bg-[#EEF0FF] text-[#0018FF] font-semibold'
-                          : 'text-zinc-700 hover:bg-zinc-100 hover:text-[#111111]'
+                          ? 'bg-[#1E40AF]/10 text-[#1E40AF] font-semibold'
+                          : 'text-zinc-700 hover:bg-[#171717]/[0.05] hover:text-[#171717]'
                       }`}
                     >
                       {item.title}
@@ -214,16 +209,16 @@ export function StoreSyncDocsView({
   );
 
   return (
-    <div className="min-h-screen bg-white text-[#171717]">
+    <div className="min-h-screen bg-[#ECECE6] text-[#171717]">
       {/* Docs Top Navigation */}
-      <div className="border-b border-[#111111]/12 bg-white sticky top-0 z-30 no-print">
+      <div className="border-b border-[#171717]/15 bg-[#ECECE6] sticky top-0 z-30 no-print">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen((v) => !v)}
               aria-label="Toggle documentation menu"
-              className="lg:hidden p-1.5 -ml-1.5 text-[#111111] hover:text-[#0018FF] cursor-pointer"
+              className="lg:hidden p-1.5 -ml-1.5 text-[#171717] hover:text-[#1E40AF] cursor-pointer"
             >
               {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -231,21 +226,21 @@ export function StoreSyncDocsView({
             <button
               type="button"
               onClick={onBackToBrick}
-              className="font-mono text-sm lowercase font-medium text-[#111111] hover:text-[#0018FF] cursor-pointer whitespace-nowrap shrink-0"
+              className="text-base lowercase font-medium tracking-tight text-[#171717] hover:opacity-70 cursor-pointer whitespace-nowrap shrink-0"
             >
               brick /
             </button>
-            <span className="text-zinc-300" aria-hidden="true">/</span>
+            <span className="text-zinc-400" aria-hidden="true">/</span>
             <button
               type="button"
               onClick={onBackToStoreSync}
-              className="font-poster uppercase text-lg font-bold tracking-tight text-[#0018FF] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+              className="font-display text-sm sm:text-base font-semibold tracking-tight text-[#1E40AF] hover:underline cursor-pointer whitespace-nowrap shrink-0"
             >
               StoreSync
             </button>
-            <span className="text-zinc-300 hidden sm:inline" aria-hidden="true">/</span>
-            <span className="font-mono text-xs uppercase tracking-[0.1em] text-zinc-500 hidden sm:inline whitespace-nowrap shrink-0">
-              Docs
+            <span className="text-zinc-400 hidden sm:inline" aria-hidden="true">/</span>
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-zinc-600 hidden sm:inline whitespace-nowrap shrink-0">
+              Guide
             </span>
           </div>
 
@@ -258,7 +253,7 @@ export function StoreSyncDocsView({
                   getShareUrl({ tab: 'storesync-docs', docSlug: doc.slug })
                 )
               }
-              className="inline-flex items-center gap-1.5 text-[#0018FF] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 text-[#1E40AF] hover:underline cursor-pointer whitespace-nowrap shrink-0"
             >
               {copiedKey === 'page-url' ? (
                 <>
@@ -272,22 +267,13 @@ export function StoreSyncDocsView({
                 </>
               )}
             </button>
-            <a
-              href={repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 text-zinc-700 hover:text-[#111111] hover:underline whitespace-nowrap shrink-0"
-            >
-              GitHub
-              <ExternalLink className="w-3 h-3" />
-            </a>
           </div>
         </div>
       </div>
 
       {/* Mobile Sidebar Drawer */}
       {sidebarOpen && (
-        <div className="lg:hidden border-b border-[#111111]/15 bg-[#FAFAFA] px-5 py-6 no-print">
+        <div className="lg:hidden border-b border-[#171717]/15 bg-[#E4E8EE]/65 px-5 py-6 no-print">
           {renderSidebarLinks()}
         </div>
       )}
@@ -303,11 +289,11 @@ export function StoreSyncDocsView({
 
         {/* Center Article Column */}
         <article className="max-w-[72ch] min-w-0">
-          <div className="font-mono text-xs uppercase tracking-[0.12em] text-[#0018FF] mb-3">
+          <div className="font-mono text-xs uppercase tracking-[0.12em] text-[#1E40AF] mb-3">
             {doc.group} · {doc.readMinutes} min read
           </div>
 
-          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[#111111] leading-[1.08] mb-5">
+          <h1 className="font-display text-3xl sm:text-5xl font-normal tracking-[-0.03em] text-[#171717] leading-[1.08] mb-5">
             {doc.title}
           </h1>
 
@@ -318,9 +304,9 @@ export function StoreSyncDocsView({
           {/* react.dev "You will learn" summary card */}
           <section
             aria-label="You will learn"
-            className="border border-[#111111]/12 bg-[#F8F9FB] p-5 sm:p-6 mb-10 space-y-3"
+            className="border border-[#171717]/15 bg-[#E4E8EE]/55 p-5 sm:p-6 mb-10 space-y-3"
           >
-            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#111111] font-semibold">
+            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#171717] font-semibold">
               You will learn
             </h2>
             <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px] text-zinc-800 leading-relaxed">
@@ -334,20 +320,20 @@ export function StoreSyncDocsView({
           <div className="space-y-12">
             {doc.sections.map((section) => (
               <section key={section.id} id={section.id} className="scroll-mt-24 space-y-4">
-                <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-[-0.02em] text-[#111111] pt-2">
-                  <a href={`#${section.id}`} className="hover:text-[#0018FF] transition-colors">
+                <h2 className="font-display text-2xl sm:text-[28px] font-medium tracking-[-0.025em] text-[#171717] pt-2">
+                  <a href={`#${section.id}`} className="hover:text-[#1E40AF] transition-colors">
                     {section.heading}
                   </a>
                 </h2>
 
                 {section.paragraphs.map((p, idx) => (
-                  <p key={idx} className="text-[16px] sm:text-[17px] text-[#222222] leading-[1.78]">
+                  <p key={idx} className="text-[16px] sm:text-[17px] text-[#171717]/90 leading-[1.78]">
                     {p}
                   </p>
                 ))}
 
                 {section.bullets && (
-                  <ul className="list-disc pl-5 space-y-2 text-[16px] text-[#222222] leading-[1.7]">
+                  <ul className="list-disc pl-5 space-y-2 text-[16px] text-[#171717]/90 leading-[1.7]">
                     {section.bullets.map((b) => (
                       <li key={b}>{b}</li>
                     ))}
@@ -355,10 +341,10 @@ export function StoreSyncDocsView({
                 )}
 
                 {section.table && (
-                  <div className="overflow-x-auto border-t border-b border-[#111111]/15 my-5">
+                  <div className="overflow-x-auto border-t border-b border-[#171717]/20 my-5">
                     <table className="w-full text-left border-collapse text-sm">
                       <thead>
-                        <tr className="border-b border-[#111111]/15 font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-500">
+                        <tr className="border-b border-[#171717]/15 font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-600">
                           {section.table.headers.map((h) => (
                             <th key={h} className="py-3 pr-4">
                               {h}
@@ -366,14 +352,14 @@ export function StoreSyncDocsView({
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#111111]/10">
+                      <tbody className="divide-y divide-[#171717]/12">
                         {section.table.rows.map((row, rIdx) => (
                           <tr key={rIdx}>
                             {row.map((cell, cIdx) => (
                               <td
                                 key={cIdx}
                                 className={`py-3 pr-4 leading-relaxed ${
-                                  cIdx === 0 ? 'font-medium text-[#111111]' : 'text-zinc-700'
+                                  cIdx === 0 ? 'font-medium text-[#171717]' : 'text-zinc-700'
                                 }`}
                               >
                                 {cell}
@@ -387,7 +373,7 @@ export function StoreSyncDocsView({
                 )}
 
                 {section.code && (
-                  <div className="my-5 border border-[#111111]/15 bg-[#12141A] text-[#F1F5F9] overflow-hidden">
+                  <div className="my-5 border border-[#171717]/20 bg-[#171717] text-[#ECECE6] overflow-hidden">
                     <div className="px-4 py-2 border-b border-white/10 flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400">
                       <span>{section.code.label}</span>
                       <button
@@ -419,47 +405,21 @@ export function StoreSyncDocsView({
             ))}
           </div>
 
-          {/* Synced Repo Note on Overview page */}
-          {doc.slug === 'overview' && repoSnapshot && (
-            <section className="mt-12 pt-6 border-t border-[#111111]/15 space-y-2 text-sm text-zinc-600">
-              <div className="font-mono text-xs uppercase tracking-[0.12em] text-zinc-500">
-                Documentation Source &amp; Engine Watch
-              </div>
-              <p className="leading-relaxed">
-                Grounded in{' '}
-                <a
-                  href={repoSnapshot.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#0018FF] hover:underline"
-                >
-                  {repoSnapshot.repoName}
-                </a>{' '}
-                (latest tracked commit{' '}
-                <code className="font-mono text-xs bg-zinc-100 px-1 py-0.5 tabular-nums">
-                  {repoSnapshot.latestCommitSha}
-                </code>{' '}
-                on {repoSnapshot.latestCommitDate.slice(0, 10)} — “{repoSnapshot.latestCommitMessage}”).
-                Brick Engine checks this repo daily so updates surface automatically.
-              </p>
-            </section>
-          )}
-
           {/* Previous / Next Page Navigation */}
           <nav
             aria-label="Previous and next documentation pages"
-            className="mt-14 pt-8 border-t border-[#111111]/15 grid grid-cols-1 sm:grid-cols-2 gap-4 no-print"
+            className="mt-14 pt-8 border-t border-[#171717]/15 grid grid-cols-1 sm:grid-cols-2 gap-4 no-print"
           >
             {prevDoc ? (
               <button
                 type="button"
                 onClick={() => onSelectDoc(prevDoc.slug)}
-                className="text-left border border-[#111111]/15 hover:border-[#0018FF] p-4 space-y-1 transition-colors cursor-pointer"
+                className="text-left border border-[#171717]/20 hover:border-[#1E40AF] bg-[#E4E8EE]/35 p-4 space-y-1 transition-colors cursor-pointer"
               >
-                <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-500 inline-flex items-center gap-1">
+                <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-600 inline-flex items-center gap-1">
                   <ArrowLeft className="w-3 h-3" /> Previous
                 </div>
-                <div className="text-base font-semibold text-[#0018FF]">{prevDoc.title}</div>
+                <div className="text-base font-medium text-[#1E40AF]">{prevDoc.title}</div>
               </button>
             ) : (
               <div />
@@ -469,12 +429,12 @@ export function StoreSyncDocsView({
               <button
                 type="button"
                 onClick={() => onSelectDoc(nextDoc.slug)}
-                className="text-left sm:text-right border border-[#111111]/15 hover:border-[#0018FF] p-4 space-y-1 transition-colors cursor-pointer"
+                className="text-left sm:text-right border border-[#171717]/20 hover:border-[#1E40AF] bg-[#E4E8EE]/35 p-4 space-y-1 transition-colors cursor-pointer"
               >
-                <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-500 inline-flex items-center gap-1 sm:justify-end">
+                <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-600 inline-flex items-center gap-1 sm:justify-end">
                   Next <ArrowRight className="w-3 h-3" />
                 </div>
-                <div className="text-base font-semibold text-[#0018FF]">{nextDoc.title}</div>
+                <div className="text-base font-medium text-[#1E40AF]">{nextDoc.title}</div>
               </button>
             )}
           </nav>
@@ -483,26 +443,26 @@ export function StoreSyncDocsView({
         {/* Right "On this page" Anchor Rail */}
         <aside className="hidden xl:block no-print">
           <div className="sticky top-24 space-y-3">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">
+            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-600">
               On this page
             </div>
-            <ul className="space-y-2 text-[13px] text-zinc-600">
+            <ul className="space-y-2 text-[13px] text-zinc-700">
               {doc.sections.map((section) => (
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="hover:text-[#0018FF] transition-colors leading-snug block"
+                    className="hover:text-[#1E40AF] transition-colors leading-snug block"
                   >
                     {section.heading}
                   </a>
                 </li>
               ))}
             </ul>
-            <div className="pt-4 border-t border-[#111111]/12 space-y-2 text-xs font-mono">
+            <div className="pt-4 border-t border-[#171717]/15 space-y-2 text-xs font-mono">
               <button
                 type="button"
                 onClick={onBackToStoreSync}
-                className="text-[#0018FF] hover:underline block cursor-pointer"
+                className="text-[#1E40AF] hover:underline block cursor-pointer"
               >
                 ← Product Page
               </button>

@@ -454,7 +454,6 @@ function PortalShell() {
   if (activeTab === 'storesync') {
     return (
       <StoreSyncLandingView
-        repoSnapshot={brickSnapshot.storesync}
         onOpenDocs={(slug) =>
           handleNavigate('storesync-docs', { docSlug: slug || DEFAULT_STORESYNC_DOC_SLUG })
         }
@@ -468,7 +467,6 @@ function PortalShell() {
     return (
       <StoreSyncDocsView
         activeSlug={activeDocSlug}
-        repoSnapshot={brickSnapshot.storesync}
         onSelectDoc={(slug) => handleNavigate('storesync-docs', { docSlug: slug })}
         onBackToStoreSync={() => handleNavigate('storesync')}
         onBackToBrick={() => handleNavigate('profiler')}
@@ -645,7 +643,7 @@ function PortalShell() {
                 onClick={() => handleNavigate('storesync')}
                 className="text-left group cursor-pointer space-y-1"
               >
-                <div className="font-display text-2xl sm:text-3xl font-normal tracking-tight text-[#0018FF] group-hover:underline transition-colors">
+                <div className="font-display text-2xl sm:text-3xl font-normal tracking-tight text-[#1E40AF] group-hover:underline transition-colors">
                   ↘ StoreSync POS
                 </div>
                 <div className="text-xs font-mono text-zinc-600">
@@ -1022,7 +1020,7 @@ function PortalShell() {
               <button
                 type="button"
                 onClick={() => handleNavigate('storesync')}
-                className="text-[#0018FF] hover:underline cursor-pointer block"
+                className="text-[#1E40AF] hover:underline cursor-pointer block"
               >
                 ↘ StoreSync POS (/StoreSync)
               </button>

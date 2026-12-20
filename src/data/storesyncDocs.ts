@@ -1,4 +1,4 @@
-export type DocGroup = 'Get Started' | 'Daily Counter' | 'Store Ops & HQ' | 'Reliability';
+export type DocGroup = 'Get Started' | 'Daily Counter' | 'Store Ops & HQ' | 'Safety & Close';
 
 export interface DocCallout {
   kind: 'note' | 'pitfall' | 'deep-dive';
@@ -39,57 +39,59 @@ export const STORESYNC_DOC_GROUPS: DocGroup[] = [
   'Get Started',
   'Daily Counter',
   'Store Ops & HQ',
-  'Reliability',
+  'Safety & Close',
 ];
 
 export const STORESYNC_DOCS: StoreSyncDocPage[] = [
   {
     slug: 'overview',
     group: 'Get Started',
-    title: 'Welcome to StoreSync',
+    title: 'Welcome to StoreSync (v1.0)',
     summary:
-      'StoreSync is a local-first POS and store operations console built for Indian provision stores, supermarkets, and multi-branch retail groups. This guide teaches you how to run it calmly from day one.',
+      'StoreSync is a simple GST billing and shop management app made for Indian provision stores and supermarkets. This guide walks through everything in Version 1.0 — from opening your shop in the morning to closing the cash drawer at night.',
     readMinutes: 4,
     youWillLearn: [
-      'Why StoreSync runs directly inside your shop instead of relying on slow cloud billing pages',
-      'What stays inside local SQLite versus what syncs lightly with Firebase',
-      'Which guide to read next whether you are an Owner, Cashier, or Stock Manager',
+      'How StoreSync keeps billing fast even when internet goes down',
+      'What is included in Version 1.0 (and what comes later in Version 2)',
+      'Which guide chapter to read first based on your role in the shop',
     ],
     sections: [
       {
         id: 'mental-model',
         heading: 'The simplest way to picture StoreSync',
         paragraphs: [
-          'Think of your main billing computer as the shop’s master ledger notebook. Every barcode scan, loose-weight rice sale, supplier delivery, and customer due lives right there on that computer’s disk.',
-          'Now imagine every other phone, tablet, or second counter PC on your shop Wi-Fi is simply looking at that same notebook over the air. The moment Cashier 1 rings up a bill, the Stock Manager’s tablet sees the updated shelf count within a heartbeat — even if your broadband cable snaps outside.',
+          'Think of your main billing computer as the shop’s master ledger book. Every scanned packet, loose-weight rice sale, supplier bill, staff attendance punch, and customer due is saved directly on that computer.',
+          'Any other counter computer, tablet, or phone connected to your shop Wi-Fi reads and updates that exact same ledger live. When Counter 1 saves a bill, the stock helper’s tablet sees the new shelf count right away — even if your outside internet stops working.',
         ],
         callout: {
           kind: 'note',
-          title: 'Why this matters in real retail',
-          body: 'An internet outage should never create a 15-person queue at your billing counter. Because StoreSync writes sales into local SQLite first, checkout stays instant all evening.',
+          title: 'What is included in Version 1.0',
+          body: 'This handbook covers Version 1.0: fast counter billing, GST receipts, stock and expiry tracking, Excel/PDF product upload, Kadan Kanakku (கடன் கணக்கு), Day Close and sales reports, Owner HQ and multi-branch transfers, staff attendance, automatic and Google Drive backups, and double-click Windows & Mac shortcuts. Online delivery and customer ordering are planned for Version 2.',
         },
       },
       {
         id: 'who-it-fits',
-        heading: 'Who this manual is written for',
+        heading: 'Choose your starting chapter',
         paragraphs: [
-          'StoreSync originally grew around real South Indian supermarket workflows (New Nadar Superstore), so it speaks the language of neighborhood retail out of the box: INR ₹ formatting, MRP-inclusive CGST + SGST splits, loose-weight selling, and bilingual Tamil + English Kadan Kanakku (கடன் கணக்கு) reminders.',
+          'StoreSync was built around real South Indian supermarket routines, so it already handles everyday Indian retail needs: rupee ₹ amounts, GST included inside MRP, loose-weight rupee math, and Tamil or English WhatsApp payment reminders.',
         ],
         table: {
-          headers: ['If you are…', 'Start with this lesson', 'What you will accomplish'],
+          headers: ['If you are…', 'Start with', 'What you will learn'],
           rows: [
-            ['Setting up the PC for the first time', 'Quick Start', 'Install, build, open http://localhost:3000, and connect a second device over Wi-Fi.'],
-            ['Running the checkout counter', 'Counter Billing & Loose Math', 'Scan items, weigh loose dal by ₹ amount, hold/recall bills, and print 80mm or A4 invoices.'],
-            ['Receiving trucks & managing shelves', 'FEFO Inventory & Bulk Import', 'Enter pack sizes (2 × 25 kg = +50 kg), track expiry batches, and import Excel/PDF catalogs.'],
-            ['Managing multiple branches or godowns', 'Owner HQ & Hub Transfers', 'Send formal TRF- transfer slips from Central Hub or override prices inline.'],
+            ['Opening on a shop PC or Mac', 'Getting Started / Win & Mac Setup', 'Use desktop icons, connect shop Wi-Fi devices, and recover with one key.'],
+            ['Running the billing counter', 'Billing & GST Calculator', 'Simple keyboard shortcuts, loose ₹-to-weight math, split payments, and receipts.'],
+            ['Managing stock & deliveries', 'Inventory, Expiry & Excel Upload', 'Multiple barcodes, earliest-expiry-first selling, pack sizes, and Excel uploads.'],
+            ['Collecting customer dues', 'Kadan Kanakku & Reminders', 'Credit sales, drawer cash matching, full bill history, and WhatsApp UPI reminders.'],
+            ['Managing branches & staff', 'Owner HQ & Staff Attendance', 'Warehouse transfers, branch price control, staff shifts, breaks, and leave approvals.'],
+            ['Protecting shop records', 'Day Close & Drive Backups', 'Evening cash matching, cancelling mistaken bills, and saving copies to Google Drive.'],
           ],
         },
       },
       {
         id: 'how-to-share',
-        heading: 'Share any page with your staff',
+        heading: 'Share any chapter directly with staff',
         paragraphs: [
-          'Every lesson in this documentation has its own permanent URL (for example, /StoreSync/docs/pos-billing or /StoreSync/docs/kadan-kanakku). Use the Copy Link button at the top of any page to send a Cashier or Stock Manager only the exact chapter they need on WhatsApp.',
+          'Every chapter has its own direct link. Click Copy Link at the top of the page and paste it into WhatsApp so your cashier or stock manager reads only the lesson they need.',
         ],
       },
     ],
@@ -97,177 +99,157 @@ export const STORESYNC_DOCS: StoreSyncDocPage[] = [
   {
     slug: 'quick-start',
     group: 'Get Started',
-    title: 'Quick Start: Run Your First Bill',
+    title: 'Getting Started & Shop Wi-Fi',
     summary:
-      'Get StoreSync running on your main billing computer in about ten minutes, verify your store details, and connect a second counter or phone on the same Wi-Fi network.',
-    readMinutes: 5,
+      'Get StoreSync ready on your main billing counter and connect extra billing computers, tablets, or your owner mobile phone on the same shop Wi-Fi.',
+    readMinutes: 4,
     youWillLearn: [
-      'The exact Node.js version required for built-in SQLite',
-      'How to install, build, and launch StoreSync on port 3000',
-      'How to find your shop LAN address for tablets and phones',
+      'How to open StoreSync on your main billing computer',
+      'How to connect extra billing counters, tablets, or phones on the same Wi-Fi',
+      'One simple router tip so your tablet links never stop working after power cuts',
     ],
     sections: [
       {
-        id: 'check-node',
-        heading: 'Step 1: Confirm Node.js 22 LTS is installed',
+        id: 'main-counter',
+        heading: 'Step 1: Open StoreSync on the main computer',
         paragraphs: [
-          'StoreSync uses Node.js’s built-in node:sqlite driver rather than fragile native C++ addons. That means zero compiler errors on Windows, macOS, or Linux — as long as your Node version is 22.14 or newer.',
+          'Start StoreSync using the desktop icon set up on your main billing PC or Mac. It checks that everything is healthy and opens StoreSync directly in your browser automatically.',
+          'Sign in with your Google account to open your store. Your sales, products, suppliers, and customer dues stay stored safely on that computer.',
         ],
-        code: {
-          label: 'Terminal — check Node version',
-          code: 'node -v\n# Must print v22.14.0 or higher',
-        },
-      },
-      {
-        id: 'install-and-start',
-        heading: 'Step 2: Clone, install, build, and start',
-        paragraphs: [
-          'Download the repository, install packages once, compile the frontend, and start the unified Express + WebSocket server. Keep that terminal window running while your store is open.',
-        ],
-        code: {
-          label: 'Terminal — first-time launch',
-          code: 'git clone https://github.com/pappater/StoreSync.git\ncd StoreSync\nnpm install\nnpm run build\nnpm start',
-        },
         callout: {
           kind: 'note',
-          title: 'What about the automated test suite?',
-          body: 'Before rolling out updates at your shop, you can run npm test to verify catalog imports, event orders, SMS routing, multi-tenant SQLite isolation, and online storefront logic.',
+          title: 'First time setting up?',
+          body: 'See the next chapter — Windows & Mac One-Click Shortcuts — for the simple double-click desktop icons designed for everyday shop staff.',
         },
       },
       {
-        id: 'open-on-lan',
-        heading: 'Step 3: Open on your main PC and Wi-Fi devices',
+        id: 'connect-wifi-devices',
+        heading: 'Step 2: Connect extra counters & phones on shop Wi-Fi',
         paragraphs: [
-          'On the main billing PC, open http://localhost:3000 in Chrome or Edge. Then visit Staff & Settings → Multi-Device Store Network (LAN) to copy the local network URL — it will look something like http://192.168.1.25:3000.',
-          'Open that exact address on any second cashier PC, stock manager tablet, or owner mobile phone connected to the same shop Wi-Fi router.',
+          'On the main computer, go to Staff & Settings → Multi-Device Store Network. Copy the short shop address shown there and open it on any second billing PC, stock tablet, or owner mobile connected to the same Wi-Fi.',
+          'Bookmark that address on each device’s home screen so staff can open StoreSync with a single tap every morning.',
         ],
         callout: {
           kind: 'pitfall',
-          title: 'Give your main PC a fixed Wi-Fi IP',
-          body: 'When a router restarts, it sometimes hands out a new IP number (changing .25 to .31). Ask your router admin to set a DHCP reservation for the main billing PC and allow TCP port 3000 through your OS firewall so saved bookmarks never break.',
+          title: 'Keep the same Wi-Fi address after power cuts',
+          body: 'Some Wi-Fi routers give your main computer a new address after a power cut. Ask your internet technician once to lock (reserve) the main computer’s address on the router so every tablet bookmark keeps working permanently.',
         },
       },
       {
-        id: 'first-shift',
-        heading: 'Step 4: Open a shift before your first real bill',
+        id: 'safe-updates',
+        heading: 'Step 3: Updates never erase your shop records',
         paragraphs: [
-          'Go to Day Close & Reports, count the loose cash already inside your register drawer (for example, ₹2,000), type it into Opening Cash Float, and click Open Register Shift. That single habit makes night-time drawer balancing effortless.',
+          'Your store products, bills, customer accounts, and backups are kept separately from the app itself. When your store updates to a newer version of StoreSync, all of your daily records remain untouched.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'desktop-launchers',
+    group: 'Get Started',
+    title: 'Windows & Mac One-Click Shortcuts',
+    summary:
+      'Shop staff should never need to remember complicated steps. StoreSync comes with simple desktop icons to start, restart, and recover your billing counter in seconds.',
+    readMinutes: 4,
+    youWillLearn: [
+      'What the three desktop shortcut actions do on Windows and Mac',
+      'What to do if a Mac shows a one-time permission popup on first open',
+      'How to use the four simple one-key recovery choices if a counter gets stuck',
+    ],
+    sections: [
+      {
+        id: 'launcher-files',
+        heading: 'Three simple icons for daily shop use',
+        paragraphs: [
+          'Once StoreSync is placed on your main computer, you can create two easy desktop icons — one to open StoreSync each morning, and one to restart cleanly if the computer ever wakes up slowly from sleep.',
+        ],
+        table: {
+          headers: ['Icon / Shortcut', 'What it does'],
+          rows: [
+            ['Create Desktop Shortcuts', 'Double-click once during setup to place the Start and One-Click Restart icons right on your Desktop.'],
+            ['StoreSync POS (Start)', 'Starts StoreSync quietly in the background, verifies it is ready, and opens the billing screen in your browser.'],
+            ['StoreSync POS (One-Click Restart)', 'Closes any stuck session after sleep or power blink, starts fresh, and reopens the billing screen.'],
+          ],
+        },
+      },
+      {
+        id: 'mac-first-open',
+        heading: 'One-time popup on Mac computers',
+        paragraphs: [
+          'The very first time you open a new StoreSync shortcut on a Mac, macOS may ask for permission to open it. Right-click (or hold Control and click) the icon, choose Open, and click Open again. After that first confirmation, normal double-clicking works every day.',
         ],
       },
       {
-        id: 'updating-later',
-        heading: 'Updating StoreSync without touching shop data',
+        id: 'recovery-menu',
+        heading: 'Simple recovery menu if the screen ever gets stuck',
         paragraphs: [
-          'Your live sales, products, and customer ledgers live inside the data/ folder, which is ignored by Git (.gitignore). Pulling future code updates will never overwrite your store history.',
+          'If you open One-Click Restart and StoreSync notices a problem, it shows four calm single-key choices right on screen:',
         ],
-        code: {
-          label: 'Terminal — safe update command',
-          code: 'git pull\nnpm install\nnpm run build\nnpm start',
+        table: {
+          headers: ['Key', 'Choice', 'When to use it'],
+          rows: [
+            ['R', 'Restart Now', 'Best first choice after sleep mode or a brief freeze.'],
+            ['B', 'Refresh & Restart', 'Use right after an update so the newest screen loads cleanly.'],
+            ['I', 'Repair & Restart', 'Use if StoreSync still does not open after trying R and B.'],
+            ['F', 'Run Quick Fixes', 'Runs automatic self-checks to fix common setup hiccups.'],
+          ],
         },
+      },
+      {
+        id: 'start-here-guide',
+        heading: 'Printable setup checklist',
+        paragraphs: [
+          'StoreSync also includes a friendly printed-style setup sheet (START-HERE) that walks step by step through what to check before setup day, how to prepare Windows or Mac counters, and a quick go-live check before your first customer bill.',
+        ],
       },
     ],
   },
   {
     slug: 'architecture',
     group: 'Get Started',
-    title: 'How Local-First Sync Works',
+    title: 'How Offline Sync & Privacy Work',
     summary:
-      'A plain-English tour under the hood: how SQLite WAL mode, Express, WebSocket broadcasts, and lightweight Firebase metadata work together to keep every counter fast and safe.',
-    readMinutes: 6,
+      'A plain-English explanation of where your shop data lives, how multiple counters stay in sync across your shop Wi-Fi, and how each branch stays protected.',
+    readMinutes: 4,
     youWillLearn: [
-      'Why operational records and account metadata live in two different places',
-      'How real-time /ws broadcasts keep multiple counters in agreement',
-      'How Business Groups isolate separate stores inside their own SQLite files',
+      'What stays privately on your shop computer versus what uses Google Sign-In',
+      'How two billing counters stay updated immediately without internet',
+      'How separate businesses and branches stay isolated from each other',
     ],
     sections: [
       {
         id: 'two-layer-design',
-        heading: 'Two storage layers, one smooth experience',
+        heading: 'Fast in-shop storage, simple account sign-in',
         paragraphs: [
-          'Many retail apps force a false choice: either fast offline software that never syncs across devices, or slow cloud web apps that stall whenever mobile data dips. StoreSync splits the problem cleanly in half:',
+          'StoreSync keeps heavy daily billing right inside your shop so checkout stays instant even when outside internet is slow or offline. Only lightweight sign-in and store access details use your Google account:',
         ],
         table: {
-          headers: ['Layer', 'Stored in', 'What lives here'],
+          headers: ['What', 'Where it stays', 'Examples'],
           rows: [
-            ['Operational Store Data', 'Local SQLite (WAL mode)', 'Products, expiry batches, Hub transfers, suppliers, purchase bills, customers, Kadan Kanakku ledger, POS sales, and register shifts.'],
-            ['Lightweight Metadata', 'Firebase Firestore + local mirror', 'Store GST & UPI settings, Business Group definitions, staff accounts, and role invites (owner, cashier, stock_manager).'],
+            ['Daily shop records', 'On your main shop computer', 'Products, prices, expiry batches, supplier bills, credit ledger, sales, attendance, and cash drawer shifts.'],
+            ['Sign-in & team access', 'Linked to your Google account', 'Who can sign in, store GST & UPI details, branch list, and Owner / Cashier / Stock Manager roles.'],
           ],
         },
       },
       {
         id: 'realtime-lan',
-        heading: 'How devices stay live over Wi-Fi',
+        heading: 'Instant updates across all shop devices',
         paragraphs: [
-          'StoreSync attaches a WebSocketServer at the /ws path right inside the main Express server. Whenever any device creates a sale, receives supplier stock, adjusts a batch, or collects a Kadan Kanakku repayment, the server immediately broadcasts a lightweight store:updated event.',
-          'Every other open counter tab hears that message and refreshes its view cleanly — so two cashiers never accidentally see stale stock counts on fast-moving items.',
-        ],
-        callout: {
-          kind: 'deep-dive',
-          title: 'Multi-tenant isolation for Business Groups',
-          body: 'Each Business Group provisioned by a Super-Admin receives its own standardized slug (<group-slug>), isolated SQLite database file (<group-slug>.db), and collection prefix — with optional support for a client’s own dedicated Firebase project and Firestore DB.',
-        },
-      },
-      {
-        id: 'pwa-and-android',
-        heading: 'Installable on phones & Android TWA ready',
-        paragraphs: [
-          'StoreSync ships with vite-plugin-pwa for quick installation to a desktop dock or phone home screen, plus a twa-manifest.json blueprint targeting /shop (StoreSync Online Store) so the public storefront can be wrapped as a standalone Android app.',
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'roles-and-access',
-    group: 'Get Started',
-    title: 'Owner, Cashier & Stock Manager',
-    summary:
-      'Learn how StoreSync keeps daily screens uncluttered and prevents accidental edits by scoping each Google sign-in strictly to their shop role.',
-    readMinutes: 4,
-    youWillLearn: [
-      'What each of the three store roles can see and change',
-      'How Owners authorize or suspend staff accounts cleanly',
-      'Answers to the most common access questions on the shop floor',
-    ],
-    sections: [
-      {
-        id: 'role-onboarding',
-        heading: 'Inviting staff takes thirty seconds',
-        paragraphs: [
-          'You never have to share an Owner password. Open Staff & Settings → Authorize New Staff Account, enter the employee’s Google email, name, and role (Cashier, Stock Manager, or Owner), and click Authorize.',
-          'If someone leaves the team or switches shifts temporarily, toggle their status between Active and Suspended inside Active Staff Roster. Changes take effect immediately.',
+          'Whenever any counter saves a bill, receives stock, edits a batch, collects a customer payment, or records attendance, every other open screen on the same shop Wi-Fi updates automatically within a moment.',
+          'Cashiers never have to keep refreshing the page, and two counters will not accidentally show old stock numbers on fast-moving items.',
         ],
       },
       {
-        id: 'permission-boundaries',
-        heading: 'Who sees what — and why the server enforces it',
+        id: 'isolation-and-security',
+        heading: 'Keeping every branch & business separate',
         paragraphs: [
-          'Hiding a button in the UI is convenient, but StoreSync also guards sensitive Express API endpoints with role checks (requireRole). If a Cashier tries to call settings, backups, or purchase endpoints directly, the local server rejects the request.',
+          'If you operate more than one business group or multiple shops, StoreSync keeps each business strictly separated:',
         ],
-        table: {
-          headers: ['Area', 'Owner', 'Cashier', 'Stock Manager'],
-          rows: [
-            ['POS Counter', 'Full Access', 'Full Access', 'Hidden'],
-            ['Inventory & Expiry', 'Full Access', 'Read-Only Lookup', 'Full Access'],
-            ['Add / Edit Products & Adjust Stock', 'Allowed', 'Not Allowed', 'Allowed'],
-            ['Purchases & Suppliers', 'Full Access', 'Hidden', 'Full Access'],
-            ['Kadan Kanakku (கடன் கணக்கு)', 'Full Access', 'Full Access', 'Hidden'],
-            ['Day Close & Reports', 'Full Access', 'Full Access', 'Hidden'],
-            ['Void Completed Invoices', 'Allowed', 'Not Allowed', 'Not Allowed'],
-            ['Owner HQ & Hub Transfers', 'Full Access', 'Hidden', 'Hidden'],
-            ['Staff, Settings, LAN & Backups', 'Full Access', 'Hidden', 'Hidden'],
-          ],
-        },
-        callout: {
-          kind: 'note',
-          title: 'Receipts still carry your store details for Cashiers',
-          body: 'Even though Cashiers cannot open Staff & Settings, your Store Name, GSTIN, Address, Phone, UPI/GPay ID, and Thermal Footer still print cleanly on every bill and Kadan Kanakku WhatsApp reminder.',
-        },
-      },
-      {
-        id: 'built-in-uat',
-        heading: 'Role-scoped built-in Training & UAT checklists',
-        paragraphs: [
-          'Inside the live StoreSync app, every user sees a Training Guide tailored strictly to their own job — including practical acceptance scenarios: UAT-CSH-01..06 for Cashiers, UAT-STM-01..05 for Stock Managers, UAT-OWN-01..10 for Owners, and UAT-SA-01..10 for Platform Super-Admins.',
+        bullets: [
+          'Every business group has its own separate record file so data from one business never mixes with another.',
+          'Group Owners can oversee all branches inside their own business group.',
+          'Cashiers and Stock Managers can only open the specific branch assigned to them.',
+          'If a staff member leaves, the Owner can suspend their access immediately so they can no longer sign in.',
         ],
       },
     ],
@@ -275,100 +257,49 @@ export const STORESYNC_DOCS: StoreSyncDocPage[] = [
   {
     slug: 'pos-billing',
     group: 'Daily Counter',
-    title: 'Counter Billing, Loose Weight & Shortcuts',
+    title: 'Billing, Loose Weight & GST Calculator',
     summary:
-      'Master the three-key rhythm of the POS counter, scan barcodes from USB guns or phone cameras, sell loose staples by weight or rupee value, and try the live GST breakup sandbox below.',
-    readMinutes: 7,
+      'Learn the fast three-key billing rhythm, switch into distraction-free counter view, weigh loose staples by ₹ amount, pick expiry batches, and try the live GST calculator below.',
+    readMinutes: 6,
     youWillLearn: [
-      'Keyboard shortcuts that double checkout speed during evening peaks',
-      'How to sell loose rice, dal, or sugar when a customer asks for “₹50 worth”',
-      'How StoreSync splits MRP-inclusive GST into CGST and SGST accurately',
-      'When to use Hold/Recall, Split tender, 80mm thermal, or A4 GST invoices',
+      'The three keyboard shortcuts that speed up evening rush billing',
+      'How to turn on distraction-free billing view for cashiers',
+      'How rupee-value loose-weight math and MRP-inclusive GST breakup work',
+      'How split payments, item discounts, and thermal or A4 receipts work',
     ],
     sections: [
       {
         id: 'speed-shortcuts',
-        heading: 'Three keys run the whole rush hour',
+        heading: 'Three keys run the whole checkout line',
         paragraphs: [
-          'Mouse hunting slows queues. USB and Bluetooth barcode scanners act as a keyboard wedge — scan any packet anywhere on the POS Counter screen and it jumps straight into Current Bill. For unbarcoded items, memorize just three keys:',
+          'Standard USB or Bluetooth barcode scanners work right away — scan any packet and it lands straight in the current bill. On mobile phones or tablets, tap Camera Scan to read barcodes with the camera. For fast keyboard billing, use these simple shortcuts:',
         ],
         table: {
-          headers: ['Shortcut', 'Action', 'When to use it'],
+          headers: ['Key / Mode', 'What it does', 'When to use it'],
           rows: [
-            ['F2', 'Focus Search Bar', 'Type a product name, SKU, or barcode when a packet has no readable sticker.'],
-            ['F8', 'Held Bills', 'Park an unfinished basket while someone runs back to grab oil, then recall it instantly.'],
-            ['F9', 'Proceed to Payment', 'Jump straight from cart review to Cash, UPI, Card, Kadan Kanakku, or Split tender.'],
-            ['1–9 / Esc', 'Batch Picker Modal', 'Pick a specific expiry batch quickly with number keys or press Escape to close.'],
+            ['F2', 'Search Products', 'Quickly find any item by name, SKU, or barcode.'],
+            ['F8', 'Hold / Recall Bill', 'Pause an unfinished bill while a customer grabs one more item, then bring it back.'],
+            ['F9', 'Go to Payment', 'Jump straight to Cash, UPI, Card, Kadan Kanakku, or Split payment.'],
+            ['1–9 / Esc', 'Batch Picker', 'Pick a specific expiry batch quickly with number keys, or press Esc to close.'],
+            ['Counter Focus View', 'Clean Screen Mode', 'Hides extra side menus so cashiers have maximum space for fast billing.'],
           ],
-        },
-        callout: {
-          kind: 'note',
-          title: 'On a phone or tablet?',
-          body: 'Tap Camera Scan inside the billing search bar to use the device camera for barcodes — handy for overflow queues on festival weekends.',
         },
       },
       {
         id: 'loose-and-gst-sandbox',
-        heading: 'Selling loose items & checking GST math',
+        heading: 'Loose-weight ₹ math & GST breakup',
         paragraphs: [
-          'In Indian provision stores, shoppers often ask in rupees (“Give me ₹50 of toor dal”) rather than grams. Clicking any loose item opens quick presets (100g, 250g, 500g, 1 kg, 2 kg, 5 kg) plus an “Or Enter ₹ Value” field that auto-calculates exact weight to 3 decimal places.',
-          'And when printing a GST bill, StoreSync uses MRP-inclusive reverse calculation: it pulls taxable value out of the shelf price and splits the tax evenly into 50% CGST + 50% SGST (using the exact formula from src/lib/gst.ts). Try it yourself below:',
+          'When a customer asks for “₹50 of toor dal” instead of telling you grams, tap the loose item to choose quick presets (100g, 250g, 500g, 1 kg, 2 kg, 5 kg) — or type 50 in the ₹ box and StoreSync calculates the exact weight automatically.',
+          'Because retail prices in India already include GST inside MRP, StoreSync works backward to split tax evenly into half CGST and half SGST. Try it live below:',
         ],
         widget: 'loose-gst-sandbox',
       },
       {
         id: 'split-and-print',
-        heading: 'Split payments, discounts & receipts',
+        heading: 'Discounts, split payments & printing receipts',
         paragraphs: [
-          'Customers frequently pay half in cash and half by GPay — or clear part on Kadan Kanakku credit. Choose the Split tab at checkout and enter the amounts; StoreSync verifies the split total matches the exact grand total before closing the bill.',
-          'Line discounts live right inside the cart under Disc ₹. After completing payment, print either an 80mm Thermal slip for everyday walk-ins or an A4 GST Tax Invoice (complete with Indian rupee amount in words) for business buyers.',
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'inventory-and-fefo',
-    group: 'Store Ops & HQ',
-    title: 'Inventory, Pack Sizes & FEFO Expiry',
-    summary:
-      'Keep thousands of SKUs organized without spreadsheets, convert wholesale gunny sacks into accurate loose kg automatically, and import entire catalogs from Excel, PDF, or Word.',
-    readMinutes: 6,
-    youWillLearn: [
-      'Why FEFO (First-Expired, First-Out) protects grocery margins better than FIFO',
-      'How to enter wholesale pack multipliers so 2 × 25 kg becomes +50 kg',
-      'How to import supplier catalogs from Excel, CSV, PDF, or Word safely',
-    ],
-    sections: [
-      {
-        id: 'fefo-explained',
-        heading: 'Why FEFO beats plain FIFO for food stores',
-        paragraphs: [
-          'Imagine two cartons of biscuits on your backroom rack. Carton A arrived in March but expires in November. Carton B arrived in April but expires in September because the distributor sent an older batch.',
-          'FIFO would sell Carton A first and quietly waste Carton B. StoreSync tracks remaining stock per batch and deducts strictly in FEFO order — earliest expiry date leaves inventory first. Check the Low Stock, Expiring, and Loose filter tabs every morning to spot problems weeks early.',
-        ],
-      },
-      {
-        id: 'supplier-purchases',
-        heading: 'Recording wholesale bills with pack multipliers',
-        paragraphs: [
-          'Wholesale invoices arrive in sacks, tins, or cartons — while your counter sells in single packets or loose kilograms. Inside Purchases & Suppliers, fill in Billed Qty and Pack Size (×) and let StoreSync do the conversion:',
-        ],
-        code: {
-          label: 'Example stock-in calculation',
-          code: 'Billed Qty: 2 sacks  ×  Pack Size: 25 kg  =  +50 kg added to batch stock\nUnpaid balance at bottom auto-posts to Supplier Payable.',
-        },
-        callout: {
-          kind: 'pitfall',
-          title: 'Always enter the real batch number & expiry date',
-          body: 'Skipping expiry dates weakens the Expiring alert tab and prevents accurate FEFO deduction later. Spend the extra 5 seconds per line while the truck is unloading.',
-        },
-      },
-      {
-        id: 'bulk-import',
-        heading: 'Bulk catalog import from Excel, CSV, PDF & Word',
-        paragraphs: [
-          'Setting up 1,500 items by hand takes days. StoreSync’s server/importParser.ts parses .xlsx, .xls, .csv, .tsv, .pdf (first 100 pages), .docx, .doc, and .txt files with automatic column mapping.',
-          'Before committing, choose how duplicates should behave: add to existing stock (update_add_stock), replace stock count (update_replace_stock), or skip items that already exist (skip_existing).',
+          'Add a per-item discount right inside the Disc ₹ box on any row. At checkout, choose Cash, UPI, Card, Kadan Kanakku, or Split — for split bills, StoreSync checks that the amounts add up exactly to the bill total before finishing.',
+          'After saving, print either a compact 80mm thermal slip for quick walk-in customers or a full A4 GST tax invoice with the total written in words.',
         ],
       },
     ],
@@ -378,157 +309,269 @@ export const STORESYNC_DOCS: StoreSyncDocPage[] = [
     group: 'Daily Counter',
     title: 'Kadan Kanakku (கடன் கணக்கு) & Reminders',
     summary:
-      'Replace torn paper credit notebooks with a disciplined digital ledger, link cash collections straight to drawer expectations, and send polite Tamil + English WhatsApp reminders.',
-    readMinutes: 4,
+      'Replace torn paper credit notebooks with a clear digital ledger featuring duplicate-phone protection, full customer bill history, drawer-synced cash collections, and one-tap WhatsApp UPI reminders.',
+    readMinutes: 5,
     youWillLearn: [
-      'How to bill a trusted customer on credit from the POS counter',
-      'Why Cash collections automatically update your Expected Drawer Cash',
-      'How bilingual WhatsApp reminders include your store UPI details',
+      'How StoreSync stops accidental duplicate customer accounts',
+      'Why collecting dues in Cash updates your evening drawer total automatically',
+      'How one-tap Tamil and English WhatsApp reminders work with UPI links',
     ],
     sections: [
       {
-        id: 'credit-billing',
-        heading: 'Recording a credit sale without losing track',
+        id: 'customer-records',
+        heading: 'Clean customer profiles & full history',
         paragraphs: [
-          'Before pressing F9 at the POS counter, pick the registered customer from the Current Bill dropdown. Choose Kadan Kanakku (or Split if they pay part cash today). The unpaid balance lands instantly on that customer’s ledger.',
+          'Save each regular customer with Name, Phone Number, optional GSTIN for business buyers, and helpful notes. Duplicate-phone protection alerts you so two cashiers never accidentally create two separate credit accounts for the same family.',
+          'Tap any customer to open their full history — total due right now, number of credit bills, past invoices, and every repayment received.',
         ],
       },
       {
         id: 'collecting-and-drawer',
-        heading: 'Collecting repayments cleanly',
+        heading: 'Giving credit & collecting payments cleanly',
         paragraphs: [
-          'Open Customers & Kadan Kanakku and filter by With Due. Click Collect, enter the amount received, and select Cash, UPI / QR, or Card. When a customer hands over Cash, StoreSync automatically raises your open register shift’s Expected Drawer Cash — so your night tally never looks mysteriously “over.”',
+          'At billing, pick the customer from the dropdown and choose Kadan Kanakku (or Split if they pay part cash today).',
+          'When they return to pay later, open Customers & Kadan Kanakku, filter by With Due, click Collect, and choose Cash, UPI, or Card. Cash collections are automatically added to your open register shift’s Expected Drawer Cash so closing count matches cleanly at night.',
+        ],
+      },
+      {
+        id: 'whatsapp-reminders',
+        heading: 'One-tap Tamil & English WhatsApp UPI reminders',
+        paragraphs: [
+          'Click Remind next to any pending customer balance to preview a polite WhatsApp message in Tamil or English — already filled with their due amount, your store UPI details, and a clickable UPI Quick Pay link.',
         ],
         callout: {
           kind: 'note',
-          title: 'Use a gentle bilingual reminder',
-          body: 'Click Remind next to any customer with a pending due to preview and open a polite Tamil + English WhatsApp message that includes their balance and your shop’s UPI / GPay payment details.',
+          title: 'Zero extra SMS charges',
+          body: 'Reminders open right inside your normal WhatsApp or WhatsApp Web app on both computers and phones — no paid SMS package required.',
         },
+      },
+    ],
+  },
+  {
+    slug: 'inventory-and-fefo',
+    group: 'Store Ops & HQ',
+    title: 'Inventory, Barcodes & Expiry Tracking',
+    summary:
+      'Keep unlimited items organized, track multiple barcodes and expiry dates under a single product, sell earliest-expiring stock first, and share products across your branches.',
+    readMinutes: 5,
+    youWillLearn: [
+      'Why selling earliest-expiring stock first saves grocery profit',
+      'How to handle promotional barcode or price changes without duplicating products',
+      'How to log damaged, spoiled, or found items cleanly',
+    ],
+    sections: [
+      {
+        id: 'catalog-filters',
+        heading: 'Simple filters for small shops or large supermarkets',
+        paragraphs: [
+          'Whether you stock 400 daily essentials or 18,000 supermarket items, Inventory & Expiry keeps searching quick and easy. Switch tabs anytime between All, Low Stock, Out, Expiring, and Loose.',
+          'Each product stores Name, SKU, Barcode, Category, HSN Code, GST Slab (0%, 5%, 12%, 18%, 28%), MRP, Selling Price, Purchase Cost, Unit, Low-Stock Alert Level, Loose / Weighed flag, and an option to share the item with your other branches.',
+        ],
+      },
+      {
+        id: 'fefo-batches',
+        heading: 'Multiple barcodes & earliest-expiry-first selling',
+        paragraphs: [
+          'When the same biscuit arrives with a new offer barcode or a different expiry date, you do not need to create a duplicate item. StoreSync lets you keep multiple batch barcodes and expiry dates neatly under the same product.',
+          'During billing, StoreSync automatically deducts the batch that expires earliest first — helping you clear older stock before it becomes an expiry loss.',
+        ],
+      },
+      {
+        id: 'adjustments',
+        heading: 'Stock adjustments & sharing across branches',
+        paragraphs: [
+          'Use Adjust on any item to record damaged or spoiled packets (for example, -2) or newly found shelf items (+5), complete with a note so your stock history stays transparent.',
+          'Turn on Share to Group Master Catalog when adding products so your other branches can reuse the same HSN code and GST rate automatically instead of re-typing them.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'purchases-and-import',
+    group: 'Store Ops & HQ',
+    title: 'Suppliers, Bulk Upload & Excel Backup',
+    summary:
+      'Enter wholesale bills with automatic sack or carton conversions, track unpaid supplier balances, upload product lists from Excel/PDF/Word, and save a complete two-sheet Excel copy anytime.',
+    readMinutes: 5,
+    youWillLearn: [
+      'How wholesale sacks convert automatically into loose shelf stock',
+      'Which file formats work for bulk product uploads',
+      'What the complete All SKUs Excel download includes',
+    ],
+    sections: [
+      {
+        id: 'supplier-stock-in',
+        heading: 'Wholesale stock-in with pack sizes & supplier dues',
+        paragraphs: [
+          'Open Purchases & Suppliers, pick a supplier (or add a new one), enter the invoice number and date, then enter each product with its Batch Number, optional Batch Barcode, Expiry Date, Billed Quantity, Pack Size, Cost, and MRP.',
+        ],
+        code: {
+          label: 'Example pack conversion',
+          code: '2 sacks  ×  25 kg per sack  =  +50 kg added to stock\nAny unpaid balance automatically adds to Supplier Payable.',
+        },
+        callout: {
+          kind: 'note',
+          title: 'Settle supplier balances anytime',
+          body: 'Visit Suppliers Directory inside Purchases & Suppliers to see pending dues and record partial or full payments cleanly.',
+        },
+      },
+      {
+        id: 'unlimited-bulk-import',
+        heading: 'Bulk product upload from 8 everyday file types',
+        paragraphs: [
+          'Version 1.0 removes size and row limits on product uploads. You can upload price lists from Excel (.xlsx, .xls), CSV, TSV, PDF, Word (.docx, .doc), or plain text files. StoreSync reads multi-page tables and matches common columns like Name, Barcode, HSN, GST, MRP, Cost, Quantity, and Expiry automatically.',
+          'Before saving, choose what should happen for existing products: add the new quantity on top, replace the old quantity, or skip duplicates.',
+        ],
+      },
+      {
+        id: 'all-skus-xlsx',
+        heading: 'Complete two-sheet Excel download',
+        paragraphs: [
+          'Under Staff & Settings → Backups, click Download All SKUs (.xlsx) to save your entire branch catalog with no row limit. The Excel file includes two useful sheets:',
+        ],
+        bullets: [
+          'All SKUs sheet: item name, category, HSN, GST slab, MRP, selling price, cost, margin, total stock, and stock value.',
+          'Batch & Barcode Stock sheet: every batch number, alternate barcode, expiry date, and remaining quantity — ready to re-upload anytime if you move to a new computer.',
+        ],
       },
     ],
   },
   {
     slug: 'multi-branch-hq',
     group: 'Store Ops & HQ',
-    title: 'Owner HQ & Hub Transfers',
+    title: 'Owner HQ & Multi-Branch Transfers',
     summary:
-      'Grow from one shop to a Central Warehouse Hub feeding multiple retail stores and an online delivery branch — without losing sight of stock or channel pricing.',
-    readMinutes: 5,
+      'Grow smoothly from a single neighborhood store to a multi-branch business with a central warehouse, clear transfer slips, and one screen to adjust prices across branches.',
+    readMinutes: 4,
     youWillLearn: [
-      'How formal Central Hub Transfer Slips (TRF-...) keep stock honest',
-      'When to use the Flexible Hybrid Consolidated Stock Matrix instead',
-      'How to share master product definitions across all branches',
+      'How formal warehouse-to-branch transfer slips work from request to delivery',
+      'When to use the combined stock & pricing screen instead',
+      'How store owners oversee multiple shops cleanly',
     ],
     sections: [
       {
-        id: 'two-workflows',
-        heading: 'Pick the workflow that matches how your team moves cartons',
+        id: 'hub-transfers',
+        heading: 'Warehouse Transfer Slips vs Combined Branch View',
         paragraphs: [
-          'StoreSync supports two complementary ways to manage multi-branch inventory inside Owner HQ:',
+          'Owner HQ gives multi-branch owners two practical ways to move goods and keep shelf pricing tight between a Central Warehouse and each retail shop:',
         ],
         table: {
-          headers: ['Mode', 'How it works', 'Best for'],
+          headers: ['Method', 'How it works', 'Best when'],
           rows: [
-            ['Formal Hub Transfers (TRF-...)', 'Central Warehouse dispatches cartons; destination branch sees an Incoming Hub Transfers banner and clicks Confirm Stock Received.', 'Shops with dedicated stock managers where accountability matters.'],
-            ['Flexible Hybrid Matrix', 'Owner searches any SKU inside Consolidated Stock Matrix and overrides stock counts or branch selling prices inline.', 'Fast owner adjustments and setting slightly different Online vs Store prices.'],
+            ['Formal Transfer Slips', 'Follows clear steps: request, dispatch, fulfill, receive, or cancel. The receiving shop sees an incoming alert and clicks Confirm Stock Received to add items and expiry batches automatically.', 'You want full accountability between godown staff and branch managers.'],
+            ['Combined Stock & Price Matrix', 'Search any product to view and update stock, selling price, MRP, cost, or reorder level across branches in one place.', 'The owner wants quick price updates or branch-specific offers.'],
           ],
         },
       },
       {
-        id: 'master-catalog',
-        heading: 'Share SKUs once, use them everywhere',
+        id: 'business-setup',
+        heading: 'Simple setup for new branches & corrections',
         paragraphs: [
-          'When adding a product in Inventory & Expiry, check Share to Group Master Catalog. Branch stock managers can adopt that SKU immediately when a hub transfer arrives — no re-typing HSN codes, GST slabs, or MRP twice.',
+          'When adding a new branch or setting up a new business group, owner details can be updated anytime — including fixing a mistyped owner email without recreating the whole shop. Before live launch, owners can also choose to clear test bills while keeping products, branches, and staff accounts intact.',
         ],
+        callout: {
+          kind: 'pitfall',
+          title: 'Always double-check before clearing test data',
+          body: 'StoreSync offers both a full clean-slate reset and a retail-data-only reset that keeps your store setup and staff. Save a backup copy first if you want to keep anything before clearing.',
+        },
       },
     ],
   },
   {
-    slug: 'online-and-events',
+    slug: 'attendance-and-roles',
     group: 'Store Ops & HQ',
-    title: 'Online Storefront, Events & SMS Gateway',
+    title: 'Roles, Staff Attendance & Guides',
     summary:
-      'Take direct neighborhood delivery orders without app commissions, manage bulk Marriage & Temple Festival orders separately from daily shelves, and choose how OTP/order SMS alerts go out.',
-    readMinutes: 5,
+      'Add staff using their Google email, track daily attendance punches, tea breaks, shifts, and leave requests, and give every team member a simple role-based guide.',
+    readMinutes: 4,
     youWillLearn: [
-      'How customers browse, verify via mobile OTP, and pay via COD or UPI QR',
-      'Why Marriage & Temple Festival event orders stay isolated from shelf inventory',
-      'The four SMS gateway provider modes supported by StoreSync',
+      'Exact access boundaries for Owner, Cashier, and Stock Manager',
+      'How daily attendance tracks clock-in, breaks, late arrival, overtime & leaves',
+      'How built-in staff training guides help onboard new employees faster',
     ],
     sections: [
       {
-        id: 'public-storefront',
-        heading: 'Your own commission-free Online Storefront',
+        id: 'role-matrix',
+        heading: 'Three clear roles for every shop team',
         paragraphs: [
-          'Customers open your public storefront catalog, check pincode eligibility, and place orders with minimum-order, delivery-fee, and stock safety-buffer rules you configure. Orders move cleanly through placed → confirmed → packed → out_for_delivery → delivered.',
-          'Shoppers can pay Cash on Delivery or submit a UPI reference directly against your shop QR. Their mobile OTP login lets them view past orders and save delivery details.',
-        ],
-      },
-      {
-        id: 'event-orders',
-        heading: 'Marriage & Temple Festival Event Orders',
-        paragraphs: [
-          'Bulk wedding and temple catering lists involve produce markets, banana-leaf suppliers, and pooja stores — not just your regular grocery shelves. StoreSync keeps Event Orders completely isolated from store stock so a 500-guest order never corrupts daily reorder alerts.',
-          'Use quick guest-count presets (100, 250, 500, 1000 guests) organized across four source channels: store_provisions, veg_market, leaf_disposables, and beverages_pooja. Track multi-source vendor bills and partial or mixed payment settlements in one tab.',
-        ],
-      },
-      {
-        id: 'sms-modes',
-        heading: 'Flexible SMS Gateway & Outbox',
-        paragraphs: [
-          'OTP codes, online order confirmations, event reminders, and Kadan Kanakku reminders route through StoreSync’s deduplicated SMS outbox. Pick whichever provider matches your budget:',
+          'Owners add employees in Staff & Settings using their Google email and can mark anyone Active or Suspended anytime. Cashiers and Stock Managers only see the sections assigned to their role.',
         ],
         table: {
-          headers: ['Mode', 'How it sends', 'Best when'],
+          headers: ['Area', 'Owner', 'Cashier', 'Stock Manager'],
           rows: [
-            ['test_fallback', 'Shows instant on-screen test OTP', 'Local demos, UAT, or first-day setup with zero SMS cost.'],
-            ['android_lan', 'Bridges via an Android phone SIM on shop Wi-Fi', 'Live small shops wanting zero cloud SMS fees.'],
-            ['webhook', 'Posts to your custom local/HTTP SMS provider', 'Regional DLT-registered SMS vendors.'],
-            ['whatsapp_cloud', 'Meta WhatsApp Cloud API (requires env token)', 'Growing stores automating official WhatsApp templates.'],
+            ['POS Counter', 'Full Access', 'Full Access', 'Hidden'],
+            ['Inventory & Expiry', 'Full Access', 'View Only', 'Full Access'],
+            ['Add / Edit Products & Adjustments', 'Allowed', 'Not Allowed', 'Allowed'],
+            ['Purchases & Suppliers', 'Full Access', 'Hidden', 'Full Access'],
+            ['Kadan Kanakku (கடன் கணக்கு)', 'Full Access', 'Full Access', 'Hidden'],
+            ['Day Close & Reports', 'Full Access', 'Full Access', 'Hidden'],
+            ['Cancel Mistaken Bills', 'Allowed', 'Not Allowed', 'Not Allowed'],
+            ['Attendance & Leaves', 'Manage All', 'Self Only', 'Self Only'],
+            ['Owner HQ, Settings & Backups', 'Full Access', 'Hidden', 'Hidden'],
           ],
         },
+      },
+      {
+        id: 'attendance-module',
+        heading: 'Daily Attendance, Breaks, Shifts & Leave Requests',
+        paragraphs: [
+          'Inside the Attendance tab, staff tap to clock in, pause for breaks (like tea or lunch), resume work, and clock out. Worked hours, break time, overtime, and late arrival are calculated automatically.',
+          'Owners can see who is currently working or on break under Live, assign shift presets (Morning, Evening 1:00 PM–10:00 PM, Full Day 9:00 AM–6:00 PM), check monthly timesheets, and approve or decline leave requests.',
+        ],
+      },
+      {
+        id: 'built-in-training',
+        heading: 'Built-in guides tailored to each role',
+        paragraphs: [
+          'Every signed-in user sees a built-in Training Guide matching their own job — covering daily routines, Windows & Mac basics, role permissions, troubleshooting tips, and quick hands-on practice checklists for new hires.',
+        ],
       },
     ],
   },
   {
     slug: 'backups-and-day-close',
-    group: 'Reliability',
-    title: 'Day Close, Backups & Moving Computers',
+    group: 'Safety & Close',
+    title: 'Day Close, Backups & Google Drive',
     summary:
-      'Close the cash drawer accurately every night, understand how StoreSync keeps automatic hot SQLite snapshots, and protect your business if a billing PC ever fails.',
+      'Close the cash drawer smoothly every night, rely on automatic 6-hour backups, and save safe copies directly inside your own 15 GB Gmail Google Drive.',
     readMinutes: 5,
     youWillLearn: [
-      'How to reconcile counted drawer cash and spot over/short variance',
-      'How Owners void an erroneous bill and reverse both stock and credit cleanly',
-      'How 6-hour VACUUM INTO snapshots and atomic JSON restores keep data safe',
+      'How to open and close the daily register and check any cash shortage or excess',
+      'How Owner-only bill cancellation automatically puts stock and credit balances back',
+      'How automatic backups and Google Drive saving keep your business safe',
     ],
     sections: [
       {
-        id: 'closing-shift',
-        heading: 'A calm five-minute night close',
+        id: 'day-close',
+        heading: 'Morning opening float to calm nightly closing',
         paragraphs: [
-          'At closing time, record any petty cash taken from the drawer (tea, auto fare, cleaning) under Petty Store Expenses. Count the remaining physical notes and coins, enter Counted Drawer Cash, and review the Over/Short Variance.',
-          'If a bill was rang up wrong earlier in the day, only the Owner can click Void in Day Close & Reports. Voiding automatically cancels the invoice, restores deducted FEFO stock batches, and reverses any Kadan Kanakku charge.',
+          'Each morning inside Day Close & Reports, enter your Opening Cash Float and open the register shift. All day long, StoreSync shows live totals for Opening Cash, Cash Sales, UPI Sales, Card Sales, Kadan Cash Collected, and Expected Cash.',
+          'At closing time, record any small shop expenses (like tea, auto fare, or cleaning supplies), count the physical cash in the drawer, review any Over/Short difference, and close the shift. You can also export GST summaries for your auditor, reprint old receipts, or — for Owners only — cancel a mistaken bill, which automatically restores stock and corrects any customer credit balance.',
         ],
       },
       {
-        id: 'automatic-backups',
-        heading: 'Automatic rolling hot snapshots',
+        id: 'local-backups',
+        heading: 'Automatic 6-hour backups on your shop computer',
         paragraphs: [
-          'Every time StoreSync starts — and every 6 hours while it runs — SQLite executes VACUUM INTO to write a clean, consistent standalone snapshot into data/backups/. The server keeps the newest 14 snapshot files automatically.',
+          'StoreSync quietly creates a fresh safety copy every time it starts and every 6 hours while running — automatically keeping the 14 newest copies.',
+          'Inside Staff & Settings → Backups, Owners can create an extra backup anytime, download a full backup copy, or download the complete All SKUs Excel sheet. Restoring a backup always saves a fresh safety copy first so your shop data can never get stuck halfway.',
+        ],
+      },
+      {
+        id: 'google-drive-vault',
+        heading: 'Save backups inside your own Google Drive',
+        paragraphs: [
+          'Store Owners can connect their own Gmail Google Drive from Staff & Settings to keep off-computer copies inside a neat folder called StoreSync Backups.',
+        ],
+        bullets: [
+          'StoreSync only sees the backup files it saves inside StoreSync Backups — it never touches your personal photos or documents.',
+          'With one click, upload both a full backup and your All SKUs Excel file, check file sizes and dates, download copies, delete old backups, or restore straight from Drive.',
         ],
         callout: {
           kind: 'pitfall',
-          title: 'Local backups do not survive a broken hard drive',
-          body: 'Once a day after closing the register, open Staff & Settings → Local Database Backup & Restore and download a .db or .json copy onto a USB pendrive or cloud folder (Google Drive / OneDrive).',
+          title: 'Build a 60-second nightly closing habit',
+          body: 'Backups saved only on your billing computer cannot protect you if the hard drive fails or the computer is stolen. After closing the register each night, upload a fresh copy to your Google Drive or save it onto a USB pendrive.',
         },
-      },
-      {
-        id: 'restoring-new-pc',
-        heading: 'Restoring safely onto a new computer',
-        paragraphs: [
-          'When upgrading your shop PC, install StoreSync using the Quick Start guide, sign in as Owner, open Staff & Settings → Local Database Backup & Restore, and click Restore JSON Backup. StoreSync wraps the restore inside a single atomic transaction — and takes an automatic pre-restore safety .db snapshot first so you can never end up with a half-imported database.',
-        ],
       },
     ],
   },
