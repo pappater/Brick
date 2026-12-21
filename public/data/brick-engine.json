@@ -1,10 +1,143 @@
 {
-  "version": 6,
-  "lastUpdatedAt": "2026-12-20T12:18:23.636Z",
-  "lastChapterEvolutionAt": "2026-12-20T12:18:23.636Z",
-  "sourceMode": "live-server",
-  "gistConfigured": false,
+  "version": 5,
+  "lastUpdatedAt": "2026-12-21T08:01:19.218Z",
+  "lastChapterEvolutionAt": "2026-12-21T08:01:19.218Z",
+  "sourceMode": "gist",
+  "gistConfigured": true,
   "articles": [
+    {
+      "id": "art-india-business-rupay-credit-cards-in-india-how-t-1f1rhr2",
+      "title": "RuPay Credit Cards in India: How to Apply, Link to UPI and Choose the Right Card",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZEtwM1dVd2g3dC1LMEl4MHVxREM0VlM1eURDUTdPSktHb1NVaVpxSWtuR3BwczZVVnd4QjNRNVUwQUc4V3BnZnI5bUE3aHhhSmNsMkg5RzB0SlJvZjE0eVBWTDMtQ2lqUUROUm0yczc4RU1jSTlISEl1Q1pwMTcySXJNSTFnejBzaUhPUU1Wa2RROFAyeUNBR19EZkZIQ0cwUEVZLTQyVW5jMy13dEh3TTIzYVdZM01tZGJzaW1pX1NiMTI1UzFzRGRn?oc=5",
+      "domain": "aninews.in",
+      "source": "ANI News",
+      "region": "India Business",
+      "kind": "news",
+      "publishedAt": "2026-12-21T07:58:37.000Z",
+      "ageLabel": "1h ago",
+      "summary": "Clean current-account UPI settlements turn everyday counter sales into verifiable creditworthiness for low-cost working capital.",
+      "points": 87,
+      "tags": [
+        "India Business",
+        "UPI & Cash Flow"
+      ]
+    },
+    {
+      "id": "art-india-business-gaurik-group-plans-20-dc-shoes-st-kckjmp",
+      "title": "Gaurik Group Plans 20 DC Shoes Stores Across India by 2029",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNQXdUNVRabUlFendYWkZpN1ZNWVllNERhendjRnloWG4tUlhsZDZBdWV1VzVINTNEcFpVTWNQcFFrbU45TWZRUjJHd2ROVi11T3NOemNZd2dVaC0wUTlTd3NMbHpSUnVnME9QdXl0ZnFHdXNlZnhTZ3JlTEhWSlVhVlh6ZmpPRTctX01IdndsVWFqOUlUc0E?oc=5",
+      "domain": "indianretailer.in",
+      "source": "Indian Retailer",
+      "region": "India Business",
+      "kind": "news",
+      "publishedAt": "2026-12-21T07:22:19.000Z",
+      "ageLabel": "1h ago",
+      "summary": "Key retail briefing from Indian Retailer relevant to daily margin, stocking, and neighborhood store decisions.",
+      "points": 82,
+      "tags": [
+        "India Business"
+      ]
+    },
+    {
+      "id": "art-india-business-majida-ukani-named-business-head--j12045",
+      "title": "Majida Ukani named Business Head - lululemon India Franchise",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNOVRlLVhTYzF1SWFBOGtDTm10QVRjTjJvQW9EV0JjTXAydVN0S3hQWmxtbUdkTzhqNzNMMkE3WUYyR0p6TmpPaHRCOHBPNHRKZGRuVEZLZGNFdXluX1VXSWNwTjdsYld3ZWRsY2pJS1M3TE40dEJRNllrcU5rR2djdEdlRzZCbGh6a2VQUkJmQXV6ZVNBcUhyV0ZyTXZyMHVmSUpGTHE4eUJDMnhUTmtobjhBTXNNNHJqZldfTHJyVQ?oc=5",
+      "domain": "exchange4media.in",
+      "source": "Exchange4Media",
+      "region": "India Business",
+      "kind": "news",
+      "publishedAt": "2026-12-21T07:02:34.000Z",
+      "ageLabel": "1h ago",
+      "summary": "Key retail briefing from Exchange4Media relevant to daily margin, stocking, and neighborhood store decisions.",
+      "points": 82,
+      "tags": [
+        "India Business"
+      ]
+    },
+    {
+      "id": "art-india-business-pernod-ricard-s-indian-subsidiary-156ej57",
+      "title": "Pernod Ricard's Indian subsidiary confidentially files for IPO, ad shows",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPZjVyQ0E0Um9iSlludzJCcVdCMUFjLWdJb3ZBY1JsaTl5QzRNMDdQRlAwMkJmV2RCYjJ6bWg2STBOR0lJTHdpd1dZZTBBenp4UXd6QnhHOEQ3MW9kX0ZDODE1bC1tSkpUVEkzUU14SkR0eS03RXRIUDJhR1BhRWZHQkM1WDQxbzFlem16V3k2VTViYmJKcEtHZDBNOHdFOHNfMGluNDFxMnc3VzNoUTVrZkNUSGY1OEtnOFd3d1hCNjhDdDd2UURSUy1uT1hsWVpTY3JSNnJPOTZVdjZtbUlnVnFmQWl2S2tI0gHuAUFVX3lxTE9TU1otb19qRFc4Nm1RWHB3Mk1lN2dGazZ1VjVNUGtjamxfRVJzN3M0UmZwcW5HSnVvdFNTZjVtdWxJdE9YQjZadE1jSG5IQTI0ZGpNVnc0eGVUMENfQ1pINGNobVpjNTJlNEQ1d0VIN3JzN1pRaWpLMWtwc29WMU5HSWdnMF8zUXoxZ3lEc2lxVlR1RWI0Q1p3NTlpRE5XWEpCWWRXNEJGaF9SdWY4T1M0N0NpY1d3WXlFVVlwWkFDdnpEelFYb1dtUmNlaWlFU0RDX2QtNmFXX200N0tBNE5uMjdBY2V6RF9jcDJZMnc?oc=5",
+      "domain": "etbrandequity.in",
+      "source": "ET BrandEquity",
+      "region": "India Business",
+      "kind": "news",
+      "publishedAt": "2026-12-21T06:41:43.000Z",
+      "ageLabel": "1h ago",
+      "summary": "Key retail briefing from ET BrandEquity relevant to daily margin, stocking, and neighborhood store decisions.",
+      "points": 82,
+      "tags": [
+        "India Business"
+      ]
+    },
+    {
+      "id": "art-india-business-india-canada-upi-linkage-how-a-pa-1hh76x3",
+      "title": "India-Canada UPI Linkage: How a Payment System Connection Could Help Indian Travellers, Students and Families",
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNWlVJY1BzaWE1RGx5MlZmNDl4eXJVMFFINmdyVGxHT2VrQmpQN01lYVlRMFJTQ0h2TUN1WEtXS1UwVTZGUVViWmVoVTRtQTNNNXlndWY5djlYOWhPbWR3NEV6TDZUTi03bldSa1RRU1l5a0J6blBGVk9YbHpDRWtuZXY3a3EyUU9sY2N2bEJXek1kVFNnRVhJaTJNUXFzTDRGTmtvN1BBVS1PZmx5NXFaVGdXQ2FYd0p5YXQzVlduVXNib0tkX1gtdTkxZkxqRTdBU0RSUllhNGpIemF2TzNmX1ZNenQ1QlE?oc=5",
+      "domain": "kotakneo.in",
+      "source": "Kotak Neo",
+      "region": "India Business",
+      "kind": "news",
+      "publishedAt": "2026-12-21T05:34:18.000Z",
+      "ageLabel": "2h ago",
+      "summary": "Clean current-account UPI settlements turn everyday counter sales into verifiable creditworthiness for low-cost working capital.",
+      "points": 87,
+      "tags": [
+        "India Business",
+        "UPI & Cash Flow"
+      ]
+    },
+    {
+      "id": "art-india-business-carlsberg-india-ipo-subscribed-ov-92d8pm",
+      "title": "Carlsberg India IPO subscribed over 4.5x so far on Day 3; NII, retail investors lead demand",
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNZTc5UDdNZW9TdnEyY0p4NWM0Vk9PM0xKckFpbk1RdnZnQmh3THVmelF1b1pJbEhKYmMyQlF4YVV6YUJtVmFkSmVhOE1oaE9KTUpJZE5iQ3dOWnpuamk4djhUeHJrbUd4dVlCMVVSUEpESE9BMFNnX3oyWmNIdzdYTXNwV1Q0MG54WU9wbnZRNTBZUzk1UXVHNFltUlM2bTZ4MU53T0xfTG9fZmo3aWRJODZsNEkyakhONlpmYmdlTDAzb2FWQjB0aUhQNmZYakEyeHZ6MXRUaWhXd3JVbDVXWmF4eUk5S3hKQjA4TjMyMNIB9AFBVV95cUxOeWNkMEpyc212SWhSZXFlX2lYQUFkNnhGX0hCQnBoemlGOTE1QUtKeVZYaU5oOXNyWnVnRzA0ZGRZUTd3WmtJeGludEpSbFRvanR4YnNYeU12YkV5b1RZTlpKbzBjZUVhbWtUc2w5ZWFFZWhxMjI0LWJLS3diUzYzQ0xnRW53bDFPZGxuSTgtLXExX243S2NCRWctVE5LTFBVeHowbHJfNE1ZOXBRWEp0ekU1M0pKLTltMkJoLTNZQW9rbExSTVI2V05CSm9HSlpET1g2aE4yaE9yUUMydURDQVVTZGM4Y1V4MlctYVBPbmFWX2xs?oc=5",
+      "domain": "moneycontrolcom.in",
+      "source": "Moneycontrol.com",
+      "region": "India Business",
+      "kind": "news",
+      "publishedAt": "2026-12-21T05:29:10.000Z",
+      "ageLabel": "3h ago",
+      "summary": "Watch pack-size demand shifts (₹10 sachets vs 1kg value packs) to balance fast-turning shelf space.",
+      "points": 86,
+      "tags": [
+        "India Business",
+        "FMCG Demand"
+      ]
+    },
+    {
+      "id": "art-india-business-guilt-free-ice-creams-heat-up-fmc-20md59",
+      "title": "Guilt-free ice-creams heat up FMCG space",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNN2V2bGR1ODFUbmNaeTRiNV9mZ0ZCV2wxV3BZMExWMGlIRnRqVDlhVTZpWElwMGhnOXB6TVpmOVIzQTl0cldRZWREaWNsVHJsUDhOV2k1S1Q0T1U2d1UtNkw3Tm5rZ3lEUm5sOUJMWmpNeHdlSUQ5d29SOVJQQURwNDBYNGFWbUFaaWU2NldvdGUxSkl4bVEwTWM3dzDSAaMBQVVfeXFMUEtEZlRWR1Vza3FwUlk5YmFaX1p3RFFlZ3VWVEZMY3REelpTc2NLcGpxbXdrc0hQNnFGNE5JUFBWdHhLdjJJSnp0dk10ZWpLRTQ2UWx4T1pWV3c3MjBVaU1lMkU1YWFpT1JqVTFNaVlaYlF6UmJLb1NRZnlqYlhLd2VmRnE0QW9hR2JKSjJWd25KdGdLdUVEWHBKSnRpbzJFdkpicw?oc=5",
+      "domain": "thefinancialexpress.in",
+      "source": "The Financial Express",
+      "region": "India Business",
+      "kind": "news",
+      "publishedAt": "2026-12-20T15:40:00.000Z",
+      "ageLabel": "16h ago",
+      "summary": "Watch pack-size demand shifts (₹10 sachets vs 1kg value packs) to balance fast-turning shelf space.",
+      "points": 86,
+      "tags": [
+        "India Business",
+        "FMCG Demand"
+      ]
+    },
+    {
+      "id": "art-india-business-fmcg-sector-eyes-consumption-reco-xlxc7j",
+      "title": "FMCG sector eyes consumption recovery in 2027 as rural demand improves",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPYmk0TngweFo3dFRqT19Cem0ySzZuNGlvQUo0OFFaanZPVWlZbEtPUkRqZzJmTjFhR2pRV2Vtbzc0ZWtWRTgtWWtqU2NrY3V0c05aQWU2bmZZd1J5c3RPNDRWQ3E2ZUxLTzVjbVR0YU9vWlpXT25POE1mMEg3QVYwV1hzZmdiT1pYMDI1Uk5MWTlnOFBPSjdIREZlNW8yQ0ZNTUV5SEpuUXAtRmVGZjJJV1pZNVQ5RXhnSTlQMml6V0tuLUFFOXBZVkFpV0RVREJnTEtnS9IB2gFBVV95cUxNTXdxUjhZRDBIeGZVT2h0QU5PaUtFcmswM01USzF2eWFSY0VhdVd4bHYyWFpTSVQwYVF5dVpKM0x4cVk0ZVE2NHNEVzVnWXp4My0yRFFFUWFhQ1RwZ1FvWGVSZGk3SDBSQkdObms4MWtpNEJxdnVUc0tYdm1QWkdRZ3YzSTNBeVl5ZjAtUFlvNUdHNTQtRkpnbDZIRlBfazhweWZDUFBtMUVRQU5QY2ZHRU80SG5xQUxuWnJnV1prWTR5b3hSdVA5QW9lZVJFaURrSDgtQXBSeXRnUQ?oc=5",
+      "domain": "businessstandard.in",
+      "source": "Business Standard",
+      "region": "India Business",
+      "kind": "news",
+      "publishedAt": "2026-12-20T06:28:17.000Z",
+      "ageLabel": "1d ago",
+      "summary": "Watch pack-size demand shifts (₹10 sachets vs 1kg value packs) to balance fast-turning shelf space.",
+      "points": 86,
+      "tags": [
+        "India Business",
+        "FMCG Demand"
+      ]
+    },
     {
       "id": "art-india-business-india-fmcg-value-conscious-2026-r-v7pd2y",
       "title": "India FMCG: Value-Conscious 2026, Recovery Expected 2027",
@@ -14,46 +147,12 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-20T06:09:39.000Z",
-      "ageLabel": "6h ago",
+      "ageLabel": "1d ago",
       "summary": "Watch pack-size demand shifts (₹10 sachets vs 1kg value packs) to balance fast-turning shelf space.",
       "points": 86,
       "tags": [
         "India Business",
         "FMCG Demand"
-      ]
-    },
-    {
-      "id": "art-india-business-upi-could-deepen-india-s-economic-1dxp0qp",
-      "title": "UPI could deepen India’s economic ties with Euro markets: Report",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQd1ZwQUl5SFNJNGVNc2JGRlJjSXNZVnpvdXllbnFfRlkwd3AydFRaZkJkcG1OeU5uWHJMLTBEUVAteXpRZHhfVERXZU5WRzlfT2dGYlJuMTVNTm5JRzZUcDl5eXdHWWsyS3loc1BBck1yOXdXMWVfejR6NWpGSV9tMmFHZlFQMEZNYmhZQVRtSWFCUXo5RmtLR1ZSM2dJUEhEVURUYXBB?oc=5",
-      "domain": "theshillongtimes.in",
-      "source": "The Shillong Times",
-      "region": "India Business",
-      "kind": "news",
-      "publishedAt": "2026-12-20T01:26:52.000Z",
-      "ageLabel": "11h ago",
-      "summary": "Clean current-account UPI settlements turn everyday counter sales into verifiable creditworthiness for low-cost working capital.",
-      "points": 87,
-      "tags": [
-        "India Business",
-        "UPI & Cash Flow"
-      ]
-    },
-    {
-      "id": "art-india-business-convenience-is-new-currency-in-re-1nmre0",
-      "title": "Convenience is new currency in retail as quick commerce gains",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQcjJ4dDZ5UDBJUnNLUEpzWU5LandhZmhSbnkwdVRmWTdIQnpDdEI5SFdkanZxWVRjRzRsSmY0b3p6ZnBVaXlqeUZKRnh2dHpHeloxYlIzVHFMek5DY1c3T1M2RW0zU2pXM1ZXSmZQQmllcl96NTd4TUo1R2hjMVZHU3FMU2hHbnhtcjlvRGJXdDBNUm43bldsX2l5NTZkUV9aQXE2Q1NBRWtRYVXSAbABQVVfeXFMTjJGakUtSER1V2Y1NmhTeDNuTmZKMUVtWGhPbHVNTGVCdjl3Rk43M1g2NGpoemdpbHdtT2VsSy04cVowREg2dU5rbU5paENlam43bWNHRWUxV1VPLUtrS3U2bjAtbHhXRzZPSTg1ZkFZT3ItUXNxQllJTWtNc3FaTW1DMDZFRHljbEJsTjh0Wm1TTDBCUGF1ZXlrVFZzRHl6bWVYalhIdlFDRWRyZUZhcVk?oc=5",
-      "domain": "thehansindia.in",
-      "source": "The Hans India",
-      "region": "India Business",
-      "kind": "news",
-      "publishedAt": "2026-12-20T00:15:55.000Z",
-      "ageLabel": "12h ago",
-      "summary": "Protect local repeat customers with fixed WhatsApp batch delivery windows, zero hidden fees, and custom loose-gram packs.",
-      "points": 90,
-      "tags": [
-        "India Business",
-        "Quick Commerce"
       ]
     },
     {
@@ -65,7 +164,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-19T21:16:59.000Z",
-      "ageLabel": "15h ago",
+      "ageLabel": "1d ago",
       "summary": "Clean current-account UPI settlements turn everyday counter sales into verifiable creditworthiness for low-cost working capital.",
       "points": 87,
       "tags": [
@@ -74,70 +173,20 @@
       ]
     },
     {
-      "id": "art-india-business-kirana-stores-vs-online-grocery-a-1be90cy",
-      "title": "Kirana stores vs online grocery apps: How to shop smarter and keep your monthly bill in check",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWDl5ZTB3RHRsazYtVW9rc0RnZ25NU1ZMelo5TmloUWZfRkxQSUVnWjh1U09VNWhXZlhTc2hqNVpCOEhVeFl2ZVZqQldFQmhFRzJjMFBiZ0xmMURiaU1PcU9iQzNJdGxyd1htWU5SVmZPakUtX2VJOGVfRHQ1VHZGSXppbi1pRDFkS3J4eWI1d0k5WW9PTzNDdTVwNWd1NmJxU1I1d1NaN2VqM3Y1WVHSAbQBQVVfeXFMTVVXUVl6NXpPLVE5eHpvYmYxbWV6bV9nX2hvTXh4Z0VWNGx1NG9jT3VnX0lkYmRsRDl5OUhtMEJ0WmZrVmJMVW82MXdsR2VHVURKMHlBRFBLRDJaYjZ4SzFWdWZQYTRxcEgxUDRUWVY3bzhfLTloWTFVLUJTNXNxZkJEVVNJQ3phX2o1SUt4SXo5M0g3QmJTclc5djdZVzJBY0w0WTFNQjA1TG10YTg3T2Z4Rjdu?oc=5",
-      "domain": "theindianexpress.in",
-      "source": "The Indian Express",
+      "id": "art-india-business-upi-could-deepen-india-s-economic-1qvrbhf",
+      "title": "UPI could deepen India’s economic ties with European markets: Report",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQVmlZUFZnczFzOFlEaVRXWXA1b1dLcWlqTC12S2N5VFNDQnNfY1lOcXpMcHBQY1RqVkhvM3lEOUdaNHZpTzJQU0pVLUZLZ2Fub1F5UVJucWlKTXR2Zm44UW5qTDQ3dXRRWV85M3pFNjJLV2FZaHRPLUQ2ZUowYXBjd21tb0FNek9HYkMwLVMzWQ?oc=5",
+      "domain": "tennewsin.in",
+      "source": "tennews.in",
       "region": "India Business",
       "kind": "news",
-      "publishedAt": "2026-12-19T15:30:27.000Z",
-      "ageLabel": "21h ago",
-      "summary": "Key retail briefing from The Indian Express relevant to daily margin, stocking, and neighborhood store decisions.",
-      "points": 82,
-      "tags": [
-        "India Business"
-      ]
-    },
-    {
-      "id": "art-india-business-upi-expansion-could-strengthen-in-1q7torx",
-      "title": "UPI Expansion Could Strengthen India's Economic Ties With Europe",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQWmtJQllJOWlTUmx6STV6SmZQRjJRMndMd1BWX09XWTNJMm41b0tINEJydnFLVnpqZV9QcHJtV3RXUlFhRUtiSEZHckpHNTl3RzV6RzJCVTJzR3BzUVFnV1FJNkxDOFdmYkpfSWdLN0xnMi14d1FVd3hoZW9iU2lKbDNweUc2M1dmSEZUag?oc=5",
-      "domain": "sarkaritelcom.in",
-      "source": "Sarkaritel.com",
-      "region": "India Business",
-      "kind": "news",
-      "publishedAt": "2026-12-19T13:25:56.000Z",
-      "ageLabel": "23h ago",
+      "publishedAt": "2026-12-19T12:21:33.000Z",
+      "ageLabel": "2d ago",
       "summary": "Clean current-account UPI settlements turn everyday counter sales into verifiable creditworthiness for low-cost working capital.",
       "points": 87,
       "tags": [
         "India Business",
         "UPI & Cash Flow"
-      ]
-    },
-    {
-      "id": "art-india-business-beyond-gst-and-itr-filing-how-ind-phuwx1",
-      "title": "Beyond GST and ITR filing: How India's growing compliance economy is creating new business opportunities",
-      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPODJfbGUtSkstX3Atc3E1U1R3WEFqVkFlbUtTOE96czE4NnFxVkNxTDFxVXNNamstQXB2bV9IaFdNTkVMYzVmR1BRN2owWjNYcDRsWm5HQ0FQYzdKOVNlY3V6c1VjTEFKcDh3c2t4SFI1ZUsxWGtDM205UkF6SjNSZ01aZlVLQlh4aHBVTl9SdWFDU2JIV0YyWTJwbU1IWXJnVlhUSDZmRXpwNXViTHJIUHNWUTNoZ3VFdEJFd3lsU290WWQxX01HVlZaMlJocG11eFF6VF81RmdXQnd0bWtwRms3Y2QzS25URE5aNGphVjBzZXd0OUsyOXp2OFpVM083d1HSAYcCQVVfeXFMUEF0YWNyVXhSMVA4cGp4SFZMRWk3NHlxSm85OXlQelpZMHpFLXhjWm1rOXlJeF92eDlNSjJadDEyU3p5Rk54b1V2akY0SUI2bmE4bzh3YTg2YmtEZTQ4eHBVVXlmeXJzb05TQjcwSUZfd3JMWTBhMHBHZnkxWVBBNnMxWmlEb0pPSzNtTzhIWEE0TXM0dGRscHUzYUVsMnJzNnhGNTFLMHFqU0ZxanFLVkVLS0o1OHBDRnd0RzhDdEJqeVRTdFJmcEQ2eGRhbVU3cHFlY0N5eGV0OFJfaTZfSzlHZnVQZUNwSHRKajBkQXFPNkJWY1lMd2pqWGtFYjhOQS1IQjlaekE?oc=5",
-      "domain": "businesstoday.in",
-      "source": "Business Today",
-      "region": "India Business",
-      "kind": "news",
-      "publishedAt": "2026-12-19T11:03:31.000Z",
-      "ageLabel": "1d ago",
-      "summary": "Check GST slab billing or FSSAI pack labelling discipline so your counter stays audit-ready without penalty risk.",
-      "points": 88,
-      "tags": [
-        "India Business",
-        "Compliance"
-      ]
-    },
-    {
-      "id": "art-india-business-i-want-to-buy-this-new-india-fore-m2j6ht",
-      "title": "'I Want To Buy This New India': Foreign Funds Are Ditching IT And FMCG For These Stocks",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPd0QwWmZ3WW5XclFmeWNKTFl5QjZKSDloaklxVGpReF9NVHlsSTl1Vm9DNF84T243TFljc2swSy1fbmNSMzRINmthb1pHM1hpYWh2VDk0OGQzT1BHUUN5Y3dPMXhZejBZcmd4R3M4bmJMNGFOb2JzWUlHZ290X2lRSFBTTU1jTG1XbkJVcEtGRVJzOW44ZDd4aDRQYXktYnhVWC1CQTlrRmdubnBkMm5nUWp0VW9zOFVaYWFwakJKekNxVEl0NG5aStIB0AFBVV95cUxPQW91b2JPWHlHbUFkZnNiNzV2SzFodFRla1cxTmNtb3hTZUtWMWVrVXJ3QkJaczdfVE5aR1hVR3ktNkRuVzliSU9FZ0NxTWlfd1dLQUdKRjA2WEg4SVdOQ29GNEp0YUxQT1c4NXNwNkJrYzRsMmtDZmxDaXdmUjZfdU82UF9tQ09fR3QybjN6RmxvNGdMRWxIQThKQ2FKZUFmZ0UwWlpYVlZaLWs4NUZxbENXdHM0M01sOUdkSXd1cE1GLS1fVXluMzBVT3ZDd3pl?oc=5",
-      "domain": "ndtvprofit.in",
-      "source": "NDTV Profit",
-      "region": "India Business",
-      "kind": "news",
-      "publishedAt": "2026-12-19T10:07:25.000Z",
-      "ageLabel": "1d ago",
-      "summary": "Watch pack-size demand shifts (₹10 sachets vs 1kg value packs) to balance fast-turning shelf space.",
-      "points": 86,
-      "tags": [
-        "India Business",
-        "FMCG Demand"
       ]
     },
     {
@@ -149,44 +198,11 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-19T08:39:37.000Z",
-      "ageLabel": "1d ago",
+      "ageLabel": "2d ago",
       "summary": "Key retail briefing from ET Retail relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 82,
       "tags": [
         "India Business"
-      ]
-    },
-    {
-      "id": "art-india-business-godrej-pet-care-takes-ninja-pet-f-1d70lid",
-      "title": "Godrej Pet Care Takes Ninja Pet Food to North and West India",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQNEJzT05SSzFWalJkU3pUQmpwZHZka2dtd0ctbmFuY0lfcEpfU0k1aEc4c2hBSmwzWkNMNHRNN0FMZjZVbThKbW9DWUZPenhtZmVRbXJFX3BnSk5SeEVEd2U5bzdxY21tdWZCNU9acnJOMmtVMHp6QVg4Q3JsNFdQUm9RUWd1MkdTbXEtblBVYy1TRjhOQmxUMQ?oc=5",
-      "domain": "indianretailer.in",
-      "source": "Indian Retailer",
-      "region": "India Business",
-      "kind": "news",
-      "publishedAt": "2026-12-19T08:38:59.000Z",
-      "ageLabel": "1d ago",
-      "summary": "Key retail briefing from Indian Retailer relevant to daily margin, stocking, and neighborhood store decisions.",
-      "points": 82,
-      "tags": [
-        "India Business"
-      ]
-    },
-    {
-      "id": "art-india-business-india-morocco-discuss-deeper-trad-1ex22mi",
-      "title": "India, Morocco discuss deeper trade ties and digital payments cooperation",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOX2dSdTNQZWNGaU81akF6eE5MQnlUbGZuNEpBcmJxaWIxSjNyc0lLczVIWkpPb09BOWJxM2Q0RHh3aFB1b0ViREdkdDVzdHpRQWhyOWduS0hkeXBUclo2OUhLNWlnOE5RamhwUi1QT3ZPR095M1U4ZDNGRW1GTVFoOFpRc1hocWhJa1lENmZ1a2ZyRlR1Yk5wV29hVjhWS0JLWUFJeHJab0tBS2dtV256RDBMR1I0WUZteWtDRkVuZ1lRaEp5NGdZZlJMamd6UdIB0wFBVV95cUxQTVFUMG5aZGJkOEt2UXo3R1JobEJia1VrUXFuUWtkQThqN1FTS083LVdFa3ZwWjRpLWZ1TDRHUENaSXJoeXdkNjItS3dYS1FMQldnYXNSYS1KTVUxaUp5OUFSWVdYa2xhZzgwbHI4ZnlucThTdFNZMDJlS1VpVGxiX2tXZS11Q2lQbXNhZEtjbDJqc0ZjY3VVTVR1NE9SenBCaTFkVGt1RjdyVi1WSk9sYlUtMlZhdlA3anozLTNTWDdxWmJoMFN5bTJVT2JzQXNUYzFj?oc=5",
-      "domain": "bfsieconomictimesindiatimescom.in",
-      "source": "bfsi.economictimes.indiatimes.com",
-      "region": "India Business",
-      "kind": "news",
-      "publishedAt": "2026-12-19T08:30:04.000Z",
-      "ageLabel": "1d ago",
-      "summary": "Clean current-account UPI settlements turn everyday counter sales into verifiable creditworthiness for low-cost working capital.",
-      "points": 87,
-      "tags": [
-        "India Business",
-        "UPI & Cash Flow"
       ]
     },
     {
@@ -198,7 +214,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-19T06:48:51.000Z",
-      "ageLabel": "1d ago",
+      "ageLabel": "2d ago",
       "summary": "Adjust weekly loose-staple buffer stock and pre-pack combo rates early when mandi prices swing.",
       "points": 89,
       "tags": [
@@ -215,7 +231,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-19T06:39:17.000Z",
-      "ageLabel": "1d ago",
+      "ageLabel": "2d ago",
       "summary": "Key retail briefing from Indian Retailer relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 82,
       "tags": [
@@ -231,7 +247,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-19T05:09:44.000Z",
-      "ageLabel": "1d ago",
+      "ageLabel": "2d ago",
       "summary": "Watch pack-size demand shifts (₹10 sachets vs 1kg value packs) to balance fast-turning shelf space.",
       "points": 86,
       "tags": [
@@ -248,7 +264,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-19T02:52:00.000Z",
-      "ageLabel": "1d ago",
+      "ageLabel": "2d ago",
       "summary": "Check GST slab billing or FSSAI pack labelling discipline so your counter stays audit-ready without penalty risk.",
       "points": 88,
       "tags": [
@@ -265,7 +281,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T18:44:08.000Z",
-      "ageLabel": "2d ago",
+      "ageLabel": "3d ago",
       "summary": "Key retail briefing from ANI News relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 82,
       "tags": [
@@ -281,7 +297,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T10:31:41.000Z",
-      "ageLabel": "2d ago",
+      "ageLabel": "3d ago",
       "summary": "Key retail briefing from Indian Retailer relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 82,
       "tags": [
@@ -297,7 +313,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T09:34:00.000Z",
-      "ageLabel": "2d ago",
+      "ageLabel": "3d ago",
       "summary": "Key retail briefing from ANI News relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 82,
       "tags": [
@@ -313,7 +329,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T09:12:03.000Z",
-      "ageLabel": "2d ago",
+      "ageLabel": "3d ago",
       "summary": "Key retail briefing from The Economic Times relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 82,
       "tags": [
@@ -329,24 +345,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T09:05:40.000Z",
-      "ageLabel": "2d ago",
-      "summary": "Watch pack-size demand shifts (₹10 sachets vs 1kg value packs) to balance fast-turning shelf space.",
-      "points": 86,
-      "tags": [
-        "India Business",
-        "FMCG Demand"
-      ]
-    },
-    {
-      "id": "art-india-business-new-horizon-business-consultants--173ihu3",
-      "title": "New Horizon Business Consultants Drives FMCG Brand Growth in India and Abroad",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOWDJ2TkplVUVBLXpxU0FyeXpXYmtDWFNQZE91NmJFX1ZTSEUxcVZtRDNZdU0xbEJtVXdHaTlpZlozOXZSZXhzVGdCb2dEOUxkQjdFZWlKVGs4ZFpyb2ctSmlNdlFldVhBaXE1ODhCU3VXdDZSWG56OTVGa3dia3piTndJdUtVSHNRSXFuQ21mU2RJYzZIVXpVcVdGWU1sZjAxSUNoWDFDdHBIWmhFWDVZalJHa3luMDVYWVF5YzBB?oc=5",
-      "domain": "httpswwwindiagazettecom.in",
-      "source": "https://www.indiagazette.com/",
-      "region": "India Business",
-      "kind": "news",
-      "publishedAt": "2026-12-18T08:47:00.000Z",
-      "ageLabel": "2d ago",
+      "ageLabel": "3d ago",
       "summary": "Watch pack-size demand shifts (₹10 sachets vs 1kg value packs) to balance fast-turning shelf space.",
       "points": 86,
       "tags": [
@@ -363,12 +362,28 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T08:26:13.000Z",
-      "ageLabel": "2d ago",
+      "ageLabel": "3d ago",
       "summary": "Check GST slab billing or FSSAI pack labelling discipline so your counter stays audit-ready without penalty risk.",
       "points": 88,
       "tags": [
         "India Business",
         "Compliance"
+      ]
+    },
+    {
+      "id": "art-india-business-pvr-inox-partners-with-m3m-india--o66aly",
+      "title": "PVR INOX partners with M3M India to add 11 screens across Noida, Gurugram",
+      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPdVVlY2I1cVhuSDlSQUMtQUluYXVRbk1kck1KVHNXdXVxeWRfV05tVWxBbmNIaUJJZG5nZjAxc2pOQTNTdjdhNWYtQmxuRkhCaW1YT19lOGFCVXBoX1h0Y0t1N3V6cERDUC0wOHd4dkRnTFlvY0tPMVpMWEtWdEY3TXJRQ2tvWk9uWXdVaUk5aUN3dEw4cy1hUjZxT3RlNEVBOEE5b0phTkJZa0J4VHQwOVRvOThqeEhkVFlvbi1FbFV1R2ZoWjhOU1dlbkFLa1VzR3pnS3h5ZGM4OWVjZTZEajFCQ3BYbExaNXN0R3BDaFFnb01uWlhz0gH8AUFVX3lxTFA2YVdteERhN3NORkpKd2xVcUZDdlVTZ2lpWDVPb1RMdHdZaEJWdklsMFBabUlqWDNpQncwRWxvWjhPRW44U1RFbU1wVlg0OGhvdjFaSUtoTHdpTHFxczVsRFdabml5Y1p2YzEyRF9lZ2ZsallkVEd5enZUTFVKUkpkaGFldHVwdkNaM0tGUDZKZmU0Y05yZUNfSmI2YldWVTdyYmY1NWo4OWk5eEVrdjJJaVpvMEtTUXQ3QjJnOWJfUmJVMDI4R1k0YVBvVnBQWmpfRnF1dFhrQXYwTkE3WmMteTN1Q29rTGkzZXNEN1BNdmItaU9jNHM1d1oyZQ?oc=5",
+      "domain": "etretail.in",
+      "source": "ET Retail",
+      "region": "India Business",
+      "kind": "news",
+      "publishedAt": "2026-12-18T08:14:49.000Z",
+      "ageLabel": "3d ago",
+      "summary": "Key retail briefing from ET Retail relevant to daily margin, stocking, and neighborhood store decisions.",
+      "points": 82,
+      "tags": [
+        "India Business"
       ]
     },
     {
@@ -380,7 +395,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T06:41:00.000Z",
-      "ageLabel": "2d ago",
+      "ageLabel": "3d ago",
       "summary": "Adjust weekly loose-staple buffer stock and pre-pack combo rates early when mandi prices swing.",
       "points": 89,
       "tags": [
@@ -397,7 +412,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T04:57:25.000Z",
-      "ageLabel": "2d ago",
+      "ageLabel": "3d ago",
       "summary": "Key retail briefing from Moneycontrol.com relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 82,
       "tags": [
@@ -413,7 +428,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T04:54:45.000Z",
-      "ageLabel": "2d ago",
+      "ageLabel": "3d ago",
       "summary": "Key retail briefing from ET Retail relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 82,
       "tags": [
@@ -429,28 +444,12 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-18T04:41:15.000Z",
-      "ageLabel": "2d ago",
+      "ageLabel": "3d ago",
       "summary": "Watch pack-size demand shifts (₹10 sachets vs 1kg value packs) to balance fast-turning shelf space.",
       "points": 86,
       "tags": [
         "India Business",
         "FMCG Demand"
-      ]
-    },
-    {
-      "id": "art-india-business-christmas-spending-in-india-what--f9y5eb",
-      "title": "Christmas spending in India: What's driving the retail boom?",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWXZwRkdmV2tFYjN4Wnc4U25tRGVOVUNGYmNDekoteWxTM3BKQmJUdWs1MWNEUzBVN05fQ0RVVGJ0ZnJ6SG5BOC1EZG5VVkh0U21fUmZHeXFyV1B3NTVxUHZyYnl0Q1g4NHdFLTNlLW9jOHN0bHBoX0JVZE8tc2d5LTV4R0RSWmtmMjFiLVNFZHVkdEVLYkpFUjFkcDlGLWZHZ3J6R0FvYS1zcDNWdExLZXJ0RE45UdIBvAFBVV95cUxNQXdiTnpKTGsteTRiczJzM2VkbmJFdXR1XzR5Ni1qMS1KQk1uSHBVVzJlUW1rRmlYN1FyWUcyV3EzRmliZzRSSHdNMDFreEQ2NFZHUnZRS3MybC01Y3FfeURFQnBuX1FGaElWOUEyVTBqRU5HZlF3eHMzUk5qVmNqblNlQ0NWUVV5bzFyaDdGSHhfT1BFd2dLWE5wSWtKQmhlN2N1cWp3cl90ZmNROS1aVDJ1cW1kQkpMQjNySQ?oc=5",
-      "domain": "thehindu.in",
-      "source": "The Hindu",
-      "region": "India Business",
-      "kind": "news",
-      "publishedAt": "2026-12-18T04:19:01.000Z",
-      "ageLabel": "2d ago",
-      "summary": "Key retail briefing from The Hindu relevant to daily margin, stocking, and neighborhood store decisions.",
-      "points": 82,
-      "tags": [
-        "India Business"
       ]
     },
     {
@@ -462,7 +461,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-17T12:56:50.000Z",
-      "ageLabel": "3d ago",
+      "ageLabel": "4d ago",
       "summary": "Adjust weekly loose-staple buffer stock and pre-pack combo rates early when mandi prices swing.",
       "points": 89,
       "tags": [
@@ -479,7 +478,7 @@
       "region": "South India",
       "kind": "news",
       "publishedAt": "2026-12-16T07:11:54.000Z",
-      "ageLabel": "4d ago",
+      "ageLabel": "5d ago",
       "summary": "Adjust weekly loose-staple buffer stock and pre-pack combo rates early when mandi prices swing.",
       "points": 91,
       "tags": [
@@ -496,7 +495,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-16T03:41:00.000Z",
-      "ageLabel": "4d ago",
+      "ageLabel": "5d ago",
       "summary": "Clean current-account UPI settlements turn everyday counter sales into verifiable creditworthiness for low-cost working capital.",
       "points": 87,
       "tags": [
@@ -513,11 +512,28 @@
       "region": "South India",
       "kind": "news",
       "publishedAt": "2026-12-15T08:08:44.000Z",
-      "ageLabel": "5d ago",
+      "ageLabel": "6d ago",
       "summary": "Key retail briefing from India Retailing relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 84,
       "tags": [
         "South India"
+      ]
+    },
+    {
+      "id": "art-south-india-stubborn-food-prices-push-india-s-re-1m5n63q",
+      "title": "Stubborn food prices push India’s retail inflation to 6.17%; Kerala sees some relief",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQQWZMLXVldTFTQkF5UUdOZV9ibDdYWGU3cW5ibTRaV25pdWJmT3pXZ0FkQWFLbUQxNFhmd1FLX2ZwSjh6Tk9kVjRlU0g4elhzNkQ1NVRSUk1tUDlhUkxycjFsOF96MGs1NldfVHFYMHMwNlE3MDBKRzAwS3NVRk1QN19ZNE9vMXFzMDJkMDluanlHYWd3RkJjN1dWeUxGbnJJQ25wMXgzQmZ5R1M2eUFHVk5RMVNVTHczNFJvRG5R?oc=5",
+      "domain": "keralakaumudi.in",
+      "source": "Kerala Kaumudi",
+      "region": "South India",
+      "kind": "news",
+      "publishedAt": "2026-12-14T15:32:21.000Z",
+      "ageLabel": "7d ago",
+      "summary": "Adjust weekly loose-staple buffer stock and pre-pack combo rates early when mandi prices swing.",
+      "points": 91,
+      "tags": [
+        "South India",
+        "Commodity Rates"
       ]
     },
     {
@@ -529,29 +545,12 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-14T11:01:00.000Z",
-      "ageLabel": "6d ago",
+      "ageLabel": "7d ago",
       "summary": "Clean current-account UPI settlements turn everyday counter sales into verifiable creditworthiness for low-cost working capital.",
       "points": 87,
       "tags": [
         "India Business",
         "UPI & Cash Flow"
-      ]
-    },
-    {
-      "id": "art-india-business-india-s-retail-inflation-rises-to-1hhr9a6",
-      "title": "India’s retail inflation rises to 6.17% in November, food inflation at 9.04%",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQdms0TDJnV0ROSUFqZlN2WG14UFFCclFDdVBrVGFOTW16alg1M200aFFXcTZRYjdoVDRnWVhoQ0trR1VFQm1XZVJqOG0tWWp4YlE5VVFZbmd6UkRxS1VpTEtpRkQyYTF3d3lEUnd5a1d5UklsaFJPWndIMjlESC1tbWFobkUyU3BiSmE2eXNNbEd5US13TEh6eTFyNUw1eFZMcHpDWFcyT1k5VVY3Y2RmNGpCSFotSDBzMU1lQkQtM0EwREtsZmVGbVpULVg5cmFC?oc=5",
-      "domain": "upstox.in",
-      "source": "Upstox",
-      "region": "India Business",
-      "kind": "news",
-      "publishedAt": "2026-12-14T10:38:03.000Z",
-      "ageLabel": "6d ago",
-      "summary": "Adjust weekly loose-staple buffer stock and pre-pack combo rates early when mandi prices swing.",
-      "points": 89,
-      "tags": [
-        "India Business",
-        "Commodity Rates"
       ]
     },
     {
@@ -563,7 +562,7 @@
       "region": "India Business",
       "kind": "news",
       "publishedAt": "2026-12-14T10:37:26.000Z",
-      "ageLabel": "6d ago",
+      "ageLabel": "7d ago",
       "summary": "Adjust weekly loose-staple buffer stock and pre-pack combo rates early when mandi prices swing.",
       "points": 89,
       "tags": [
@@ -580,11 +579,27 @@
       "region": "South India",
       "kind": "news",
       "publishedAt": "2026-12-11T12:43:34.000Z",
-      "ageLabel": "9d ago",
+      "ageLabel": "10d ago",
       "summary": "Key retail briefing from The Retail Jeweller India relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 84,
       "tags": [
         "South India"
+      ]
+    },
+    {
+      "id": "art-tamil-nadu-ampl-group-mahindra-s-largest-dealer--y64zf4",
+      "title": "AMPL Group, Mahindra’s Largest Dealer in India, Inaugurates New Commercial Vehicle Dealership in Karaikudi, Tamil Nadu",
+      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPeU9rOFY5ZkNNT0w4TUFoSXkwY0gxSE5VZVY5RXZFVUItZVFKMldtUTRPXzJpb3pqOXZzLUZWZmVTamRMeUgxekJVZjFQaEcxcFF3OGVuN2E0TjJWS1hpTkdkVWQyZXMwMlhOOFg1bGpqUEJ2MUVKRTZCWmFSQ282Wm1ZWUtvRGNPYlk2MXVyMl9QWkJGR3l6aTd3ZzZMYnI4SEtuMnNFaGE3RnZHY2RsZ2FxNjhIdXd1bzRMVzZvQ2otazJOdVNrRlBwamZZbFEyVi1VbnV4aUFEc0FRNExyZzRuaW9keGZEMXZLUk1kQnJib3plVFpzMk8yVEl2VUk?oc=5",
+      "domain": "aninews.in",
+      "source": "ANI News",
+      "region": "Tamil Nadu",
+      "kind": "news",
+      "publishedAt": "2026-12-11T08:00:00.000Z",
+      "ageLabel": "10d ago",
+      "summary": "Key retail briefing from ANI News relevant to daily margin, stocking, and neighborhood store decisions.",
+      "points": 88,
+      "tags": [
+        "Tamil Nadu"
       ]
     },
     {
@@ -596,7 +611,7 @@
       "region": "South India",
       "kind": "news",
       "publishedAt": "2026-12-10T12:49:18.000Z",
-      "ageLabel": "10d ago",
+      "ageLabel": "11d ago",
       "summary": "Key retail briefing from IFAB MEDIA relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 84,
       "tags": [
@@ -612,7 +627,7 @@
       "region": "Tamil Nadu",
       "kind": "news",
       "publishedAt": "2026-12-10T05:25:48.000Z",
-      "ageLabel": "10d ago",
+      "ageLabel": "11d ago",
       "summary": "Key retail briefing from DT Next relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 88,
       "tags": [
@@ -628,7 +643,7 @@
       "region": "South India",
       "kind": "news",
       "publishedAt": "2026-12-09T07:30:02.000Z",
-      "ageLabel": "11d ago",
+      "ageLabel": "12d ago",
       "summary": "Key retail briefing from Business Standard relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 84,
       "tags": [
@@ -644,28 +659,11 @@
       "region": "Tamil Nadu",
       "kind": "news",
       "publishedAt": "2026-12-08T12:36:09.000Z",
-      "ageLabel": "12d ago",
+      "ageLabel": "13d ago",
       "summary": "Key retail briefing from BusinessLine relevant to daily margin, stocking, and neighborhood store decisions.",
       "points": 88,
       "tags": [
         "Tamil Nadu"
-      ]
-    },
-    {
-      "id": "art-tamil-nadu-tamil-nadu-emerges-as-fmcg-battlegrou-5a4nys",
-      "title": "Tamil Nadu emerges as FMCG battleground for new and premium products",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNM3c5MDVzcnFfZkVDbnJxVWVBcU9QcXhWU1JvcmgtazlaVkg1TW5xdm9LdU1mcmZHTW1lb2xQNERhZ2VleGZDVWFIUEdncmppdXllOXpXNTZQQWJTOFdCMWVib1EzblFCZTlVeFJxTk1ZM2VGdWQ1VDBSWkZXN2pwLXFXQXNmdl9QYVUtVFR6UGRwNzU3LW9WSW5wVGJFOWk0VmlGamdpdXFkVW9oendCeGY2eWUwUTRwM1lEQ3R2UmIwZzFsS29aStIBzgFBVV95cUxQTXhFbllsVW13M1BIX1BRZk1IcVV5eHJ6ZDhhUGdXQk01aHE4TVJieVRXalNrUU44dE5TNjRHWGtyTTI4WUo1SEl2ckdtZnZTU3EyQjNTQ2xMMkJROTF4TGVwOVFFWGZXSHBCZnpiRURQYUpqNnpraFVURWpGd2NZNk01NTdjUG5POXN2LXdNME5MdzBJeVBxc3hqUnRiWXZjNGRqd01TVEU1QWdfZzFoSEt5WFJxd1I5eGNIZWxYbGZSTUFWLTB2M0FicFJhUQ?oc=5",
-      "domain": "livemint.in",
-      "source": "Livemint",
-      "region": "Tamil Nadu",
-      "kind": "news",
-      "publishedAt": "2026-12-07T08:00:00.000Z",
-      "ageLabel": "13d ago",
-      "summary": "Watch pack-size demand shifts (₹10 sachets vs 1kg value packs) to balance fast-turning shelf space.",
-      "points": 92,
-      "tags": [
-        "Tamil Nadu",
-        "FMCG Demand"
       ]
     },
     {
@@ -1458,6 +1456,27 @@
       ]
     },
     {
+      "id": "tool-storesync-pos",
+      "name": "StoreSync POS",
+      "tagline": "Local-first GST POS, loose-weight billing, Kadan Kanakku & multi-branch hub.",
+      "category": "POS & Billing",
+      "scale": "All Sizes",
+      "pricing": "Open Source",
+      "url": "/StoreSync",
+      "docsUrl": "/StoreSync/docs",
+      "isBrickNative": true,
+      "source": "Brick Featured · GitHub",
+      "summary": "Runs 100% locally on SQLite (WAL mode) with real-time WebSocket LAN sync across PCs, tablets, and phones. Built for Indian provision stores and supermarkets with MRP-inclusive CGST+SGST breakup, 80mm thermal & A4 invoices, loose ₹-to-weight math, FEFO expiry batches, bulk Excel/PDF/Word import, Kadan Kanakku bilingual Tamil+English WhatsApp reminders, Central Warehouse Hub transfers, Online Storefront, and Marriage/Temple Festival event billing.",
+      "bestFor": "Kirana / Maligai shops upgrading to supermarkets & multi-branch chains wanting zero internet downtime.",
+      "addedAt": "2026-12-19T00:00:00.000Z",
+      "tags": [
+        "Local-First",
+        "GST POS",
+        "SQLite",
+        "Multi-Branch"
+      ]
+    },
+    {
       "id": "tool-market-analysis-top-10-retail-billing-software-i-bpu4yr",
       "name": "Market Analysis: Top 10 Retail Billing Software in India",
       "tagline": "Daily retail software update spotted via Business Standard.",
@@ -1947,7 +1966,7 @@
     "latestCommitSha": "2c41ba6",
     "latestCommitDate": "2026-12-17T15:49:34Z",
     "latestCommitMessage": "refactor(app): optimize bundle splitting and improve security",
-    "checkedAt": "2026-12-20T12:17:50.338Z",
+    "checkedAt": "2026-12-21T08:01:18.976Z",
     "recentUpdates": [
       {
         "sha": "2c41ba6",
@@ -1990,20 +2009,9 @@
       "title": "Loose Pre-Pack Date Stamps & Carry-Bag Compliance Check",
       "takeaway": "Recent municipal and food-safety drives prioritize clear packed-date labels on store-sealed staples and compliant non-plastic carry bags.",
       "actionHint": "Check all store-packed 500g/1kg dal pouches this week for shop name, weight, and packed-month stamp.",
-      "sourceArticleTitle": "Beyond GST and ITR filing: How India's growing compliance economy is creating new business opportunities",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPODJfbGUtSkstX3Atc3E1U1R3WEFqVkFlbUtTOE96czE4NnFxVkNxTDFxVXNNamstQXB2bV9IaFdNTkVMYzVmR1BRN2owWjNYcDRsWm5HQ0FQYzdKOVNlY3V6c1VjTEFKcDh3c2t4SFI1ZUsxWGtDM205UkF6SjNSZ01aZlVLQlh4aHBVTl9SdWFDU2JIV0YyWTJwbU1IWXJnVlhUSDZmRXpwNXViTHJIUHNWUTNoZ3VFdEJFd3lsU290WWQxX01HVlZaMlJocG11eFF6VF81RmdXQnd0bWtwRms3Y2QzS25URE5aNGphVjBzZXd0OUsyOXp2OFpVM083d1HSAYcCQVVfeXFMUEF0YWNyVXhSMVA4cGp4SFZMRWk3NHlxSm85OXlQelpZMHpFLXhjWm1rOXlJeF92eDlNSjJadDEyU3p5Rk54b1V2akY0SUI2bmE4bzh3YTg2YmtEZTQ4eHBVVXlmeXJzb05TQjcwSUZfd3JMWTBhMHBHZnkxWVBBNnMxWmlEb0pPSzNtTzhIWEE0TXM0dGRscHUzYUVsMnJzNnhGNTFLMHFqU0ZxanFLVkVLS0o1OHBDRnd0RzhDdEJqeVRTdFJmcEQ2eGRhbVU3cHFlY0N5eGV0OFJfaTZfSzlHZnVQZUNwSHRKajBkQXFPNkJWY1lMd2pqWGtFYjhOQS1IQjlaekE?oc=5",
-      "addedAt": "2026-12-20T04:05:46.260Z"
-    },
-    {
-      "id": "upd-ch-18-delivery-packaging-recovery-beat-10-min-ap-13sej5k",
-      "chapterId": "ch-18-delivery-packaging-recovery",
-      "chapterNumber": "18",
-      "title": "Beat 10-Min Apps With Fixed Batch Windows & Loose-Gram Trust",
-      "takeaway": "Neighborhood stores keep family orders by eliminating surge/handling fees and offering custom loose weights unavailable on dark-store apps.",
-      "actionHint": "Pin a morning 11 AM & evening 6 PM zero-fee WhatsApp delivery notice at your billing desk.",
-      "sourceArticleTitle": "Convenience is new currency in retail as quick commerce gains",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQcjJ4dDZ5UDBJUnNLUEpzWU5LandhZmhSbnkwdVRmWTdIQnpDdEI5SFdkanZxWVRjRzRsSmY0b3p6ZnBVaXlqeUZKRnh2dHpHeloxYlIzVHFMek5DY1c3T1M2RW0zU2pXM1ZXSmZQQmllcl96NTd4TUo1R2hjMVZHU3FMU2hHbnhtcjlvRGJXdDBNUm43bldsX2l5NTZkUV9aQXE2Q1NBRWtRYVXSAbABQVVfeXFMTjJGakUtSER1V2Y1NmhTeDNuTmZKMUVtWGhPbHVNTGVCdjl3Rk43M1g2NGpoemdpbHdtT2VsSy04cVowREg2dU5rbU5paENlam43bWNHRWUxV1VPLUtrS3U2bjAtbHhXRzZPSTg1ZkFZT3ItUXNxQllJTWtNc3FaTW1DMDZFRHljbEJsTjh0Wm1TTDBCUGF1ZXlrVFZzRHl6bWVYalhIdlFDRWRyZUZhcVk?oc=5",
-      "addedAt": "2026-12-20T04:05:46.260Z"
+      "sourceArticleTitle": "KRBL Limited issues clarification on single-batch scope of FSSAI recall notice for India Gate Super 1.5 kg r..",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiowJBVV95cUxOekZNZk01SXVWNjZObVhFWU9GY0JzNVdPU1VBY2M2VHdycWY0R3NTUEVHRzVpOERCMHVySWh5akUxQ1MzUG1rMVdtQWRlVFlmN1JaUUtSTjc2NldaY09sV3VYVndGZFJzVnVlYWRURThMYVJEOGdpVERwajY0YVpDdml4TzE2U3h3U3UwTDJfOGF1THlJQ3hLZVY1MWZUSDVjaFRmNGxlNG84V2xKWDkxQTVFbmh5aUl4Y3JEZi1vZUJlU1B4NlV6a2JtczA5SFNtU3dBSlprSFg3U2RlN3lQY1ZoaTJESW5sZE05OEcxMWRpb2ViZ3ZnRHQ3VmZoR1ZxQ2Z6NllzWjk1Rk01YVJEd0ZIbEFXYVFkRnhzcTA3RlphQ0HSAagCQVVfeXFMUEo1QTlhWkxneU1JdHFqQzRsbEEzLTVzSUM0NWI3QlhrVm84b2JaU21QSnpWNHE5LXdvT3dyZUYxcVFudk5OVUMtSlNaa3Noajk4d0RqdFlLdU1ESE5HNnFXbXBOVjN4aDZqUHlWcXJxc3hFTkJ6N2FadlJKZVdLTkVPakNVd0JLNkJzQnlmMEFtcjkyY21XLVBJM2hETHdiaGsweGc4OXhBc18wb2V1NElDWjhhU1BnUE01MlJRUUxwZVhyd1JzYlZFUXMtNUxYckFXSkRpQXJkVTdhY1FhOW9mNWI4UjNLWTZMNEpReUpKbnd6b0RoSHhhTDZyZ0Z3Z05SazRXdGtLWGp4S2wwOWNhRDVVaUpPV0xkeFBfdGYtaW1EMERhN0o?oc=5",
+      "addedAt": "2026-12-20T07:17:46.306Z"
     },
     {
       "id": "upd-ch-03-sourcing-wholesale-in-house-graded-staple--1vfnvm7",
@@ -2012,9 +2020,9 @@
       "title": "In-House Graded Staple Packs Lift Margin to 18–24%",
       "takeaway": "Organized chains grow gross profit on unbranded pulses, poha, and spices; single-store owners can mirror this with sieved, clean-sealed house packs.",
       "actionHint": "Display 3 house-graded staple pouches right beside national brands at eye level.",
-      "sourceArticleTitle": "Kirana stores vs online grocery apps: How to shop smarter and keep your monthly bill in check",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWDl5ZTB3RHRsazYtVW9rc0RnZ25NU1ZMelo5TmloUWZfRkxQSUVnWjh1U09VNWhXZlhTc2hqNVpCOEhVeFl2ZVZqQldFQmhFRzJjMFBiZ0xmMURiaU1PcU9iQzNJdGxyd1htWU5SVmZPakUtX2VJOGVfRHQ1VHZGSXppbi1pRDFkS3J4eWI1d0k5WW9PTzNDdTVwNWd1NmJxU1I1d1NaN2VqM3Y1WVHSAbQBQVVfeXFMTVVXUVl6NXpPLVE5eHpvYmYxbWV6bV9nX2hvTXh4Z0VWNGx1NG9jT3VnX0lkYmRsRDl5OUhtMEJ0WmZrVmJMVW82MXdsR2VHVURKMHlBRFBLRDJaYjZ4SzFWdWZQYTRxcEgxUDRUWVY3bzhfLTloWTFVLUJTNXNxZkJEVVNJQ3phX2o1SUt4SXo5M0g3QmJTclc5djdZVzJBY0w0WTFNQjA1TG10YTg3T2Z4Rjdu?oc=5",
-      "addedAt": "2026-12-20T04:05:46.260Z"
+      "sourceArticleTitle": "India, UK consider corrigendum to resolve bulk Scotch whisky duty row",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNM0J6MW9WV1dYQldfWFJhMkh3djZIdUNnQ2E4c3RpTkctdTE1eHc3dnRzclBZLWNoYnU4aWFHNVNZUmZZZzY4czd1TlhIVXotdGdyU3ZzU0FnOC15R0FGQkZmVnlybVQyaGVGcUVwaWJfZHhIanFoX0gwbGhiR0taTmFFVW9BSm54c0hLNnM1LWlxRjN4dGJPbUNoNExLZTlTc0gzX1hfYUtYeXQ0d2pyM1hvRVVrZ1JoZmIzMFlzWGxQSXByeTNwUXh6YlpFMFJhYWpBS25YWXJCVjBEWHo0NVBYRnR5VFYwQXUteGkzQjc1OVo5UW5qM01pVGo4bXpGN1d6dEtJczljLXFN0gGSAkFVX3lxTE5RUFJRTVBUMUV2c0J1TGdMZ0k4SzhYNVJqZ0k0MGp3QkMzaHF1elRVZmE0NW5yajlCWjAxaEk3UURsc0NPNTl6enNkNWVtM2ZjS2kyaDhrbXg1cVpZRVhxd21WRWhDVTY0RDNJZy1IWE1HMGRaallJcXU2M2ZkVWptTWZIZnp0S3lEYXNOQThTVENwaGN6Y1hsQm9UTHRZNUR0bDZWQ29aRzZCcDZXQVY4b0hJWmE0WFJRcld6aGpGTVIyMjRqZURqQWVUWUItanpPMzVSOHFYVzZnbmphVF9Na2c0TTIxalRsRzFRMndFYU5pclNNUENlcjJ6clJjOEdFMzl4dXpxdGY0YnhkVmdiT3c?oc=5",
+      "addedAt": "2026-12-20T07:17:46.306Z"
     },
     {
       "id": "upd-ch-11-cash-upi-udhar-clean-upi-ledger-flows-unlo-wg5e4g",
@@ -2023,9 +2031,9 @@
       "title": "Clean UPI Ledger Flows Unlock Lower-Cost Bank Credit",
       "takeaway": "Consolidating counter QR settlements into a primary business account replaces expensive informal borrowing during festival stocking.",
       "actionHint": "Reconcile UPI soundbox totals with drawer cash every night at closing.",
-      "sourceArticleTitle": "UPI could deepen India’s economic ties with Euro markets: Report",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQd1ZwQUl5SFNJNGVNc2JGRlJjSXNZVnpvdXllbnFfRlkwd3AydFRaZkJkcG1OeU5uWHJMLTBEUVAteXpRZHhfVERXZU5WRzlfT2dGYlJuMTVNTm5JRzZUcDl5eXdHWWsyS3loc1BBck1yOXdXMWVfejR6NWpGSV9tMmFHZlFQMEZNYmhZQVRtSWFCUXo5RmtLR1ZSM2dJUEhEVURUYXBB?oc=5",
-      "addedAt": "2026-12-20T04:05:46.260Z"
+      "sourceArticleTitle": "Morocco Wants India’s UPI! New Partnership Could Transform Digital Payments And Trade",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPQS1mTHdSNWd3OXh2MEFkMjhyVDROR3doNTYtc1dEXzlNZVY5MGdFdm5CMGZEcFJxMnBqRHdhekxGU2dWcHFsd3QyY3lIZzRJcklzRmtxVWJzRUVZNi1DVVFPaHZLdi1GOWU0LVJndHF0VUg1ZHhzUFBfMjE1dnI2R2JpaGtmRG92T01ZZ3VMQkpxYmNzTXBjQVFNdExIWm5senc?oc=5",
+      "addedAt": "2026-12-20T07:17:46.306Z"
     },
     {
       "id": "upd-ch-04-pricing-offers-weekly-mandi-price-swing-sh-16xzs2x",
@@ -2036,7 +2044,7 @@
       "actionHint": "Track top 8 cooking staples every Monday morning and update loose-bin rate tags immediately.",
       "sourceArticleTitle": "Ludic Opens First Standalone Store at Anjuna, Goa",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxORlBCMVdERHpobFdQcFNXeWp1VE9GYkNYTWdVajZxS1VPaG1qY0FoVFF0UjF2N2FsSkFHS3RrS1VXODVMM3ZiLUo3QUFYWkc3T3NtcE0tYjdheG1KWUtFcEJ6U3FNWjh5eEFhdHUzc0IzZWhZUldlOVc4MVI5LUtSejlDb2RXRkY0?oc=5",
-      "addedAt": "2026-12-20T04:05:46.260Z"
+      "addedAt": "2026-12-20T07:17:46.306Z"
     },
     {
       "id": "upd-ch-10-fifo-inventory-balance-10-trial-packs-with-ka7wlb",
@@ -2045,9 +2053,9 @@
       "title": "Balance ₹10 Trial Packs With Salary-Week Value Pouches",
       "takeaway": "Fresh demand cycles show shoppers buying smaller mid-month packs while saving larger family packs for 1st–7th salary week.",
       "actionHint": "Move 2-month slow-moving packs to front-counter combo clearance before expiry hits 30 days.",
-      "sourceArticleTitle": "'I Want To Buy This New India': Foreign Funds Are Ditching IT And FMCG For These Stocks",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPd0QwWmZ3WW5XclFmeWNKTFl5QjZKSDloaklxVGpReF9NVHlsSTl1Vm9DNF84T243TFljc2swSy1fbmNSMzRINmthb1pHM1hpYWh2VDk0OGQzT1BHUUN5Y3dPMXhZejBZcmd4R3M4bmJMNGFOb2JzWUlHZ290X2lRSFBTTU1jTG1XbkJVcEtGRVJzOW44ZDd4aDRQYXktYnhVWC1CQTlrRmdubnBkMm5nUWp0VW9zOFVaYWFwakJKekNxVEl0NG5aStIB0AFBVV95cUxPQW91b2JPWHlHbUFkZnNiNzV2SzFodFRla1cxTmNtb3hTZUtWMWVrVXJ3QkJaczdfVE5aR1hVR3ktNkRuVzliSU9FZ0NxTWlfd1dLQUdKRjA2WEg4SVdOQ29GNEp0YUxQT1c4NXNwNkJrYzRsMmtDZmxDaXdmUjZfdU82UF9tQ09fR3QybjN6RmxvNGdMRWxIQThKQ2FKZUFmZ0UwWlpYVlZaLWs4NUZxbENXdHM0M01sOUdkSXd1cE1GLS1fVXluMzBVT3ZDd3pl?oc=5",
-      "addedAt": "2026-12-20T04:05:46.260Z"
+      "sourceArticleTitle": "India FMCG: Value-Conscious 2026, Recovery Expected 2027",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOSXpRbkpvdWI5OWJRNk51YjJOVlVaZEU0eXE2ZmtNNG5sRUZ6cjdKV2NKZmFtVmoxVkpjWWtycVBrSDFmSTc3WG0xMkhmY2ZHX0E4X2xXNDVXamtnZVgyYjduN1pHWDZMT05aU1ZlT0VTMTZ5UVA5QnpPMUlUZkE4MjVLYTZucW1PQWFzVGlQclJ5V1UwZXFMakt2UGd6VEphd0ptQUE0a1B0QdIBrwFBVV95cUxOaURlM0JUUlpHcnJjY0JkdTV4TnhYUWFGM3RORVJmWWJkZFc0U3NQY1ZrYlpocXFTNldTSllnOG9CT2lnOXpURFdHMXJlQXVWR2FqeTRWMk53V29IajUyYzRsQjJORFY5SEUzRHhsV3Yzbzh3R0ZXeTFzVkFYNkxtUWZZZlNfNFZ2aDJnLWR2bi1SVWJneG80R0FLak5XbDh0QXlraW1qYkM5YjE1QlEw?oc=5",
+      "addedAt": "2026-12-20T07:17:46.306Z"
     },
     {
       "id": "upd-ch-07-loose-pre-pack-date-stamps-carry-bag-compl-iqyd5u",
@@ -2129,13 +2137,6 @@
   ],
   "setupGrowth": [
     {
-      "id": "sg-competition-hyperlocal-dark-stores-blinkit-zepto-11j077o",
-      "field": "competition",
-      "optionLabel": "Hyperlocal dark stores (Blinkit / Zepto / Instamart)",
-      "rationale": "Evolved from Tier-1 & Tier-2 South India quick-commerce expansion news.",
-      "addedAt": "2026-12-20T04:05:46.260Z"
-    },
-    {
       "id": "sg-headaches-fssai-packaging-plastic-compliance-wor-q4n48j",
       "field": "headaches",
       "optionLabel": "FSSAI packaging / plastic compliance worries",
@@ -2180,10 +2181,16 @@
   ],
   "evolutionLog": [
     {
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "summary": "Scanned 56 briefs, 25 jobs, 29 tools & StoreSync (2c41ba6).",
       "articlesScanned": 56,
       "updatesAdded": 0
+    },
+    {
+      "date": "2026-12-20",
+      "summary": "Scanned 56 briefs, 28 tools & StoreSync (67aa6ee); appended 5 chapter updates & 0 Store Setup options.",
+      "articlesScanned": 56,
+      "updatesAdded": 5
     },
     {
       "date": "2026-12-19",
